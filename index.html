@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4eee4">
+  <meta name="description" content="Undangan pernikahan Agnesia & Sakti — 7 Februari 2027.">
+  <title>Agnesia & Sakti — The Wedding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="music-control" aria-label="Kontrol musik">
+    <audio id="weddingAudio" loop preload="none"></audio>
+    <button id="musicToggle" class="round-button" type="button" aria-label="Putar musik">♫</button>
+  </div>
+
+  <main>
+    <section class="cover" id="home">
+      <div class="cover-wash"></div>
+      <div class="cover-inner">
+        <p class="eyebrow">THE WEDDING OF</p>
+        <div class="monogram">A <span>&</span> S</div>
+        <h1>Agnesia <em>&</em> Sakti</h1>
+        <div class="ornament"><span></span> 07 · 02 · 2027 <span></span></div>
+        <p class="invited">Kepada Yth.</p>
+        <p class="guest-name" id="guestName">Tamu Undangan</p>
+        <p class="cover-note">Dengan penuh sukacita, kami mengundang Anda untuk hadir dan menjadi bagian dari hari istimewa kami.</p>
+        <button class="primary-button" id="openInvitation" type="button">Buka Undangan <span>↗</span></button>
+      </div>
+      <div class="cover-bottom">A DAY TO REMEMBER · A LOVE TO CELEBRATE</div>
+    </section>
+
+    <div id="invitationContent" class="hidden">
+      <section class="intro section-pad">
+        <p class="eyebrow">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</p>
+        <div class="fine-line"></div>
+        <h2>Dengan memohon rahmat dan ridho Allah SWT</h2>
+        <p class="body-copy">Kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir untuk memberikan doa restu.</p>
+        <div class="couple-names"><span>Agnesia</span><i>&</i><span>Sakti</span></div>
+        <p class="small-caps">07 FEBRUARI 2027 · BANDUNG</p>
+      </section>
+
+      <section class="story section-pad">
+        <p class="eyebrow">A LITTLE STORY OF US</p>
+        <h2>Every love story is beautiful,<br><i>but ours is our favorite.</i></h2>
+        <div class="story-photo photo-placeholder"><span>YOUR PHOTO HERE</span></div>
+        <p class="body-copy">Setiap perjalanan memiliki ceritanya sendiri. Kami bersyukur atas setiap pertemuan, proses, dan doa yang membawa kami sampai pada hari istimewa ini.</p>
+        <p class="signature">With love, Agnesia & Sakti</p>
+      </section>
+
+      <section class="countdown-section section-pad">
+        <p class="eyebrow">SAVE THE DATE</p>
+        <h2>Counting the moments</h2>
+        <p class="date-line">Minggu, 7 Februari 2027</p>
+        <div class="countdown" aria-label="Hitung mundur">
+          <div><strong id="days">000</strong><span>HARI</span></div>
+          <div><strong id="hours">00</strong><span>JAM</span></div>
+          <div><strong id="minutes">00</strong><span>MENIT</span></div>
+          <div><strong id="seconds">00</strong><span>DETIK</span></div>
+        </div>
+      </section>
+
+      <section class="event section-pad">
+        <p class="eyebrow">THE WEDDING DAY</p>
+        <h2>Join us to celebrate</h2>
+        <div class="event-card">
+          <p class="event-kicker">THE CEREMONY</p>
+          <h3>Akad Nikah</h3>
+          <p class="event-time">15.30 – 17.00 WIB</p>
+          <div class="fine-line"></div>
+          <p class="event-kicker">THE CELEBRATION</p>
+          <h3>Resepsi</h3>
+          <p class="event-time">18.30 – 21.00 WIB</p>
+          <div class="fine-line"></div>
+          <h4>Karsa Land Bandung</h4>
+          <p class="address">Jl. Raya Tangkuban Parahu Kp. Ciburial No. 09, RT.03/RW.04, Cibogo, Kec. Lembang, Kabupaten Bandung Barat, Jawa Barat 40391</p>
+          <a class="outline-button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Karsa+Land+Bandung+Lembang">Petunjuk Lokasi ↗</a>
+        </div>
+      </section>
+
+      <section class="gallery section-pad">
+        <p class="eyebrow">OUR MOMENTS</p>
+        <h2>Captured memories</h2>
+        <p class="body-copy">Beberapa potongan cerita yang ingin kami kenang selamanya.</p>
+        <div class="gallery-grid">
+          <div class="photo-placeholder"><span>PHOTO 01</span></div>
+          <div class="photo-placeholder"><span>PHOTO 02</span></div>
+          <div class="photo-placeholder"><span>PHOTO 03</span></div>
+        </div>
+      </section>
+
+      <section class="rsvp-section section-pad">
+        <p class="eyebrow">KINDLY RESPOND</p>
+        <h2>Will you be there?</h2>
+        <p class="body-copy">Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>
+        <form id="rsvpForm" class="rsvp-form">
+          <label>Nama<input id="rsvpName" name="name" required></label>
+          <label>Konfirmasi kehadiran
+            <select name="attendance" id="attendance" required>
+              <option value="">Pilih jawaban</option>
+              <option value="Hadir">Dengan senang hati, hadir</option>
+              <option value="Tidak hadir">Mohon maaf, belum bisa hadir</option>
+            </select>
+          </label>
+          <label>Jumlah tamu
+            <select name="guests" id="guestCount">
+              <option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option>
+            </select>
+          </label>
+          <label>Ucapan & doa<textarea name="message" rows="3" placeholder="Tuliskan doa terbaik untuk kami..."></textarea></label>
+          <button class="primary-button" type="submit">Kirim Konfirmasi <span>↗</span></button>
+          <p id="rsvpStatus" class="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="gift section-pad">
+        <p class="eyebrow">A TOKEN OF LOVE</p>
+        <h2>Wedding Gift</h2>
+        <p class="body-copy">Doa restu Anda merupakan hadiah terindah bagi kami. Namun, apabila memberi merupakan ungkapan kasih, kami menyediakan informasi berikut.</p>
+        <div class="gift-card">
+          <p class="small-caps">BANK / E-WALLET</p>
+          <h3>Nama Bank</h3>
+          <p class="account-number" id="accountNumber">0000000000</p>
+          <p class="account-name">a.n. Nama Penerima</p>
+          <button class="outline-button" type="button" id="copyAccount">Salin Nomor Rekening</button>
+        </div>
+      </section>
+
+      <section class="closing section-pad">
+        <div class="monogram small">A <span>&</span> S</div>
+        <h2>With love,<br><i>Agnesia & Sakti</i></h2>
+        <p class="body-copy">Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p>
+        <p class="eyebrow">SEE YOU ON OUR SPECIAL DAY</p>
+      </section>
+      <footer>MADE WITH LOVE · AGNESIA & SAKTI · 2027</footer>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
