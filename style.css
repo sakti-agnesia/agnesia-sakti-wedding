@@ -913,3 +913,13 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 @media(max-width:480px){.envelope-button{width:min(82vw,370px);margin-bottom:12px}.guest-reveal-inner{padding:36px 18px 40px}.guest-reveal-name{font-size:clamp(42px,12vw,60px)}}
 @media(prefers-reduced-motion:reduce){.guest-reveal-page{transition:none}.opening,.invitation{transition:none}}
 
+
+
+/* V30 — keep the envelope visually identical while guest data loads.
+   Reserve the ready-label line so the centered opening layout never shifts. */
+.opening-inner{animation:none!important;transform:none!important;opacity:1!important}
+.envelope-button,.envelope-button:disabled,.envelope-button:not(:disabled){opacity:1!important;filter:none!important}
+.envelope-object.envelope-single-piece{filter:drop-shadow(0 13px 17px rgba(70,57,40,.16))!important}
+.guest-load-status{display:block!important;min-height:1.4em;margin:12px auto 0;visibility:visible}
+.guest-load-status[hidden]{display:block!important;visibility:hidden!important}
+.guest-retry-button[hidden]{display:none!important}
