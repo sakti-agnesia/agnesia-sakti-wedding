@@ -40,6 +40,8 @@ function renderGuest(record) {
     guestCategoryNode.hidden = !displayCategory;
   }
   if (guestTypeInput) guestTypeInput.value = record.category;
+  const letterName = document.getElementById("letterGuestName");
+  if (letterName) letterName.textContent = record.name;
 }
 
 function loadGuest() {
@@ -62,26 +64,37 @@ function loadGuest() {
 }
 loadGuest();
 
-// Envelope opening
-let hasOpened = false;
-function openInvitation() {
-  if (hasOpened) return;
-  hasOpened = true;
+// Two-step envelope: first reveal the letter, second enter the invitation.
+let envelopeOpened = false, invitationEntered = false;
+function revealLetter() {
+  if (envelopeOpened) return;
+  envelopeOpened = true;
+  const opening = document.getElementById("opening");
+  opening.classList.add("letter-revealed");
+  const letterName = document.getElementById("letterGuestName");
+  if (letterName) letterName.textContent = guestRecord?.name || "Agnesia & Sakti";
+  const btn = document.getElementById("openText");
+  const hint = document.getElementById("openingHint");
+  if (btn) { btn.disabled = false; btn.textContent = "ENTER THE INVITATION"; }
+  if (hint) hint.textContent = "YOU'RE INVITED";
+}
+function enterInvitation() {
+  if (!envelopeOpened || invitationEntered) return;
+  invitationEntered = true;
   const opening = document.getElementById("opening");
   const site = document.getElementById("invitation");
-  opening.classList.add("is-opening");
+  opening.classList.add("is-closing");
   window.setTimeout(() => {
     site.classList.remove("is-hidden");
     requestAnimationFrame(() => site.classList.add("is-entering"));
-    opening.classList.add("is-closing");
-  }, 1750);
+  }, 650);
   window.setTimeout(() => {
     opening.remove(); window.scrollTo({ top: 0, behavior: "instant" });
     const first = site.querySelector(".reveal"); if (first) first.classList.add("visible");
-  }, 2850);
+  }, 1450);
 }
-document.getElementById("openEnvelope")?.addEventListener("click", openInvitation);
-document.getElementById("openText")?.addEventListener("click", openInvitation);
+document.getElementById("openEnvelope")?.addEventListener("click", revealLetter);
+document.getElementById("openText")?.addEventListener("click", enterInvitation);
 
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -102,6 +115,74 @@ document.getElementById("copyAccount")?.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(value); button.textContent = "COPIED ✓"; }
   catch { window.prompt("Copy nomor rekening BCA:", value); }
 });
+
+
+function showGuestPass() {
+  if (!guestRecord || !guestRecord.id) return;
+  let button = document.getElementById("downloadGuestPass");
+  if (!button) {
+    button = document.createElement("button");
+    button.type = "button";
+    button.id = "downloadGuestPass";
+    button.className = "outline-link";
+    button.textContent = "UNDUH PDF GUEST PASS";
+    const status = document.getElementById("rsvpStatus");
+    status?.insertAdjacentElement("afterend", button);
+    button.addEventListener("click", createGuestPassPdf);
+  }
+  button.hidden = false;
+}
+function createGuestPassPdf() {
+  if (!guestRecord) return;
+  const categoryLabels = {
+    "keluarga agnesia": "KELUARGA AGNESIA",
+    "keluarga sakti": "KELUARGA SAKTI",
+    "tamu reguler": "REGULAR",
+    "reguler": "REGULAR",
+    "regular": "REGULAR",
+    "tamu vip": "VIP",
+    "vip": "VIP"
+  };
+  const category = categoryLabels[String(guestRecord.category || "").toLowerCase()] || String(guestRecord.category || "").toUpperCase();
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+  const w = window.open("", "_blank", "width=760,height=900");
+  if (!w) { alert("Izinkan pop-up untuk membuat PDF Guest Pass."); return; }
+  w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Guest Pass - ${safe(guestRecord.name)}</title>
+  <style>
+  @page{size:A5 portrait;margin:12mm}*{box-sizing:border-box}body{margin:0;background:#eeeae1;color:#51483d;font-family:Georgia,serif}
+  .pass{min-height:180mm;border:1px solid #b9aa91;padding:18mm 13mm;text-align:center;position:relative;background:linear-gradient(145deg,#f8f5ee,#eee7da)}
+  .pass:before{content:"";position:absolute;inset:4mm;border:1px solid #d0c4b1;pointer-events:none}
+  .monogram{font-size:34px;letter-spacing:-5px;color:#c1b49e;text-shadow:1px 1px #fff,-1px -1px #b2a58f}
+  .kicker{font:10px Arial,sans-serif;letter-spacing:3px;color:#8b7d68;margin-top:8px}
+  h1{font-size:34px;font-style:italic;font-weight:400;margin:12px 0 5px}
+  .date{font:10px Arial,sans-serif;letter-spacing:2px;color:#8b7d68}
+  .rule{border:0;border-top:1px solid #cfc3b0;margin:22px 0}
+  .label{font:10px Arial,sans-serif;letter-spacing:3px;color:#8b7d68}
+  .name{font-size:27px;font-style:italic;margin:12px 0 7px}
+  .category{font:11px Arial,sans-serif;letter-spacing:2px;color:#8b7d68}
+  .status{display:inline-block;margin:18px auto;padding:8px 18px;border:1px solid #9a8d76;font:10px Arial,sans-serif;letter-spacing:2px}
+  .details{display:flex;justify-content:center;gap:12px;margin:8px 0 24px}
+  .detail{background:#e5ddcf;padding:12px 18px;min-width:115px}
+  .detail small{display:block;font:9px Arial,sans-serif;letter-spacing:1px;color:#887a65}
+  .detail strong{display:block;font-size:20px;font-weight:400;margin-top:5px}
+  .venue{font-size:15px;margin-top:24px}.address{font:10px Arial,sans-serif;color:#8b7d68}
+  .footer{font:10px Arial,sans-serif;letter-spacing:1px;color:#8b7d68;margin-top:24px}
+  .print{margin:18px auto;display:block;padding:12px 24px;border:0;background:#51483d;color:white;letter-spacing:1px}
+  @media print{body{background:white}.pass{min-height:180mm}.print{display:none}}
+  </style></head><body><main class="pass">
+  <div class="monogram">A&amp;S</div><div class="kicker">THE WEDDING CELEBRATION</div>
+  <h1>Agnesia &amp; Sakti</h1><div class="date">07 FEBRUARY 2027 · BANDUNG</div><hr class="rule">
+  <div class="label">DIGITAL GUEST PASS</div><div class="name">${safe(guestRecord.name)}</div>
+  <div class="category">${safe(category)}</div><div class="status">CONFIRMED ATTENDING</div>
+  <div class="details"><div class="detail"><small>GUEST ALLOCATION</small><strong>${safe(guestRecord.quota)} Persons</strong></div>
+  <div class="detail"><small>INVITATION ID</small><strong>${safe(guestRecord.id)}</strong></div></div>
+  <hr class="rule"><div class="venue">Karsa Land Bandung</div>
+  <div class="address">Lembang, Kabupaten Bandung Barat</div>
+  <div class="footer">WE LOOK FORWARD TO CELEBRATING WITH YOU</div></main>
+  <button class="print" onclick="window.print()">SIMPAN / CETAK PDF</button>
+  <script>window.onload=()=>setTimeout(()=>window.print(),400);</script></body></html>`);
+  w.document.close();
+}
 
 rsvpForm?.addEventListener("submit", event => {
   event.preventDefault();
@@ -132,7 +213,10 @@ rsvpForm?.addEventListener("submit", event => {
   const onMessage = event => {
     const data = event.data;
     if (!data || data.type !== "agnesia-sakti-rsvp" || data.token !== token) return;
-    if (data.ok) { finish(true, "Terima kasih! Konfirmasi kehadiran kamu berhasil tersimpan."); }
+    if (data.ok) {
+      finish(true, "Terima kasih! Konfirmasi kehadiran kamu berhasil tersimpan.");
+      if (attendance === "Hadir") showGuestPass();
+    }
     else finish(false, data.message || "Maaf, RSVP belum berhasil disimpan. Silakan hubungi pengantin.");
   };
   window.addEventListener("message", onMessage);
@@ -145,4 +229,18 @@ rsvpForm?.addEventListener("submit", event => {
   postForm.submit(); postForm.remove();
 });
 
-document.getElementById("musicToggle")?.addEventListener("click", () => window.alert("Pemutar musik YouTube resmi akan diaktifkan pada tahap integrasi musik."));
+function startWeddingMusic() {
+  const player = document.getElementById("youtubePlayer");
+  const frame = document.getElementById("musicFrame");
+  if (player) player.hidden = false;
+  if (frame && !frame.dataset.started) {
+    frame.src = "https://www.youtube-nocookie.com/embed/hG4fpefx1a0?autoplay=1&enablejsapi=1&origin=https://sakti-agnesia.github.io";
+    frame.dataset.started = "1";
+  } else if (frame && frame.contentWindow) {
+    frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}), "https://www.youtube-nocookie.com");
+  }
+  document.querySelectorAll("#musicToggle,#footerMusicToggle").forEach(b=>b.textContent="MUSIC PLAYER OPENED ♫");
+  player?.scrollIntoView({behavior:"smooth",block:"center"});
+}
+document.getElementById("musicToggle")?.addEventListener("click", startWeddingMusic);
+document.getElementById("footerMusicToggle")?.addEventListener("click", startWeddingMusic);
