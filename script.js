@@ -1,6 +1,6 @@
 // Agnesia & Sakti — Version 8
 // Personalization: guest name is read from ?to=Nama%20Tamu.
-const APPS_SCRIPT_URL = ""; // Paste the deployed Google Apps Script Web App URL here.
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzt890f1lKa1yoC3CP45QVxcrtFW-kfgsX8EUS5qObx8umUL9B-70yVxDM2S6XnbdPQ/exec"; // Paste the deployed Google Apps Script Web App URL here.
 const WEDDING_DATE = new Date("2027-02-07T15:30:00+07:00");
 
 const query = new URLSearchParams(window.location.search);
