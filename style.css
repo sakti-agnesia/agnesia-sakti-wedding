@@ -829,22 +829,68 @@ html.guest-pending .closing{visibility:hidden}
 
 
 
-/* FINAL FIX — keep the invitation letter concealed until the envelope is opened. */
+/* V10.7 — corrected envelope interaction:
+   keep the letter fully masked before click, then animate the lace front open
+   and slide the letter upward only after .letter-revealed is added by script.js. */
+.envelope-button{
+  overflow:visible!important;
+}
+.envelope-object{
+  overflow:hidden!important;
+  perspective:1100px!important;
+  transform-style:preserve-3d!important;
+}
 .envelope-letter{
-  opacity:0!important;
-  transform:translateY(18%) scale(.985)!important;
+  opacity:1!important;
+  visibility:visible!important;
   z-index:2!important;
+  top:42%!important;
+  height:92%!important;
+  transform:translateY(0) scale(.985)!important;
   transition:
-    transform 1.35s cubic-bezier(.22,.72,.18,1),
-    opacity .45s ease!important;
+    transform 1.35s cubic-bezier(.18,.72,.22,1) .12s,
+    box-shadow .6s ease .12s!important;
+  will-change:transform;
+}
+.envelope-reference-front{
+  z-index:4!important;
+  transform-origin:50% 0%!important;
+  transform:perspective(900px) rotateX(0deg)!important;
+  backface-visibility:hidden!important;
+  opacity:1!important;
+  transition:
+    transform 1.05s cubic-bezier(.2,.72,.18,1),
+    opacity .55s ease .48s!important;
+}
+.wax-seal{
+  z-index:9!important;
+  transition:
+    opacity .35s ease .2s,
+    transform .55s cubic-bezier(.2,.8,.2,1)!important;
+}
+.opening.letter-revealed .envelope-object{
+  overflow:visible!important;
+  transform:none!important;
 }
 .opening.letter-revealed .envelope-letter{
   opacity:1!important;
-  transform:translateY(-82%) scale(1)!important;
+  visibility:visible!important;
   z-index:6!important;
+  transform:translateY(-108%) scale(1.015)!important;
+  box-shadow:0 20px 34px rgba(75,64,48,.18),inset 0 1px 0 #fff!important;
+}
+.opening.letter-revealed .envelope-reference-front{
+  opacity:0!important;
+  transform:perspective(900px) rotateX(-118deg) translateY(-5px)!important;
+  pointer-events:none!important;
+}
+.opening.letter-revealed .wax-seal{
+  opacity:0!important;
+  transform:translate(-50%,-50%) scale(.68) rotate(-12deg)!important;
+  pointer-events:none!important;
 }
 
-/* FINAL FIX — move the vinyl away from the names on the invitation card. */
+/* Keep the black vinyl clear of the couple's names in the editorial panel. */
 .editorial-stage .vinyl-record{
   width:clamp(150px,40vw,176px)!important;
   height:clamp(150px,40vw,176px)!important;
