@@ -12,11 +12,26 @@ const statusNode = document.getElementById("rsvpStatus");
 let guestRecord = null;
 let guestLoaded = false;
 
+function setGuestLoading(message = "Memuat undangan personal…") {
+  const status = document.getElementById("guestLoadStatus");
+  const retry = document.getElementById("guestRetry");
+  if (status) { status.textContent = message; status.classList.remove("is-error"); }
+  if (retry) retry.hidden = true;
+  const envelopeButton = document.getElementById("openEnvelope");
+  if (envelopeButton) envelopeButton.disabled = true;
+  const openText = document.getElementById("openText");
+  if (openText) openText.disabled = true;
+}
+
 function setGuestError(message) {
   if (guestNode) guestNode.textContent = "Nama tamu belum dapat dimuat";
   const envelopeButton = document.getElementById("openEnvelope"); if (envelopeButton) envelopeButton.disabled = true;
   const letterName = document.getElementById("letterGuestName"); if (letterName) letterName.textContent = "Undangan personal";
   if (statusNode) statusNode.textContent = message;
+  const loadStatus = document.getElementById("guestLoadStatus");
+  const retry = document.getElementById("guestRetry");
+  if (loadStatus) { loadStatus.textContent = message; loadStatus.classList.add("is-error"); }
+  if (retry) retry.hidden = false;
   if (rsvpForm) {
     rsvpForm.querySelectorAll("input, textarea, button").forEach(el => { el.disabled = true; });
   }
@@ -88,8 +103,8 @@ function applyGuestPresentation(record) {
     set(".venue .body-copy", "It would mean so much to have you with us on our special day."); set(".venue .outline-link", "VIEW LOCATION");
     set(".schedule .section-kicker", "SAVE THE DATE"); set(".schedule .script-heading", "Schedule of Events"); set(".schedule-date", "SUNDAY · 07 FEBRUARY 2027");
     const events=document.querySelectorAll(".schedule-item");
-    if(events[0]) { events[0].querySelector("h3").textContent="Wedding Ceremony"; events[0].querySelector("p").textContent="As we exchange our vows and begin our life together."; events[0].querySelector(".schedule-time").textContent="03.30 PM — 05.00 PM"; }
-    if(events[1]) { events[1].querySelector("h3").textContent="Wedding Reception"; events[1].querySelector("p").textContent="Join us as we celebrate love with family and friends."; events[1].querySelector(".schedule-time").textContent="06.30 PM — 09.00 PM"; }
+    if(events[0]) { events[0].querySelector("h3").textContent="Wedding Ceremony"; events[0].querySelector("p").textContent="As we exchange our vows and begin our life together."; events[0].querySelector(".schedule-time").textContent="15.30 — 17.00 WIB"; }
+    if(events[1]) { events[1].querySelector("h3").textContent="Wedding Reception"; events[1].querySelector("p").textContent="Join us as we celebrate love with family and friends."; events[1].querySelector(".schedule-time").textContent="18.30 — 21.00 WIB"; }
     set(".attire .section-kicker", "DRESS CODE"); set(".attire .script-heading", "Attire"); set(".attire > .body-copy", "A little guide to the colors we have thoughtfully chosen for our celebration.");
     set(".no-kids .section-kicker", "A GENTLE NOTE"); set(".no-kids .script-heading", "Adults Only");
     set(".no-kids .body-copy", "With love and consideration, we kindly request that our celebration be an adults-only occasion. Thank you for your understanding and for helping us keep this day intimate and special.");
@@ -158,24 +173,50 @@ function renderGuest(record) {
   applyGuestPresentation(record);
   const envelopeButton = document.getElementById("openEnvelope");
   if (envelopeButton) envelopeButton.disabled = false;
+  const loadStatus = document.getElementById("guestLoadStatus");
+  if (loadStatus) { loadStatus.textContent = "Undangan personal untuk " + record.name; loadStatus.classList.remove("is-error"); }
+  const retry = document.getElementById("guestRetry");
+  if (retry) retry.hidden = true;
 }
 
+let guestLookupAttempts = 0;
 function loadGuest() {
   if (!guestId) {
-    setGuestError("Link undangan personal tidak ditemukan. Silakan gunakan link dari pengundang.");
+    setGuestError("Link undangan personal tidak ditemukan. Silakan gunakan link yang diberikan pengundang.");
     return;
   }
-  const callback = "guestLookup_" + Math.random().toString(36).slice(2);
+  guestLookupAttempts += 1;
+  setGuestLoading(guestLookupAttempts > 1 ? "Mencoba memuat ulang data undangan…" : "Memuat undangan personal…");
+  const callback = "guestLookup_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2);
   const script = document.createElement("script");
-  const cleanup = () => { try { delete window[callback]; } catch (_) {} script.remove(); };
-  const timer = window.setTimeout(() => { cleanup(); setGuestError("Data undangan belum dapat dimuat. Periksa koneksi atau hubungi pengantin."); }, 12000);
-  window[callback] = response => {
-    window.clearTimeout(timer); cleanup();
-    if (response && response.ok && response.guest && response.guest.name) renderGuest(response.guest);
-    else setGuestError((response && response.message) || "Link undangan tidak dikenali. Silakan hubungi pengantin.");
+  let finished = false;
+  const cleanup = () => {
+    try { delete window[callback]; } catch (_) { window[callback] = undefined; }
+    script.remove();
   };
-  script.onerror = () => { window.clearTimeout(timer); cleanup(); setGuestError("Gagal memuat data undangan. Silakan coba lagi."); };
-  script.src = `${APPS_SCRIPT_URL}?action=guest&id=${encodeURIComponent(guestId)}&callback=${callback}`;
+  const finishError = message => {
+    if (finished) return;
+    finished = true;
+    window.clearTimeout(timer);
+    cleanup();
+    setGuestError(message);
+  };
+  const timer = window.setTimeout(() => {
+    finishError("Data tamu belum mendapat respons dari server. Periksa koneksi internet, lalu coba muat ulang.");
+  }, 15000);
+  window[callback] = response => {
+    if (finished) return;
+    finished = true;
+    window.clearTimeout(timer);
+    cleanup();
+    if (response && response.ok && response.guest && response.guest.name) {
+      renderGuest(response.guest);
+    } else {
+      setGuestError((response && response.message) || "ID undangan tidak ditemukan. Periksa kembali link personal tamu.");
+    }
+  };
+  script.onerror = () => finishError("Koneksi ke layanan data tamu gagal. Coba muat ulang atau periksa deployment Apps Script.");
+  script.src = `${APPS_SCRIPT_URL}?action=guest&id=${encodeURIComponent(guestId)}&callback=${encodeURIComponent(callback)}&t=${Date.now()}`;
   document.head.appendChild(script);
 }
 loadGuest();
@@ -210,6 +251,10 @@ function enterInvitation() {
 }
 document.getElementById("openEnvelope")?.addEventListener("click", revealLetter);
 document.getElementById("openText")?.addEventListener("click", enterInvitation);
+document.getElementById("guestRetry")?.addEventListener("click", () => {
+  if (guestLoaded) return;
+  loadGuest();
+});
 
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
