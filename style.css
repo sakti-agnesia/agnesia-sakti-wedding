@@ -992,3 +992,29 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 .combined-wishes textarea{width:100%;min-height:100px;padding:12px;border:1px solid #d2c8b8;background:#f9f7f2;color:#393630;font:12px "DM Sans",sans-serif;resize:vertical}
 .combined-rsvp-form>.submit-button{width:100%;margin-top:0}
 @media(max-width:420px){.save-date-collage{height:clamp(390px,112vw,440px)}.save-date-collage .vinyl-record{width:178px;height:178px;left:53%;top:54%}.save-date-collage .vinyl-label{width:70px;height:70px}.save-date-collage .editorial-invite-card{height:190px!important}.save-date-collage .editorial-date-seal{width:66px;height:66px;font-size:20px}}
+
+
+/* V35 — reference-matched save-the-date arrangement + calendar action */
+.save-date-collage{width:min(100%,430px)!important;height:clamp(410px,112vw,490px)!important;margin:4px auto 18px!important}
+.save-date-collage:before{left:7%!important;top:7%!important;width:82%!important;height:78%!important;border:2px dotted #b7aa96!important;border-radius:48% 48% 8px 8px!important;opacity:.8!important}
+.save-date-collage:after{content:"";position:absolute;z-index:0;left:10%;top:9%;width:76%;height:75%;border:7px double #d7cbb8;border-radius:48% 48% 5px 5px;box-shadow:0 12px 22px #574a3520,inset 0 0 0 3px #faf8f1;pointer-events:none}
+.save-date-collage .frame-back{width:57%!important;height:54%!important;left:7%!important;top:13%!important;transform:rotate(-7deg)!important;z-index:2!important}
+.save-date-collage .frame-front{width:53%!important;height:43%!important;left:10%!important;right:auto!important;bottom:7%!important;transform:rotate(3deg)!important;z-index:5!important}
+.save-date-collage .collage-photo{filter:grayscale(1) sepia(.14) contrast(.95)!important;object-fit:cover!important}
+.save-date-collage .collage-photo-one{object-position:48% 38%!important}
+.save-date-collage .collage-photo-two{object-position:48% 48%!important}
+.save-date-collage .editorial-invite-card{left:38%!important;top:10%!important;width:49%!important;height:225px!important;z-index:4!important;transform:rotate(3deg)!important;padding:18px 10px!important}
+.save-date-collage .editorial-invite-card:after{inset:10px!important}
+.save-date-collage .editorial-invite-card .mini-monogram{font-size:18px!important}
+.save-date-collage .editorial-invite-card small{margin:10px 0!important;font-size:7px!important}
+.save-date-collage .editorial-invite-card strong{font-size:clamp(29px,8vw,38px)!important;line-height:.95!important}
+.save-date-collage .editorial-invite-card>span:last-child{margin-top:12px!important;font-size:7px!important}
+.save-date-collage .vinyl-record{width:clamp(132px,37vw,158px)!important;height:clamp(132px,37vw,158px)!important;left:70%!important;top:68%!important;z-index:7!important;transform:translate(-50%,-50%) rotate(-12deg)!important;box-shadow:0 13px 20px #211b1650,0 2px 0 #5c554a,inset 0 0 0 6px #24221f!important}
+.save-date-collage .vinyl-label{width:44%!important;height:44%!important;border-width:4px!important}
+.save-date-collage .editorial-date-seal{right:1%!important;top:44%!important;width:67px!important;height:67px!important;z-index:8!important;font-size:20px!important}
+.save-date-collage .editorial-date-seal small{font-size:5px!important;margin:4px 0!important}
+.save-date-collage .editorial-flower{font-size:32px!important;z-index:9!important}
+.save-date-collage .flower-left{left:1%!important;bottom:8%!important}.save-date-collage .flower-right{right:2%!important;top:3%!important}
+.add-calendar-button{display:table;width:max-content;max-width:100%;margin:28px auto 0;padding:13px 23px;border:1px solid #b7a78e;background:linear-gradient(145deg,#fffdf8,#eee6d9);color:#6a5b46;text-decoration:none;font:9px "DM Sans",sans-serif;letter-spacing:.18em;box-shadow:0 5px 14px #5b4c3518;transition:background .2s,transform .2s}
+.add-calendar-button:hover{background:#e9dfcf;transform:translateY(-1px)}
+@media(max-width:420px){.save-date-collage{height:clamp(400px,112vw,445px)!important}.save-date-collage .editorial-invite-card{height:202px!important}.save-date-collage .vinyl-record{width:132px!important;height:132px!important;left:69%!important;top:68%!important}.save-date-collage .editorial-date-seal{width:60px!important;height:60px!important;right:0!important;top:45%!important}.save-date-collage .frame-front{width:53%!important;height:42%!important}}

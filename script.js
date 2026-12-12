@@ -415,3 +415,25 @@ weddingAudio?.addEventListener("ended", syncWeddingMusicUI);
 document.getElementById("musicToggle")?.addEventListener("click", toggleWeddingMusic);
 document.getElementById("footerMusicToggle")?.addEventListener("click", toggleWeddingMusic);
 document.getElementById("vinylRecord")?.addEventListener("click", toggleWeddingMusic);
+
+
+// V35 — one-tap downloadable calendar file with both wedding sessions (Asia/Jakarta).
+function buildWeddingCalendar() {
+  const ics = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Agnesia and Sakti//Wedding Calendar//ID",
+    "CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "BEGIN:VEVENT","UID:agnesia-sakti-akad-20270207@sakti-agnesia.github.io",
+    "DTSTAMP:20261213T000000Z","DTSTART;TZID=Asia/Jakarta:20270207T153000","DTEND;TZID=Asia/Jakarta:20270207T170000",
+    "SUMMARY:Akad Nikah — Agnesia & Sakti","LOCATION:Karsa Land Lembang, Kabupaten Bandung Barat, Jawa Barat",
+    "DESCRIPTION:Akad nikah Agnesia & Sakti.","END:VEVENT",
+    "BEGIN:VEVENT","UID:agnesia-sakti-reception-20270207@sakti-agnesia.github.io",
+    "DTSTAMP:20261213T000000Z","DTSTART;TZID=Asia/Jakarta:20270207T183000","DTEND;TZID=Asia/Jakarta:20270207T210000",
+    "SUMMARY:Wedding Reception — Agnesia & Sakti","LOCATION:Karsa Land Lembang, Kabupaten Bandung Barat, Jawa Barat",
+    "DESCRIPTION:Wedding reception Agnesia & Sakti.","END:VEVENT","END:VCALENDAR"
+  ].join("\r\n");
+  const link = document.getElementById("addToCalendar");
+  if (!link) return;
+  link.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+  link.download = "Agnesia-Sakti-Wedding-7-Februari-2027.ics";
+}
+buildWeddingCalendar();
