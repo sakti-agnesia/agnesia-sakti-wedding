@@ -1353,7 +1353,7 @@ html.guest-pending .closing{visibility:hidden}
 
 /* V18 — supplied couple portraits with a restrained vintage finish */
 .editorial-photo-frame img {
-  filter: grayscale(.75) sepia(.12);
+  filter: sepia(.22) saturate(.78) contrast(.96) brightness(.97);
 }
 .editorial-photo-frame.frame-back img {
   object-position: center 34%;
@@ -1362,7 +1362,7 @@ html.guest-pending .closing{visibility:hidden}
   object-position: center 48%;
 }
 .story-photo {
-  filter: grayscale(.75) sepia(.12) !important;
+  filter: grayscale(.18) sepia(.28) saturate(.78) contrast(.96) !important;
 }
 
 /* V19 — exact supplied luxury envelope + one-piece invitation sheet. */
@@ -1446,135 +1446,56 @@ html.guest-pending .closing{visibility:hidden}
   filter: grayscale(.75) sepia(.12) !important;
 }
 
-/* V20 — reference-accurate envelope with a real hinged flap and a single-sheet reveal. */
+
+/* V22 — simple two-motion envelope: one full body image + one hinged flap.
+   The wax seal is part of the flap artwork and moves with it. */
 .envelope-button{
-  width:min(88vw,470px)!important;
-  aspect-ratio:1.69!important;
-  margin:0 auto 8px!important;
-  perspective:1400px!important;
+  overflow:visible!important; isolation:isolate!important; perspective:1500px!important;
 }
 .envelope-object{
-  inset:0!important;
-  overflow:visible!important;
-  transform:none!important;
-  filter:drop-shadow(0 14px 18px rgba(61,48,32,.20))!important;
+  position:absolute!important; inset:0!important; overflow:visible!important;
+  transform:none!important; transform-style:preserve-3d!important;
 }
-.envelope-back{
-  inset:0!important;
-  z-index:0!important;
-  border:0!important;
+.envelope-back{display:none!important}
+.envelope-reference-front{
+  position:absolute!important; inset:0!important; z-index:3!important; display:block!important;
   background:url("envelope-base.webp") center/100% 100% no-repeat!important;
-  box-shadow:none!important;
+  opacity:1!important; transform:none!important; transition:none!important;
+  border:0!important; box-shadow:none!important; pointer-events:none!important;
+}
+.envelope-flap{
+  position:absolute!important; inset:0!important; z-index:5!important; display:block!important;
+  background:url("envelope-flap.webp") center/100% 100% no-repeat!important;
+  transform-origin:50% 13.2%!important;
+  transform:rotateX(0deg)!important; backface-visibility:hidden!important;
+  transform-style:preserve-3d!important;
+  filter:drop-shadow(0 3px 3px rgba(74,53,32,.13))!important;
+  transition:transform 1.05s cubic-bezier(.22,.72,.18,1)!important;
+  will-change:transform; pointer-events:none!important;
 }
 .envelope-letter{
-  left:14%!important;
-  right:14%!important;
-  top:-18%!important;
-  height:136%!important;
-  z-index:2!important;
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:center!important;
-  align-items:center!important;
-  gap:9px!important;
-  padding:24px 18px!important;
-  box-sizing:border-box!important;
-  opacity:1!important;
-  visibility:visible!important;
-  border:1px solid #e6ded1!important;
-  background:linear-gradient(145deg,#fffefa 0%,#f8f5ee 72%,#f0eadf 100%)!important;
-  box-shadow:0 3px 8px rgba(58,47,33,.10),inset 0 1px 0 #fff!important;
-  transform:translateY(0) scale(.985)!important;
-  transition:transform 1.65s cubic-bezier(.2,.72,.18,1) .24s,
-             box-shadow .65s ease .75s!important;
+  position:absolute!important; left:9%!important; right:9%!important; top:8%!important; height:84%!important;
+  z-index:2!important; opacity:1!important; visibility:visible!important;
+  transform:translateY(8%) scale(.985)!important;
+  transition:transform 1.35s cubic-bezier(.2,.72,.18,1) .48s,
+             box-shadow .65s ease .55s, z-index .01s linear .5s!important;
   will-change:transform;
 }
-.envelope-letter:before{
-  content:""!important;
-  position:absolute!important;
-  inset:12px!important;
-  border:1px solid #e7dfd3!important;
-  pointer-events:none!important;
-}
-.envelope-letter:after{content:none!important}
-.envelope-reference-front{
-  position:absolute!important;
-  inset:0!important;
-  z-index:4!important;
-  display:block!important;
-  background:none!important;
-  border:0!important;
-  box-shadow:none!important;
-  pointer-events:none!important;
-  overflow:visible!important;
-}
-/* The lower envelope pocket holds the paper until it has cleared the edge. */
-.envelope-reference-front:after{
-  content:""!important;
-  position:absolute!important;
-  inset:0!important;
-  z-index:4!important;
-  background:linear-gradient(145deg,#fbf8f1 0%,#eee7db 54%,#e5dccf 100%)!important;
-  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)!important;
-  box-shadow:inset 0 2px 5px rgba(255,255,255,.55)!important;
-  border:1px solid rgba(194,181,160,.35)!important;
-}
-/* The exact ornamental flap is separated from the supplied reference image. */
-.envelope-reference-front:before{
-  content:""!important;
-  position:absolute!important;
-  inset:0!important;
-  z-index:6!important;
-  display:block!important;
-  background:url("envelope-flap.webp") center/100% 100% no-repeat!important;
-  clip-path:polygon(0 0,100% 0,50% 64%)!important;
-  transform-origin:50% 0%!important;
-  transform:rotateX(0deg)!important;
-  backface-visibility:hidden!important;
-  transition:transform 1.05s cubic-bezier(.22,.72,.2,1)!important;
-  filter:drop-shadow(0 4px 4px rgba(64,50,34,.14))!important;
-}
-.wax-seal{
-  position:absolute!important;
-  z-index:8!important;
-  left:50%!important;
-  top:67%!important;
-  width:clamp(52px,13vw,76px)!important;
-  height:auto!important;
-  aspect-ratio:1!important;
-  border:0!important;
-  border-radius:50%!important;
-  background:url("envelope-wax-seal.webp") center/contain no-repeat!important;
-  box-shadow:none!important;
-  color:transparent!important;
-  opacity:1!important;
-  transform:translate(-50%,-50%) scale(1)!important;
-  transition:opacity .32s ease .2s,transform .45s cubic-bezier(.2,.8,.2,1) .2s!important;
-}
-.wax-seal:before,.wax-seal:after,.wax-seal .wax-mark{display:none!important}
-.opening.letter-revealed .envelope-reference-front:before{
-  transform:perspective(1000px) rotateX(-172deg)!important;
+.opening.letter-revealed .envelope-flap{
+  transform:rotateX(-172deg)!important;
 }
 .opening.letter-revealed .envelope-letter{
-  z-index:7!important;
-  transform:translateY(-34%) scale(1)!important;
-  box-shadow:0 18px 32px rgba(61,48,32,.20),inset 0 1px 0 #fff!important;
+  z-index:6!important; transform:translateY(-76%) scale(1)!important;
+  box-shadow:0 20px 34px rgba(65,52,36,.2),inset 0 1px 0 #fff!important;
 }
-.opening.letter-revealed .wax-seal{
-  opacity:0!important;
-  transform:translate(-50%,-50%) scale(.78) rotate(-10deg)!important;
-  pointer-events:none!important;
-}
+.opening.letter-revealed .envelope-reference-front{opacity:1!important;transform:none!important}
 .opening.letter-revealed .envelope-object{transform:none!important}
-.opening.letter-revealed .click-to-open{
-  margin-top:clamp(52px,11vh,82px)!important;
-}
-@media(max-width:480px){
-  .envelope-button{width:min(90vw,420px)!important;aspect-ratio:1.69!important}
-  .envelope-letter{left:14%!important;right:14%!important;top:-18%!important;height:136%!important}
-  .opening.letter-revealed .envelope-letter{transform:translateY(-34%) scale(1)!important}
-  .wax-seal{width:clamp(48px,14vw,64px)!important}
+.wax-seal{display:none!important}
+@media(max-width:600px){
+  .envelope-button{width:min(90vw,470px)!important;aspect-ratio:1.50!important}
+  .envelope-letter{left:9%!important;right:9%!important;top:8%!important;height:84%!important;padding:16px 12px!important}
+  .opening.letter-revealed .envelope-letter{transform:translateY(-76%) scale(1)!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .envelope-letter,.envelope-reference-front:before,.wax-seal{transition-duration:.01ms!important}
+  .envelope-flap,.envelope-letter{transition-duration:.01ms!important;transition-delay:0s!important}
 }
