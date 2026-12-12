@@ -17,7 +17,7 @@ function setGuestError(message) {
   const envelopeButton = document.getElementById("openEnvelope"); if (envelopeButton) envelopeButton.disabled = true;
   const enterButton = document.getElementById("enterInvitationButton"); if (enterButton) enterButton.disabled = true;
   const loadStatus = document.getElementById("guestLoadStatus");
-  if (loadStatus) loadStatus.textContent = message;
+  if (loadStatus) { loadStatus.textContent = message; loadStatus.hidden = false; }
   const retryButton = document.getElementById("guestRetry");
   if (retryButton) retryButton.hidden = false;
   if (rsvpForm) {
@@ -178,7 +178,7 @@ function renderGuest(record) {
   const envelopeButton = document.getElementById("openEnvelope");
   if (envelopeButton) envelopeButton.disabled = false;
   const loadStatus = document.getElementById("guestLoadStatus");
-  if (loadStatus) loadStatus.textContent = "THE LETTER IS READY";
+  if (loadStatus) { loadStatus.textContent = "THE INVITATION IS READY"; loadStatus.hidden = false; }
   const retryButton = document.getElementById("guestRetry");
   if (retryButton) retryButton.hidden = true;
 }
@@ -189,7 +189,7 @@ function loadGuest() {
   if (envelopeButton) envelopeButton.disabled = true;
   if (retryButton) retryButton.hidden = true;
   const loadStatus = document.getElementById("guestLoadStatus");
-  if (loadStatus) loadStatus.textContent = "";
+  if (loadStatus) { loadStatus.textContent = ""; loadStatus.hidden = true; }
   if (!guestId) {
     setGuestError("Link undangan personal tidak ditemukan. Silakan gunakan link dari pengundang.");
     return;
