@@ -420,3 +420,45 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 .opening:after{border-color:#e6dccb88}
 .opening-kicker,.opening-subtitle,.opening-hint,.click-to-open,.opening-bottom-mark{color:#f4eee3;text-shadow:0 1px 5px #28211666}
 .opening-names{color:#fffaf0;text-shadow:0 2px 10px #2d251b55}
+
+/* V10.1 — neutral ivory palette, polished RSVP and category-specific attire */
+.opening{
+  background:linear-gradient(180deg,rgba(244,239,229,.18),rgba(232,222,207,.22)),url("opening-ivory-lace-background.jpg") center/cover no-repeat,#eee6d9;
+}
+.opening:after{border-color:rgba(255,250,240,.72)}
+.opening-kicker,.opening-subtitle,.click-to-open,.opening-bottom-mark{color:#6e6253;text-shadow:0 1px 2px rgba(255,255,255,.65)}
+.opening-names{color:#55483b;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.opening-names span{color:#a58f72}
+.opening-bottom-mark{color:#8b7d6a}
+.opening-inner{max-width:480px}
+.envelope-button:disabled{opacity:1;cursor:wait}
+.envelope-button:disabled .envelope-object{filter:grayscale(.08)}
+.opening.letter-revealed .envelope-letter{transform:translateY(-108%) scale(1.015);z-index:11}
+.opening.letter-revealed .envelope-object{transform:translateY(34px)}
+.opening.letter-revealed .click-to-open{opacity:1;pointer-events:auto}
+.click-to-open{margin-top:12px;padding:13px 25px;border:1px solid #a99a83;background:rgba(250,247,240,.84);color:#574b3d;font:8px "DM Sans",sans-serif;letter-spacing:.2em;box-shadow:0 5px 15px rgba(76,62,43,.08)}
+.click-to-open:disabled{opacity:.35}
+.collage-stamp{background:#b7a68d;color:#fffaf1;border-color:#eee5d5;box-shadow:0 5px 12px #51433322}
+.collage-photo img{filter:grayscale(.35) sepia(.08) saturate(.65)}
+.rsvp{padding-top:84px;padding-bottom:84px;background:linear-gradient(180deg,rgba(249,246,239,.45),rgba(236,229,217,.55))}
+.rsvp-card{max-width:470px;margin:0 auto;padding:38px clamp(20px,5vw,42px);background:rgba(250,248,243,.88);border:1px solid #d9cfbf;outline:1px solid rgba(255,255,255,.8);outline-offset:-7px;box-shadow:0 18px 45px rgba(83,68,48,.08);position:relative}
+.rsvp-card:before,.rsvp-card:after{content:"✧";position:absolute;left:50%;transform:translateX(-50%);color:#b6a58b;background:#faf8f3;padding:0 12px;font-size:13px}
+.rsvp-card:before{top:-8px}.rsvp-card:after{bottom:-8px}
+.rsvp-card .monogram{margin-bottom:12px}
+.rsvp-card>.section-kicker{font-size:7px;letter-spacing:.22em;margin:0 0 6px}
+.rsvp-card .script-heading{font-size:43px;margin:7px 0 10px}
+.rsvp-card .body-copy{font-size:14px;margin:0 auto 24px}
+.rsvp form{max-width:100%;gap:17px;margin:0;text-align:left}
+.rsvp fieldset{padding:0;margin:0;border:0}
+.rsvp legend{font:500 11px "DM Sans",sans-serif;letter-spacing:.04em;margin-bottom:12px;color:#655a4b}
+.rsvp .choice{display:flex!important;align-items:center;gap:12px;margin:9px 0!important;padding:13px 14px;border:1px solid #ded5c8;background:#f7f4ed;font:13px "Cormorant Garamond",serif!important;color:#5d554b;transition:border-color .2s,background .2s}
+.rsvp .choice:has(input:checked){border-color:#9d8c73;background:#eee7da}
+.rsvp .choice input{width:15px;height:15px;accent-color:#786a56;flex:0 0 auto}
+.rsvp .submit-button{border:1px solid #5d5041;background:#5d5041;color:#fbf8f1;padding:15px 18px;font:8px "DM Sans",sans-serif;letter-spacing:.2em;transition:background .2s,transform .2s}
+.rsvp .submit-button:hover{background:#796a55;transform:translateY(-1px)}
+.rsvp .submit-button:disabled{opacity:.6;transform:none}
+.rsvp .form-status{font-size:13px;line-height:1.5;margin:3px 0 0}
+.attire-groups{grid-template-columns:1fr!important;max-width:400px}
+.personal-attire{padding:28px 22px;background:linear-gradient(145deg,#faf8f2,#f0e9dd);box-shadow:0 10px 25px rgba(80,65,45,.06)}
+.personal-attire .section-kicker{margin:0 0 10px}
+@media(max-width:480px){.rsvp-card{padding:32px 20px}.rsvp-card .script-heading{font-size:39px}.click-to-open{margin-top:9px}}

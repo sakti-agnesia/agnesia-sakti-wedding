@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<audio id="weddingMusic" loop preload="none"></audio>
+<audio id="weddingMusic" loop preload="none"><source src="amore-mio-aiutami.mp3" type="audio/mpeg"></audio>
 
 <!-- OPENING / SEALED INVITATION -->
 <section class="opening" id="opening" aria-label="Wedding invitation opening">
@@ -21,13 +21,13 @@
     <p class="opening-kicker">A LOVE LETTER TO FOREVER</p>
     <h1 class="opening-names">Agnesia <span>&</span> Sakti</h1>
     <p class="opening-subtitle">SEVENTH OF FEBRUARY · 2027</p>
-    <button class="envelope-button" id="openEnvelope" type="button" aria-label="Open the wedding invitation">
+    <button class="envelope-button" id="openEnvelope" type="button" aria-label="Open the wedding invitation" disabled>
       <span class="envelope-shadow"></span>
       <span class="envelope-object" id="envelopeObject">
         <span class="envelope-back"></span>
         <span class="envelope-letter" id="invitationLetter">
           <span class="letter-kicker">YOU'RE INVITED</span>
-          <span class="letter-names" id="letterGuestName">Agnesia &amp; Sakti</span>
+          <span class="letter-names" id="letterGuestName">Memuat nama tamu…</span>
           <span class="letter-date">07 · 02 · 2027</span>
         </span>
         <span class="envelope-left"></span><span class="envelope-right"></span><span class="envelope-bottom"></span>
@@ -36,7 +36,7 @@
         <span class="wax-seal" aria-label="A and S wax seal"><img class="wax-mark" src="as-monogram-emboss-transparent.png" alt=""></span>
       </span>
     </button>
-    <p class="opening-hint" id="openingHint">A LITTLE LETTER FOR YOU</p><button class="click-to-open" id="openText" type="button" disabled>OPEN THE LETTER</button>
+<button class="click-to-open" id="openText" type="button" disabled>OPEN THE LETTER</button>
   </div>
   <span class="opening-bottom-mark">A LOVE LETTER TO FOREVER</span>
 </section>
@@ -66,7 +66,7 @@
     <h2 class="script-heading">Agnesia <i>&amp;</i> Sakti</h2>
     <p class="body-copy">A celebration of love, promises, and the beautiful beginning of forever.</p>
     <div class="music-player"><span class="music-note">♫</span><div><small>OUR WEDDING SOUNDTRACK</small><strong>Amore Mio Aiutami</strong><em>Piero Piccioni</em></div><button type="button" id="musicToggle" aria-label="Play wedding music">PLAY MUSIC <span>▶</span></button></div>
-    <div class="youtube-player" id="youtubePlayer" hidden><iframe id="musicFrame" title="Amore Mio Aiutami by Piero Piccioni" src="https://www.youtube-nocookie.com/embed/hG4fpefx1a0?enablejsapi=1&origin=https://sakti-agnesia.github.io" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
   </section>
 
   <!-- LOVE STORY -->
@@ -89,19 +89,7 @@
     <p class="story-signature">Agnesia & Sakti</p>
   </section>
 
-  <!-- WELCOME / INVITATION -->
-  <section class="invitation-card section reveal">
-    <div class="ornate-frame">
-      <p class="section-kicker">BISMILLAHIRRAHMANIRRAHIM</p>
-      <h2 class="script-heading">A day to remember</h2>
-      <p class="body-copy">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami. Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-      <div class="card-divider">✧</div>
-      <p class="guest-label">DEAR</p>
-      <div class="guest-recipient"><p class="guest-name" id="guestName">Memuat nama tamu…</p><span class="guest-category" id="guestCategory"></span></div>
-    </div>
-  </section>
-
-
+  <!-- Personalized guest name is shown on the opening letter. -->
 
   <!-- VENUE -->
   <section class="venue section reveal">
@@ -136,10 +124,7 @@
   <section class="attire section reveal">
     <p class="section-kicker">DRESS CODE</p><h2 class="script-heading">Attire</h2>
     <p class="body-copy">A little guide to the colors we have thoughtfully chosen for our celebration.</p>
-    <div class="attire-groups">
-      <div class="attire-group"><h3>REGULAR &amp; VIP GUESTS</h3><p>We kindly invite our friends and guests to wear <strong>BLACK</strong>.</p><div class="attire-swatch black-swatch"></div><span>BLACK · TIMELESS · ELEGANT</span></div>
-      <div class="attire-group"><h3>FAMILY</h3><p>For our beloved families, we would be delighted to see you in <strong>CREAM or CHAMPAGNE</strong>.</p><div class="attire-swatches"><i></i><i></i></div><span>CREAM · CHAMPAGNE</span></div>
-    </div>
+    <div class="attire-groups" id="personalizedDressCode" aria-live="polite"><p class="body-copy">Memuat dress code personal…</p></div>
   </section>
 
   <section class="no-kids section reveal"><div class="no-kids-card"><p class="section-kicker">A GENTLE NOTE</p><h2 class="script-heading">Adults Only</h2><p class="body-copy">With love and consideration, we kindly request that our celebration be an adults-only occasion. We hope you understand and thank you for helping us keep this day intimate and special.</p><span class="no-kids-flourish">— with love, A &amp; S —</span></div></section>
@@ -165,9 +150,9 @@
   </section>
 
   <!-- RSVP -->
-  <section class="rsvp section reveal">
+  <section class="rsvp section reveal"><div class="rsvp-card">
     <div class="monogram"><img src="as-monogram-emboss-transparent.png" alt="Monogram Agnesia and Sakti"></div>
-    <h2 class="script-heading">Kindly Reply</h2>
+    <p class="section-kicker">YOUR PRESENCE MEANS THE WORLD</p><h2 class="script-heading">Kindly Reply</h2>
     <p class="body-copy">We can't wait to celebrate with you. Please let us know whether you will be joining us.</p>
     <form id="rsvpForm">
       <input type="hidden" name="guestType" id="guestType" value="">
@@ -178,7 +163,7 @@
       </fieldset>
       <button class="submit-button" type="submit">KONFIRMASI KEHADIRAN</button>
       <p class="form-status" id="rsvpStatus" aria-live="polite"></p>
-    </form>
+    </form></div>
   </section>
 
   <footer class="closing">
