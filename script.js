@@ -352,8 +352,10 @@ function startWeddingMusic(options = {}) {
   if (playPromise && typeof playPromise.catch === "function") {
     playPromise.then(() => {
       document.querySelectorAll("#musicToggle,#footerMusicToggle").forEach(button => { button.textContent = "PAUSE MUSIC ♫"; });
+      document.getElementById("vinylRecord")?.classList.add("is-playing");
     }).catch(() => {
-      document.querySelectorAll("#musicToggle,#footerMusicToggle").forEach(button => { button.textContent = "ADD MUSIC FILE ♫"; });
+      document.querySelectorAll("#musicToggle,#footerMusicToggle").forEach(button => { button.textContent = "PLAY MUSIC ♫"; });
+      document.getElementById("vinylRecord")?.classList.remove("is-playing");
       if (!options.quietFailure) alert("File musik belum tersedia. Tambahkan file amore-mio-aiutami.mp3 ke folder utama website.");
     });
   }
@@ -362,7 +364,8 @@ function toggleWeddingMusic() {
   const audio = document.getElementById("weddingMusic");
   if (!audio) return;
   if (audio.paused) startWeddingMusic();
-  else { audio.pause(); document.querySelectorAll("#musicToggle,#footerMusicToggle").forEach(button => { button.textContent = "PLAY MUSIC ♫"; }); }
+  else { audio.pause(); document.getElementById("vinylRecord")?.classList.remove("is-playing"); document.querySelectorAll("#musicToggle,#footerMusicToggle").forEach(button => { button.textContent = "PLAY MUSIC ♫"; }); }
 }
 document.getElementById("musicToggle")?.addEventListener("click", toggleWeddingMusic);
 document.getElementById("footerMusicToggle")?.addEventListener("click", toggleWeddingMusic);
+document.getElementById("vinylRecord")?.addEventListener("click", toggleWeddingMusic);

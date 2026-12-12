@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<audio id="weddingMusic" loop preload="none"><source src="amore-mio-aiutami.mp3" type="audio/mpeg"></audio>
+<audio id="weddingMusic" loop preload="metadata"><source src="amore-mio-aiutami.mp3" type="audio/mpeg"></audio>
 
 <!-- OPENING / SEALED INVITATION -->
 <section class="opening" id="opening" aria-label="Wedding invitation opening">
@@ -36,7 +36,7 @@
         <span class="wax-seal" aria-label="A and S wax seal"><img class="wax-mark" src="as-monogram-emboss-transparent.png" alt=""></span>
       </span>
     </button>
-<button class="click-to-open" id="openText" type="button" disabled>OPEN THE LETTER</button>
+<button class="click-to-open" id="openText" type="button" disabled>ENTER THE INVITATION</button>
   </div>
   <span class="opening-bottom-mark">A LOVE LETTER TO FOREVER</span>
 </section>
@@ -55,17 +55,23 @@
   <!-- EDITORIAL WEDDING HERO -->
   <section class="editorial-hero section reveal">
     <p class="section-kicker">PLEASE JOIN US</p>
-    <div class="editorial-collage">
-      <div class="collage-photo photo-one"><img src="karsa-land-vintage.jpg" alt="Agnesia dan Sakti"></div>
-      <div class="collage-invite"><span class="mini-monogram">A&amp;S</span><small>SAVE THE DATE</small><strong>Agnesia <i>&amp;</i><br>Sakti</strong><span>07 · 02 · 2027</span></div>
-      <div class="collage-photo photo-two"><img src="wedding-couple-detail.jpg" alt="Wedding memories" onerror="this.style.display='none'"></div>
-      <div class="collage-stamp">07<br><small>FEB</small><br>27</div>
-      <div class="collage-flower flower-left">✿</div><div class="collage-flower flower-right">✿</div>
+    <div class="editorial-stage">
+      <div class="editorial-photo-frame frame-back"><img src="karsa-land-vintage.jpg" alt="Karsa Land Bandung"></div>
+      <div class="editorial-invite-card"><span class="mini-monogram">A&amp;S</span><small>SAVE THE DATE</small><strong>Agnesia <i>&amp;</i><br>Sakti</strong><span>07 · 02 · 2027</span></div>
+      <div class="vinyl-record" id="vinylRecord" aria-label="Play Amore Mio Aiutami by Piero Piccioni">
+        <div class="vinyl-grooves"></div>
+        <div class="vinyl-label"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero_Piccioni_Look.jpg?width=500" alt="Piero Piccioni portrait"><span>PIERO PICCIONI</span></div>
+        <span class="vinyl-center"></span>
+      </div>
+      <div class="editorial-date-seal">07<small>FEBRUARY</small>27</div>
+      <div class="editorial-photo-frame frame-front"><img src="wedding-couple-detail.jpg" alt="Wedding portrait"></div>
+      <span class="editorial-flower flower-left">✿</span><span class="editorial-flower flower-right">✿</span>
     </div>
-    <p class="section-kicker">SUNDAY · 7 FEBRUARY 2027</p>
+    <p class="section-kicker editorial-date-line">SUNDAY · 7 FEBRUARY 2027</p>
     <h2 class="script-heading">Agnesia <i>&amp;</i> Sakti</h2>
     <p class="body-copy">A celebration of love, promises, and the beautiful beginning of forever.</p>
-    <div class="music-player"><span class="music-note">♫</span><div><small>OUR WEDDING SOUNDTRACK</small><strong>Amore Mio Aiutami</strong><em>Piero Piccioni</em></div><button type="button" id="musicToggle" aria-label="Play wedding music">PLAY MUSIC <span>▶</span></button></div>
+    <div class="music-player vinyl-controls"><div class="music-track"><small>OUR WEDDING SOUNDTRACK</small><strong>Amore Mio Aiutami</strong><em>Composed by Piero Piccioni</em></div><button type="button" id="musicToggle" aria-label="Play wedding music"><span class="play-symbol">▶</span><span class="music-action-label">PLAY MUSIC</span></button></div>
+    <p class="music-credit">Portrait: Piero Piccioni · Wikimedia Commons</p>
 
   </section>
 
