@@ -826,25 +826,3 @@ html.guest-pending .closing{visibility:hidden}
  .editorial-date-seal{width:78px!important;height:78px!important}
  .editorial-hero{padding-left:14px;padding-right:14px}
 }
-
-
-/* V10.6 — align family attire labels directly beneath their swatches */
-.attire-swatches{
-  display:flex!important;align-items:flex-start!important;justify-content:center!important;
-  gap:18px!important;min-height:0!important;margin:14px auto 0!important;
-}
-.attire-swatches .swatch-item{
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:flex-start!important;gap:9px!important;min-width:72px;
-  margin:0!important;line-height:1!important;
-}
-.attire-swatches .swatch-item i{
-  display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
-  margin:0!important;border-radius:50%!important;
-}
-.attire-swatches .swatch-item:first-child i{background:#eee4d2!important;border:1px solid #d8cbb6}
-.attire-swatches .swatch-item:nth-child(2) i{background:#d7c4a5!important;border:1px solid #c4b08f}
-.attire-swatches .swatch-item small{
-  display:block!important;font:9px "DM Sans",sans-serif!important;letter-spacing:.12em!important;
-  color:#776b5c!important;white-space:nowrap!important;text-align:center!important;
-}

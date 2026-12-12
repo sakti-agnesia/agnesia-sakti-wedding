@@ -40,7 +40,7 @@ function applyGuestPresentation(record) {
   const dress = document.getElementById("personalizedDressCode");
   if (dress) {
     dress.innerHTML = family
-      ? `<article class="attire-group personal-attire"><p class="section-kicker">KHUSUS KELUARGA</p><h3>CREAM / CHAMPAGNE</h3><p>Kami mengundang keluarga tercinta untuk mengenakan busana bernuansa <strong>krem atau champagne</strong> agar selaras dengan suasana hari bahagia kami.</p><div class="attire-swatches"><span class="swatch-item"><i></i><small>KREM</small></span><span class="swatch-item"><i></i><small>CHAMPAGNE</small></span></div></article>`
+      ? `<article class="attire-group personal-attire"><p class="section-kicker">KHUSUS KELUARGA</p><h3>CREAM / CHAMPAGNE</h3><p>Kami mengundang keluarga tercinta untuk mengenakan busana bernuansa <strong>krem atau champagne</strong> agar selaras dengan suasana hari bahagia kami.</p><div class="attire-swatches"><i></i><i></i></div><span>KREM · CHAMPAGNE</span></article>`
       : `<article class="attire-group personal-attire"><p class="section-kicker">A NOTE ON ATTIRE</p><h3>BLACK ATTIRE</h3><p>We kindly invite you to wear <strong>black</strong> for an elegant and timeless look that complements our celebration.</p><div class="attire-swatch black-swatch"></div><span>BLACK · TIMELESS · ELEGANT</span></article>`;
   }
   const set = (selector, text) => { const el=document.querySelector(selector); if(el) el.textContent=text; };
