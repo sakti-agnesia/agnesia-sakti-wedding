@@ -45,7 +45,9 @@ function applyGuestPresentation(record) {
   }
   const set = (selector, text) => { const el=document.querySelector(selector); if(el) el.textContent=text; };
   if (family) {
-    set(".opening-kicker", "SURAT CINTA UNTUK SELAMANYA"); set(".opening-subtitle", "TUJUH FEBRUARI · 2027"); set(".letter-kicker", "UNDANGAN UNTUK ANDA"); set("#openText", "BUKA UNDANGAN"); set(".opening-bottom-mark", "DENGAN CINTA, AGNESIA & SAKTI");
+    /* Family guests: keep the envelope-opening screen in English.
+       The invitation content below remains Indonesian after the guest enters. */
+    set(".opening-kicker", "A LOVE LETTER TO FOREVER"); set(".opening-subtitle", "SEVENTH OF FEBRUARY · 2027"); set(".letter-kicker", "YOU'RE INVITED"); set("#openText", "ENTER THE INVITATION"); set(".opening-bottom-mark", "A LOVE LETTER TO FOREVER");
     set(".intro .section-kicker", "PERAYAAN PERNIKAHAN KAMI"); set(".intro-date", "MINGGU, 7 FEBRUARI 2027 · BANDUNG, INDONESIA");
     set(".editorial-hero .section-kicker", "DENGAN HORMAT KAMI MENGUNDANG"); set(".editorial-hero .script-heading", "Agnesia & Sakti");
     set(".editorial-hero .editorial-date-line", "MINGGU · 7 FEBRUARI 2027");

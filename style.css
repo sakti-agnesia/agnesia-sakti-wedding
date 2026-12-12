@@ -1074,3 +1074,48 @@ html.guest-pending .closing{visibility:hidden}
     transform:translateY(-92%) scale(1)!important;
   }
 }
+
+
+
+/* V14 — restore balanced letter-to-envelope proportions.
+   The letter should read as a real invitation insert, not a small card.
+   Keep a narrow, even envelope border around it on desktop and mobile. */
+.envelope-letter{
+  left:11%!important;
+  right:11%!important;
+  top:9%!important;
+  height:82%!important;
+  padding:10px 12px!important;
+  box-sizing:border-box!important;
+  gap:5px!important;
+}
+.opening.letter-revealed .envelope-letter{
+  left:11%!important;
+  right:11%!important;
+  top:9%!important;
+  height:82%!important;
+  transform:translateY(-96%) scale(1)!important;
+}
+@media(max-width:600px){
+  .envelope-letter{
+    left:12%!important;
+    right:12%!important;
+    top:9%!important;
+    height:80%!important;
+    padding:8px 10px!important;
+    gap:4px!important;
+  }
+  .opening.letter-revealed .envelope-letter{
+    left:12%!important;
+    right:12%!important;
+    top:9%!important;
+    height:80%!important;
+    transform:translateY(-96%) scale(1)!important;
+  }
+  .envelope-letter .letter-kicker{
+    font-size:6px!important;
+  }
+  .envelope-letter .letter-names{
+    font-size:clamp(20px,5.5vw,26px)!important;
+  }
+}
