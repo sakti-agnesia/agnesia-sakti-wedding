@@ -12,26 +12,11 @@ const statusNode = document.getElementById("rsvpStatus");
 let guestRecord = null;
 let guestLoaded = false;
 
-function setGuestLoading(message = "Memuat undangan personal…") {
-  const status = document.getElementById("guestLoadStatus");
-  const retry = document.getElementById("guestRetry");
-  if (status) { status.textContent = message; status.classList.remove("is-error"); }
-  if (retry) retry.hidden = true;
-  const envelopeButton = document.getElementById("openEnvelope");
-  if (envelopeButton) envelopeButton.disabled = true;
-  const openText = document.getElementById("openText");
-  if (openText) openText.disabled = true;
-}
-
 function setGuestError(message) {
-  if (guestNode) guestNode.textContent = "Nama tamu belum dapat dimuat";
+  if (guestNode) guestNode.textContent = "";
   const envelopeButton = document.getElementById("openEnvelope"); if (envelopeButton) envelopeButton.disabled = true;
   const letterName = document.getElementById("letterGuestName"); if (letterName) letterName.textContent = "Undangan personal";
   if (statusNode) statusNode.textContent = message;
-  const loadStatus = document.getElementById("guestLoadStatus");
-  const retry = document.getElementById("guestRetry");
-  if (loadStatus) { loadStatus.textContent = message; loadStatus.classList.add("is-error"); }
-  if (retry) retry.hidden = false;
   if (rsvpForm) {
     rsvpForm.querySelectorAll("input, textarea, button").forEach(el => { el.disabled = true; });
   }
@@ -50,10 +35,12 @@ function applyGuestPresentation(record) {
   const family = category.startsWith("keluarga");
   document.documentElement.lang = family ? "id" : "en";
   document.body.classList.toggle("family-language", family);
+  document.documentElement.classList.remove("guest-pending");
+  document.documentElement.classList.add(family ? "guest-family" : "guest-international");
   const dress = document.getElementById("personalizedDressCode");
   if (dress) {
     dress.innerHTML = family
-      ? `<article class="attire-group personal-attire"><p class="section-kicker">KHUSUS KELUARGA</p><h3>CREAM / CHAMPAGNE</h3><p>Kami mengundang keluarga tercinta untuk mengenakan busana bernuansa <strong>krem atau champagne</strong> agar selaras dengan suasana hari bahagia kami.</p><div class="attire-swatches"><i></i><i></i></div><span>KREM · CHAMPAGNE</span></article>`
+      ? `<article class="attire-group personal-attire"><p class="section-kicker">KHUSUS KELUARGA</p><h3>CREAM / CHAMPAGNE</h3><p>Kami mengundang keluarga tercinta untuk mengenakan busana bernuansa <strong>krem atau champagne</strong> agar selaras dengan suasana hari bahagia kami.</p><div class="attire-swatches"><span class="swatch-item"><i></i><small>KREM</small></span><span class="swatch-item"><i></i><small>CHAMPAGNE</small></span></div></article>`
       : `<article class="attire-group personal-attire"><p class="section-kicker">A NOTE ON ATTIRE</p><h3>BLACK ATTIRE</h3><p>We kindly invite you to wear <strong>black</strong> for an elegant and timeless look that complements our celebration.</p><div class="attire-swatch black-swatch"></div><span>BLACK · TIMELESS · ELEGANT</span></article>`;
   }
   const set = (selector, text) => { const el=document.querySelector(selector); if(el) el.textContent=text; };
@@ -61,6 +48,13 @@ function applyGuestPresentation(record) {
     set(".opening-kicker", "SURAT CINTA UNTUK SELAMANYA"); set(".opening-subtitle", "TUJUH FEBRUARI · 2027"); set(".letter-kicker", "UNDANGAN UNTUK ANDA"); set("#openText", "BUKA UNDANGAN"); set(".opening-bottom-mark", "DENGAN CINTA, AGNESIA & SAKTI");
     set(".intro .section-kicker", "PERAYAAN PERNIKAHAN KAMI"); set(".intro-date", "MINGGU, 7 FEBRUARI 2027 · BANDUNG, INDONESIA");
     set(".editorial-hero .section-kicker", "DENGAN HORMAT KAMI MENGUNDANG"); set(".editorial-hero .script-heading", "Agnesia & Sakti");
+    set(".editorial-hero .editorial-date-line", "MINGGU · 7 FEBRUARI 2027");
+    set(".editorial-hero .body-copy", "Perayaan cinta, janji, dan awal perjalanan baru yang akan kami kenang selamanya.");
+    set(".editorial-hero .music-track small", "LAGU PENGIRING PERNIKAHAN KAMI");
+    set(".editorial-hero .music-track em", "Karya Piero Piccioni");
+    set(".editorial-hero .music-action-label", "PUTAR MUSIK");
+    set(".editorial-hero .music-credit", "Potret: Piero Piccioni");
+
     set(".love-story .script-heading", "Kisah Cinta Kami");
     set(".intro-copy", "Bersama keluarga tercinta, kami mengundang Anda untuk hadir dan menjadi bagian dari hari istimewa kami.");
     set(".editorial-hero .body-copy", "Sebuah perayaan cinta, janji, dan awal perjalanan baru yang akan kami kenang selamanya.");
@@ -95,6 +89,12 @@ function applyGuestPresentation(record) {
     set(".opening-kicker", "A LOVE LETTER TO FOREVER"); set(".opening-subtitle", "SEVENTH OF FEBRUARY · 2027"); set(".letter-kicker", "YOU'RE INVITED"); set("#openText", "ENTER THE INVITATION"); set(".opening-bottom-mark", "A LOVE LETTER TO FOREVER");
     set(".intro .section-kicker", "THE WEDDING CELEBRATION OF"); set(".intro-date", "SUNDAY, 7 FEBRUARY 2027 · BANDUNG, INDONESIA");
     set(".editorial-hero .section-kicker", "PLEASE JOIN US"); set(".love-story .script-heading", "Our Love Story");
+    set(".editorial-hero .editorial-date-line", "SUNDAY · 7 FEBRUARY 2027");
+    set(".editorial-hero .music-track small", "OUR WEDDING SOUNDTRACK");
+    set(".editorial-hero .music-track em", "Composed by Piero Piccioni");
+    set(".editorial-hero .music-action-label", "PLAY MUSIC");
+    set(".editorial-hero .music-credit", "Portrait: Piero Piccioni");
+
     set(".gift .section-kicker", "BANK TRANSFER"); set(".gift .registry-heading", "Send Us a Gift"); set(".gift .registry-note .section-kicker", "A THOUGHTFUL GESTURE"); set(".gift .registry-coming", "OUR WISHLIST IS BEING PREPARED"); set(".gift .copy-button", "COPY ACCOUNT");
     ["DAYS","HOURS","MINUTES","SECONDS"].forEach((v,i)=>{const el=document.querySelector(`.countdown div:nth-child(${i+1}) span`);if(el)el.textContent=v;});
     set(".intro-copy", "Together with our beloved families, we joyfully invite you to celebrate the beginning of our forever.");
@@ -103,8 +103,8 @@ function applyGuestPresentation(record) {
     set(".venue .body-copy", "It would mean so much to have you with us on our special day."); set(".venue .outline-link", "VIEW LOCATION");
     set(".schedule .section-kicker", "SAVE THE DATE"); set(".schedule .script-heading", "Schedule of Events"); set(".schedule-date", "SUNDAY · 07 FEBRUARY 2027");
     const events=document.querySelectorAll(".schedule-item");
-    if(events[0]) { events[0].querySelector("h3").textContent="Wedding Ceremony"; events[0].querySelector("p").textContent="As we exchange our vows and begin our life together."; events[0].querySelector(".schedule-time").textContent="15.30 — 17.00 WIB"; }
-    if(events[1]) { events[1].querySelector("h3").textContent="Wedding Reception"; events[1].querySelector("p").textContent="Join us as we celebrate love with family and friends."; events[1].querySelector(".schedule-time").textContent="18.30 — 21.00 WIB"; }
+    if(events[0]) { events[0].querySelector("h3").textContent="Wedding Ceremony"; events[0].querySelector("p").textContent="As we exchange our vows and begin our life together."; events[0].querySelector(".schedule-time").textContent="03.30 PM — 05.00 PM"; }
+    if(events[1]) { events[1].querySelector("h3").textContent="Wedding Reception"; events[1].querySelector("p").textContent="Join us as we celebrate love with family and friends."; events[1].querySelector(".schedule-time").textContent="06.30 PM — 09.00 PM"; }
     set(".attire .section-kicker", "DRESS CODE"); set(".attire .script-heading", "Attire"); set(".attire > .body-copy", "A little guide to the colors we have thoughtfully chosen for our celebration.");
     set(".no-kids .section-kicker", "A GENTLE NOTE"); set(".no-kids .script-heading", "Adults Only");
     set(".no-kids .body-copy", "With love and consideration, we kindly request that our celebration be an adults-only occasion. Thank you for your understanding and for helping us keep this day intimate and special.");
@@ -152,6 +152,7 @@ function renderGuest(record) {
   guestRecord = record;
   guestLoaded = true;
   if (guestNode) guestNode.textContent = record.name;
+  document.documentElement.classList.remove("guest-pending");
   if (guestCategoryNode) {
     const categoryLabels = {
       "keluarga agnesia": "Keluarga Agnesia",
@@ -173,50 +174,24 @@ function renderGuest(record) {
   applyGuestPresentation(record);
   const envelopeButton = document.getElementById("openEnvelope");
   if (envelopeButton) envelopeButton.disabled = false;
-  const loadStatus = document.getElementById("guestLoadStatus");
-  if (loadStatus) { loadStatus.textContent = "Undangan personal untuk " + record.name; loadStatus.classList.remove("is-error"); }
-  const retry = document.getElementById("guestRetry");
-  if (retry) retry.hidden = true;
 }
 
-let guestLookupAttempts = 0;
 function loadGuest() {
   if (!guestId) {
-    setGuestError("Link undangan personal tidak ditemukan. Silakan gunakan link yang diberikan pengundang.");
+    setGuestError("Link undangan personal tidak ditemukan. Silakan gunakan link dari pengundang.");
     return;
   }
-  guestLookupAttempts += 1;
-  setGuestLoading(guestLookupAttempts > 1 ? "Mencoba memuat ulang data undangan…" : "Memuat undangan personal…");
-  const callback = "guestLookup_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2);
+  const callback = "guestLookup_" + Math.random().toString(36).slice(2);
   const script = document.createElement("script");
-  let finished = false;
-  const cleanup = () => {
-    try { delete window[callback]; } catch (_) { window[callback] = undefined; }
-    script.remove();
-  };
-  const finishError = message => {
-    if (finished) return;
-    finished = true;
-    window.clearTimeout(timer);
-    cleanup();
-    setGuestError(message);
-  };
-  const timer = window.setTimeout(() => {
-    finishError("Data tamu belum mendapat respons dari server. Periksa koneksi internet, lalu coba muat ulang.");
-  }, 15000);
+  const cleanup = () => { try { delete window[callback]; } catch (_) {} script.remove(); };
+  const timer = window.setTimeout(() => { cleanup(); setGuestError("Data undangan belum dapat dimuat. Periksa koneksi atau hubungi pengantin."); }, 12000);
   window[callback] = response => {
-    if (finished) return;
-    finished = true;
-    window.clearTimeout(timer);
-    cleanup();
-    if (response && response.ok && response.guest && response.guest.name) {
-      renderGuest(response.guest);
-    } else {
-      setGuestError((response && response.message) || "ID undangan tidak ditemukan. Periksa kembali link personal tamu.");
-    }
+    window.clearTimeout(timer); cleanup();
+    if (response && response.ok && response.guest && response.guest.name) renderGuest(response.guest);
+    else setGuestError((response && response.message) || "Link undangan tidak dikenali. Silakan hubungi pengantin.");
   };
-  script.onerror = () => finishError("Koneksi ke layanan data tamu gagal. Coba muat ulang atau periksa deployment Apps Script.");
-  script.src = `${APPS_SCRIPT_URL}?action=guest&id=${encodeURIComponent(guestId)}&callback=${encodeURIComponent(callback)}&t=${Date.now()}`;
+  script.onerror = () => { window.clearTimeout(timer); cleanup(); setGuestError("Gagal memuat data undangan. Silakan coba lagi."); };
+  script.src = `${APPS_SCRIPT_URL}?action=guest&id=${encodeURIComponent(guestId)}&callback=${callback}`;
   document.head.appendChild(script);
 }
 loadGuest();
@@ -251,10 +226,6 @@ function enterInvitation() {
 }
 document.getElementById("openEnvelope")?.addEventListener("click", revealLetter);
 document.getElementById("openText")?.addEventListener("click", enterInvitation);
-document.getElementById("guestRetry")?.addEventListener("click", () => {
-  if (guestLoaded) return;
-  loadGuest();
-});
 
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
