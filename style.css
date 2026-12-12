@@ -1499,3 +1499,108 @@ html.guest-pending .closing{visibility:hidden}
 @media(prefers-reduced-motion:reduce){
   .envelope-flap,.envelope-letter{transition-duration:.01ms!important;transition-delay:0s!important}
 }
+
+/* V23 — one-piece lace envelope + restrained, natural letter emergence */
+.envelope-button{
+  width:min(82vw,390px);
+  aspect-ratio:401 / 333;
+  padding:0;
+  margin:0 auto 18px;
+  perspective:none;
+  overflow:visible;
+}
+.envelope-object.envelope-single-piece{
+  position:absolute;
+  inset:0;
+  display:block;
+  overflow:visible;
+  transform:none!important;
+  filter:drop-shadow(0 13px 17px rgba(62,51,39,.19));
+}
+.envelope-single-image{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  user-select:none;
+  pointer-events:none;
+  backface-visibility:hidden;
+}
+.envelope-letter{
+  position:absolute;
+  z-index:2;
+  left:9%;
+  right:9%;
+  top:40%;
+  height:88%;
+  box-sizing:border-box;
+  padding:22px 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  overflow:hidden;
+  opacity:1;
+  transform:translateY(115%);
+  transform-origin:50% 50%;
+  border:1px solid #e3d9c9;
+  background:linear-gradient(155deg,#fffefa 0%,#f8f4ec 72%,#eee6d9 100%);
+  box-shadow:0 9px 20px rgba(59,47,34,.16),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:none;
+  will-change:transform;
+}
+.envelope-letter:before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid rgba(183,157,119,.48);
+  pointer-events:none;
+}
+.envelope-letter:after{
+  content:"";
+  position:absolute;
+  inset:15px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.62),transparent 65%);
+  pointer-events:none;
+}
+.envelope-letter > *{position:relative;z-index:1}
+.letter-kicker{
+  font:600 8px "DM Sans",sans-serif;
+  letter-spacing:.28em;
+  color:#8d7b62;
+}
+.letter-names{
+  max-width:100%;
+  font:italic clamp(22px,5.5vw,31px)/1.15 "Cormorant Garamond",Georgia,serif;
+  color:#4c4033;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+/* The sheet stays behind the complete envelope until it reaches the opening edge. */
+.opening.letter-revealed .envelope-letter{
+  animation:laceLetterRise 1.9s cubic-bezier(.22,.72,.18,1) .12s both;
+}
+@keyframes laceLetterRise{
+  0%{z-index:2;transform:translateY(115%);box-shadow:0 5px 12px rgba(59,47,34,.08)}
+  54%{z-index:2;transform:translateY(18%);box-shadow:0 7px 14px rgba(59,47,34,.12)}
+  55%{z-index:8;transform:translateY(15%);box-shadow:0 10px 20px rgba(59,47,34,.16)}
+  100%{z-index:8;transform:translateY(-48%);box-shadow:0 17px 27px rgba(59,47,34,.2)}
+}
+.opening.letter-revealed .envelope-single-image{transform:none;opacity:1}
+.opening.letter-revealed .envelope-flap,
+.opening.letter-revealed .envelope-reference-front,
+.opening.letter-revealed .wax-seal{display:none!important}
+.opening.letter-revealed .click-to-open{opacity:1;pointer-events:auto;transform:translateY(0)}
+@media(max-width:480px){
+  .envelope-button{width:min(84vw,360px);margin-bottom:12px}
+  .envelope-letter{left:9%;right:9%;height:88%;padding:18px 10px}
+  .letter-kicker{font-size:7px}
+  .letter-names{font-size:clamp(21px,6vw,28px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .opening.letter-revealed .envelope-letter{animation-duration:.01ms;animation-delay:0ms}
+}
