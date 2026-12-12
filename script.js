@@ -21,8 +21,6 @@ function setGuestError(message) {
   const retryButton = document.getElementById("guestRetry");
   if (retryButton) retryButton.hidden = false;
   if (rsvpForm) rsvpForm.querySelectorAll("input, textarea, button").forEach(el => { el.disabled = true; });
-  const wishesForm = document.getElementById("wishesForm");
-  if (wishesForm) wishesForm.querySelectorAll("textarea, button").forEach(el => { el.disabled = true; });
 }
 
 function isFamilyGuest() { return String(guestRecord?.category || "").toLowerCase().includes("keluarga"); }
@@ -88,8 +86,8 @@ function applyGuestPresentation(record) {
     const choiceCards=document.querySelectorAll("#rsvpForm .choice-card");
     if(choiceCards[0]) { const title=choiceCards[0].querySelector(".choice-title"); const detail=choiceCards[0].querySelector(".choice-content small"); if(title) title.textContent="Dengan senang hati"; if(detail) detail.textContent="Saya akan hadir"; }
     if(choiceCards[1]) { const title=choiceCards[1].querySelector(".choice-title"); const detail=choiceCards[1].querySelector(".choice-content small"); if(title) title.textContent="Mohon maaf"; if(detail) detail.textContent="Saya belum dapat hadir"; }
-    set("#rsvpForm .submit-button", "KIRIM KONFIRMASI");
-    set(".wishes-form .section-kicker", "SEPATAH KATA DARI HATI"); set(".wishes-heading", "Ucapan & Doa"); set(".wishes-intro", "Tinggalkan pesan dan doa terbaik untuk awal perjalanan baru kami."); set(".wishes-label", "Tuliskan ucapan Anda"); set("#wishMessage", ""); const wishBox=document.getElementById("wishMessage"); if(wishBox) wishBox.placeholder="Tuliskan ucapan dan doa di sini…"; set(".wishes-submit", "KIRIM UCAPAN");
+    set("#rsvpForm .submit-button", "KIRIM RSVP & UCAPAN");
+    set(".wishes-kicker", "SEPATAH KATA DARI HATI"); set(".wishes-heading", "Ucapan & Doa"); set(".wishes-intro", "Tinggalkan pesan dan doa terbaik untuk awal perjalanan baru kami."); set(".wishes-label", "Tuliskan ucapan Anda (opsional)"); const wishBox=document.getElementById("wishMessage"); if(wishBox) wishBox.placeholder="Tuliskan ucapan dan doa di sini…";
     set(".countdown div:nth-child(1) span", "HARI"); set(".countdown div:nth-child(2) span", "JAM"); set(".countdown div:nth-child(3) span", "MENIT"); set(".countdown div:nth-child(4) span", "DETIK");
     set(".closing .script-heading", "Terima Kasih"); set(".closing .body-copy", "Terima kasih telah menjadi bagian dari cerita kami. Semoga hari-hari Anda selalu dipenuhi cinta dan kebahagiaan.");
     set("#musicToggle", "PUTAR MUSIK ♫"); set("#footerMusicToggle", "♫  PUTAR MUSIK");
@@ -124,8 +122,8 @@ function applyGuestPresentation(record) {
     const choiceCards=document.querySelectorAll("#rsvpForm .choice-card");
     if(choiceCards[0]) { const title=choiceCards[0].querySelector(".choice-title"); const detail=choiceCards[0].querySelector(".choice-content small"); if(title) title.textContent="Joyfully Accepts"; if(detail) detail.textContent="I will be attending"; }
     if(choiceCards[1]) { const title=choiceCards[1].querySelector(".choice-title"); const detail=choiceCards[1].querySelector(".choice-content small"); if(title) title.textContent="Regretfully Declines"; if(detail) detail.textContent="I’m sorry, I won’t be able to attend"; }
-    set("#rsvpForm .submit-button", "SEND RSVP");
-    set(".wishes-form .section-kicker", "A FEW WORDS FROM THE HEART"); set(".wishes-heading", "Wedding Wishes"); set(".wishes-intro", "Leave a little note, prayer, or wish for our new chapter."); set(".wishes-label", "Your message"); const wishBox=document.getElementById("wishMessage"); if(wishBox) wishBox.placeholder="Write your wishes here…"; set(".wishes-submit", "SEND YOUR WISHES");
+    set("#rsvpForm .submit-button", "SEND RSVP & WISHES");
+    set(".wishes-kicker", "A FEW WORDS FROM THE HEART"); set(".wishes-heading", "Wedding Wishes"); set(".wishes-intro", "Leave a little note, prayer, or wish for our new chapter."); set(".wishes-label", "Your message (optional)"); const wishBox=document.getElementById("wishMessage"); if(wishBox) wishBox.placeholder="Write your wishes here…";
     set(".closing .script-heading", "Thank You"); set(".closing .body-copy", "Thank you for being part of our story. Until then, may your days be filled with love and happiness.");
     set("#musicToggle", "PLAY MUSIC ♫"); set("#footerMusicToggle", "♫  MUSIC");
   }
@@ -180,8 +178,6 @@ function renderGuest(record) {
     guestCategoryNode.hidden = !displayCategory;
   }
   if (guestTypeInput) guestTypeInput.value = record.category;
-  const wishesForm = document.getElementById("wishesForm");
-  if (wishesForm) wishesForm.querySelectorAll("textarea, button").forEach(el => { el.disabled = false; });
   applyGuestPresentation(record);
   const envelopeButton = document.getElementById("openEnvelope");
   if (envelopeButton) envelopeButton.disabled = false;
@@ -300,54 +296,40 @@ function showGuestPass() {
 }
 function createGuestPassPdf() {
   if (!guestRecord) return;
-  const categoryLabels = {
-    "keluarga agnesia": "KELUARGA AGNESIA",
-    "keluarga sakti": "KELUARGA SAKTI",
-    "tamu reguler": "REGULAR",
-    "reguler": "REGULAR",
-    "regular": "REGULAR",
-    "tamu vip": "VIP",
-    "vip": "VIP"
-  };
+  const categoryLabels = {"keluarga agnesia":"KELUARGA AGNESIA","keluarga sakti":"KELUARGA SAKTI","tamu reguler":"REGULAR","reguler":"REGULAR","regular":"REGULAR","tamu vip":"VIP","vip":"VIP"};
   const category = categoryLabels[String(guestRecord.category || "").toLowerCase()] || String(guestRecord.category || "").toUpperCase();
-  const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
-  const w = window.open("", "_blank", "width=760,height=900");
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const issued = new Intl.DateTimeFormat("id-ID", {dateStyle:"long", timeStyle:"short", timeZone:"Asia/Jakarta"}).format(new Date());
+  const monogramUrl = new URL("as-monogram-emboss-transparent.png", window.location.href).href;
+  const title = `Guest Pass - ${guestRecord.name} - Agnesia & Sakti`;
+  const w = window.open("", "AgnesiaSaktiGuestPass", "width=760,height=980");
   if (!w) { alert("Izinkan pop-up untuk membuat PDF Guest Pass."); return; }
-  w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Guest Pass - ${safe(guestRecord.name)}</title>
+  w.document.open();
+  w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safe(title)}</title>
   <style>
-  @page{size:A5 portrait;margin:12mm}*{box-sizing:border-box}body{margin:0;background:#eeeae1;color:#51483d;font-family:Georgia,serif}
-  .pass{min-height:180mm;border:1px solid #b9aa91;padding:18mm 13mm;text-align:center;position:relative;background:linear-gradient(145deg,#f8f5ee,#eee7da)}
-  .pass:before{content:"";position:absolute;inset:4mm;border:1px solid #d0c4b1;pointer-events:none}
-  .monogram{font-size:34px;letter-spacing:-5px;color:#c1b49e;text-shadow:1px 1px #fff,-1px -1px #b2a58f}
-  .kicker{font:10px Arial,sans-serif;letter-spacing:3px;color:#8b7d68;margin-top:8px}
-  h1{font-size:34px;font-style:italic;font-weight:400;margin:12px 0 5px}
-  .date{font:10px Arial,sans-serif;letter-spacing:2px;color:#8b7d68}
-  .rule{border:0;border-top:1px solid #cfc3b0;margin:22px 0}
-  .label{font:10px Arial,sans-serif;letter-spacing:3px;color:#8b7d68}
-  .name{font-size:27px;font-style:italic;margin:12px 0 7px}
-  .category{font:11px Arial,sans-serif;letter-spacing:2px;color:#8b7d68}
-  .status{display:inline-block;margin:18px auto;padding:8px 18px;border:1px solid #9a8d76;font:10px Arial,sans-serif;letter-spacing:2px}
-  .details{display:flex;justify-content:center;gap:12px;margin:8px 0 24px}
-  .detail{background:#e5ddcf;padding:12px 18px;min-width:115px}
-  .detail small{display:block;font:9px Arial,sans-serif;letter-spacing:1px;color:#887a65}
-  .detail strong{display:block;font-size:20px;font-weight:400;margin-top:5px}
-  .venue{font-size:15px;margin-top:24px}.address{font:10px Arial,sans-serif;color:#8b7d68}
-  .footer{font:10px Arial,sans-serif;letter-spacing:1px;color:#8b7d68;margin-top:24px}
-  .print{margin:18px auto;display:block;padding:12px 24px;border:0;background:#51483d;color:white;letter-spacing:1px}
-  @media print{body{background:white}.pass{min-height:180mm}.print{display:none}}
-  </style></head><body><main class="pass">
-  <div class="monogram">A&amp;S</div><div class="kicker">THE WEDDING CELEBRATION</div>
-  <h1>Agnesia &amp; Sakti</h1><div class="date">07 FEBRUARY 2027 · LEMBANG</div><hr class="rule">
-  <div class="label">DIGITAL GUEST PASS</div><div class="name">${safe(guestRecord.name)}</div>
-  <div class="category">${safe(category)}</div><div class="status">CONFIRMED ATTENDING</div>
-  <div class="details"><div class="detail"><small>GUEST ALLOCATION</small><strong>${safe(guestRecord.quota)} Persons</strong></div>
-  <div class="detail"><small>INVITATION ID</small><strong>${safe(guestRecord.id)}</strong></div></div>
-  <hr class="rule"><div class="venue">Karsa Land Lembang</div>
-  <div class="address">Lembang, Kabupaten Bandung Barat</div>
-  <div class="footer">WE LOOK FORWARD TO CELEBRATING WITH YOU</div></main>
-  <button class="print" onclick="window.print()">SIMPAN / CETAK PDF</button>
-  <script>window.onload=()=>setTimeout(()=>window.print(),400);</script></body></html>`);
+  @page{size:A5 portrait;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{width:148mm;height:210mm;margin:0;padding:0;background:#eee9df;color:#51483d;font-family:Georgia,'Times New Roman',serif}
+  body{display:flex;align-items:center;justify-content:center}.ticket{position:relative;width:148mm;height:210mm;padding:13mm 12mm;background:linear-gradient(145deg,#faf8f2 0%,#eee7da 100%);overflow:hidden;text-align:center}
+  .outer{position:absolute;inset:5mm;border:1px solid #b9aa91;pointer-events:none}.inner{position:absolute;inset:8mm;border:1px solid #d8cdbb;pointer-events:none}
+  .topline{font:7pt Arial,sans-serif;letter-spacing:3px;color:#8b7d68;margin-top:4mm}.monogram{width:30mm;height:24mm;object-fit:contain;margin:0 auto 2mm;filter:drop-shadow(1px 1px 0 #fff)}
+  h1{font-size:27pt;font-style:italic;font-weight:400;margin:2mm 0}.date{font:8pt Arial,sans-serif;letter-spacing:2px;color:#8b7d68}
+  .perforation{margin:9mm -12mm 7mm;border-top:1px dashed #b8aa94;position:relative}.perforation:before,.perforation:after{content:"";position:absolute;top:-3mm;width:6mm;height:6mm;border-radius:50%;background:#eee9df}.perforation:before{left:-3mm}.perforation:after{right:-3mm}
+  .eyebrow{font:8pt Arial,sans-serif;letter-spacing:3px;color:#8b7d68}.guest{font-size:25pt;font-style:italic;margin:5mm 0 2mm;overflow-wrap:anywhere}.category{font:8pt Arial,sans-serif;letter-spacing:2px;color:#8b7d68}
+  .status{display:inline-block;margin:7mm auto 6mm;padding:3mm 9mm;border:1px solid #9a8d76;font:7pt Arial,sans-serif;letter-spacing:2px}
+  .info{display:flex;justify-content:center;gap:4mm;margin:3mm 0 7mm}.cell{min-width:42mm;padding:4mm 3mm;background:#e5ddcf;border:1px solid #d5c9b7}.cell small{display:block;font:6pt Arial,sans-serif;letter-spacing:1px;color:#887a65}.cell strong{display:block;font-size:16pt;font-weight:400;margin-top:2mm;overflow-wrap:anywhere}
+  .venue{font-size:15pt;margin-top:6mm}.address{font:8pt Arial,sans-serif;color:#8b7d68;margin-top:2mm}.issued{font:6.5pt Arial,sans-serif;letter-spacing:.5px;color:#8b7d68;margin-top:9mm}.footer{font:7pt Arial,sans-serif;letter-spacing:2px;color:#8b7d68;margin-top:6mm}
+  .print{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);padding:12px 22px;border:0;background:#51483d;color:#fff;font:12px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
+  @media print{html,body{width:148mm;height:210mm}.ticket{break-inside:avoid;page-break-inside:avoid}.print{display:none}}
+  </style></head><body><main class="ticket"><div class="outer"></div><div class="inner"></div>
+  <img class="monogram" src="${safe(monogramUrl)}" alt="Embossed A and S monogram"><div class="topline">THE WEDDING CELEBRATION</div>
+  <h1>Agnesia &amp; Sakti</h1><div class="date">07 FEBRUARY 2027 · LEMBANG</div>
+  <div class="perforation"></div><div class="eyebrow">OFFICIAL DIGITAL GUEST PASS</div><div class="guest">${safe(guestRecord.name)}</div><div class="category">${safe(category)}</div>
+  <div class="status">YOUR INVITATION</div><div class="info"><div class="cell"><small>GUEST ALLOCATION</small><strong>${safe(guestRecord.quota)} PERSONS</strong></div><div class="cell"><small>INVITATION ID</small><strong>${safe(guestRecord.id)}</strong></div></div>
+  <div class="perforation"></div><div class="venue">Karsa Land Lembang</div><div class="address">Lembang · Kabupaten Bandung Barat</div>
+  <div class="issued">ISSUED ${safe(issued)} WIB</div><div class="footer">WE LOOK FORWARD TO CELEBRATING WITH YOU</div></main>
+  <button class="print" onclick="window.print()">SIMPAN SEBAGAI PDF</button></body></html>`);
   w.document.close();
+  w.onload = () => { w.focus(); w.setTimeout(() => w.print(), 650); };
 }
 
 rsvpForm?.addEventListener("submit", event => {
@@ -364,6 +346,7 @@ rsvpForm?.addEventListener("submit", event => {
   if (!attendance) { statusNode.textContent = isFamilyGuest() ? "Mohon pilih konfirmasi kehadiran." : "Please select your attendance response."; return; }
   const count = attendance === "Hadir" ? Number(guestRecord.quota) : 0;
   formData.set("guests", String(count));
+  formData.set("wish", String(formData.get("wish") || "").trim().slice(0, 600));
 
   const frameName = "rsvp-submit-frame";
   let frame = document.getElementById(frameName);
@@ -373,14 +356,15 @@ rsvpForm?.addEventListener("submit", event => {
   const finish = (ok, message) => {
     if (settled) return; settled = true; window.removeEventListener("message", onMessage); window.clearTimeout(timeoutId);
     statusNode.textContent = message;
-    if (submitButton) { submitButton.disabled = false; submitButton.textContent = isFamilyGuest() ? "KIRIM KONFIRMASI" : "SEND RSVP"; }
+    if (submitButton) { submitButton.disabled = false; submitButton.textContent = isFamilyGuest() ? "KIRIM RSVP & UCAPAN" : "SEND RSVP & WISHES"; }
     if (ok && submitButton) { submitButton.disabled = true; submitButton.textContent = isFamilyGuest() ? "TERKONFIRMASI ✓" : "CONFIRMED ✓"; }
   };
   const onMessage = event => {
     const data = event.data;
     if (!data || data.type !== "agnesia-sakti-rsvp" || data.token !== token) return;
     if (data.ok) {
-      finish(true, isFamilyGuest() ? "Terima kasih! Konfirmasi kehadiran Anda berhasil tersimpan." : "Thank you! Your RSVP has been received.");
+      finish(true, isFamilyGuest() ? "Terima kasih! Konfirmasi kehadiran dan ucapan Anda berhasil tersimpan." : "Thank you! Your RSVP and wishes have been received.");
+      const wishField = document.getElementById("wishMessage"); if (wishField) wishField.disabled = true;
       if (attendance === "Hadir") showGuestPass();
     }
     else finish(false, data.message || (isFamilyGuest() ? "Maaf, RSVP belum berhasil disimpan. Silakan hubungi pengantin." : "Sorry, your RSVP could not be saved. Please contact the couple."));
@@ -395,36 +379,6 @@ rsvpForm?.addEventListener("submit", event => {
   postForm.submit(); postForm.remove();
 });
 
-const wishesForm = document.getElementById("wishesForm");
-wishesForm?.addEventListener("submit", event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const status = document.getElementById("wishesStatus");
-  const button = form.querySelector('button[type="submit"]');
-  const wish = String(new FormData(form).get("wish") || "").trim();
-  if (!guestLoaded || !guestRecord) { status.textContent = isFamilyGuest() ? "Data undangan belum siap. Silakan muat ulang halaman." : "Your invitation details are not ready. Please reload the page."; return; }
-  if (wish.length < 2) { status.textContent = isFamilyGuest() ? "Silakan tuliskan ucapan terlebih dahulu." : "Please write your wishes first."; return; }
-  const frameName = "wishes-submit-frame";
-  let frame = document.getElementById(frameName);
-  if (!frame) { frame = document.createElement("iframe"); frame.name = frameName; frame.id = frameName; frame.title = "Wedding wishes submission response"; frame.setAttribute("aria-hidden", "true"); frame.style.cssText = "position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none"; document.body.appendChild(frame); }
-  const token = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  let settled = false;
-  const finish = (ok, message) => {
-    if (settled) return; settled = true; window.removeEventListener("message", onMessage); window.clearTimeout(timeoutId);
-    status.textContent = message;
-    if (button) { button.disabled = false; button.textContent = isFamilyGuest() ? "KIRIM UCAPAN" : "SEND YOUR WISHES"; }
-    if (ok) { form.querySelector("textarea").disabled = true; if (button) { button.disabled = true; button.textContent = isFamilyGuest() ? "TERKIRIM ✓" : "SENT ✓"; } }
-  };
-  const onMessage = event => { const data = event.data; if (!data || data.type !== "agnesia-sakti-wish" || data.token !== token) return; finish(!!data.ok, data.message || (data.ok ? (isFamilyGuest() ? "Terima kasih atas ucapan dan doa Anda." : "Thank you for your lovely wishes.") : (isFamilyGuest() ? "Ucapan belum berhasil dikirim. Silakan coba lagi." : "Your wishes could not be sent. Please try again."))); };
-  window.addEventListener("message", onMessage);
-  const timeoutId = window.setTimeout(() => finish(false, isFamilyGuest() ? "Belum ada konfirmasi penyimpanan. Silakan coba lagi." : "We have not received a save confirmation. Please try again."), 20000);
-  const postForm = document.createElement("form"); postForm.method = "POST"; postForm.action = APPS_SCRIPT_URL; postForm.target = frameName; postForm.enctype = "application/x-www-form-urlencoded"; postForm.style.display = "none";
-  const values = { action: "wish", guestId: guestRecord.id, wish, responseToken: token };
-  Object.entries(values).forEach(([key, value]) => { const input = document.createElement("input"); input.type = "hidden"; input.name = key; input.value = value; postForm.appendChild(input); });
-  document.body.appendChild(postForm); status.textContent = isFamilyGuest() ? "Mengirim ucapan…" : "Sending your wishes…";
-  if (button) { button.disabled = true; button.textContent = isFamilyGuest() ? "MENGIRIM…" : "SENDING…"; }
-  postForm.submit(); postForm.remove();
-});
 
 function syncWeddingMusicUI() {
   const audio = document.getElementById("weddingMusic");
