@@ -178,7 +178,7 @@ function renderGuest(record) {
   const envelopeButton = document.getElementById("openEnvelope");
   if (envelopeButton) envelopeButton.disabled = false;
   const loadStatus = document.getElementById("guestLoadStatus");
-  if (loadStatus) loadStatus.textContent = "Undangan personal siap dibuka";
+  if (loadStatus) loadStatus.textContent = "THE LETTER IS READY";
   const retryButton = document.getElementById("guestRetry");
   if (retryButton) retryButton.hidden = true;
 }
@@ -189,7 +189,7 @@ function loadGuest() {
   if (envelopeButton) envelopeButton.disabled = true;
   if (retryButton) retryButton.hidden = true;
   const loadStatus = document.getElementById("guestLoadStatus");
-  if (loadStatus) loadStatus.textContent = "Memuat undangan personal…";
+  if (loadStatus) loadStatus.textContent = "";
   if (!guestId) {
     setGuestError("Link undangan personal tidak ditemukan. Silakan gunakan link dari pengundang.");
     return;
@@ -217,13 +217,9 @@ function showGuestPage() {
   const opening = document.getElementById("opening");
   const guestPage = document.getElementById("guestRevealPage");
   const guestName = document.getElementById("guestRevealName");
-  const guestCopy = document.getElementById("guestRevealCopy");
   const enterButton = document.getElementById("enterInvitationButton");
   if (guestName) guestName.textContent = guestRecord.name;
-  if (guestCopy) guestCopy.textContent = isFamilyGuest()
-    ? "Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari istimewa kami."
-    : "We would be delighted to have you with us on our special day.";
-  if (enterButton) enterButton.textContent = isFamilyGuest() ? "BUKA UNDANGAN" : "ENTER THE INVITATION";
+  if (enterButton) enterButton.textContent = "ENTER THE INVITATION";
   opening.classList.add("is-closing");
   window.setTimeout(() => {
     opening.classList.add("is-hidden");
