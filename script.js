@@ -5,6 +5,7 @@ const SITE_URL = "https://sakti-agnesia.github.io/agnesia-sakti-wedding/";
 const query = new URLSearchParams(window.location.search);
 const guestId = (query.get("id") || "").trim();
 const guestNode = document.getElementById("guestName");
+const guestCategoryNode = document.getElementById("guestCategory");
 const guestTypeInput = document.getElementById("guestType");
 const rsvpForm = document.getElementById("rsvpForm");
 const statusNode = document.getElementById("rsvpStatus");
@@ -23,6 +24,21 @@ function renderGuest(record) {
   guestRecord = record;
   guestLoaded = true;
   if (guestNode) guestNode.textContent = record.name;
+  if (guestCategoryNode) {
+    const categoryLabels = {
+      "keluarga agnesia": "Keluarga Agnesia",
+      "keluarga sakti": "Keluarga Sakti",
+      "tamu reguler": "Regular",
+      "reguler": "Regular",
+      "regular": "Regular",
+      "tamu vip": "VIP",
+      "vip": "VIP"
+    };
+    const rawCategory = String(record.category || "").trim();
+    const displayCategory = categoryLabels[rawCategory.toLowerCase()] || rawCategory;
+    guestCategoryNode.textContent = displayCategory ? `(${displayCategory})` : "";
+    guestCategoryNode.hidden = !displayCategory;
+  }
   if (guestTypeInput) guestTypeInput.value = record.category;
 }
 
