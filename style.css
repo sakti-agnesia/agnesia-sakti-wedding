@@ -525,10 +525,22 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 }
 
 
-/* V10.5 — no visible guest loading and category copy never flashes in the wrong language */
+/* Guest loading state: envelope stays disabled until the personalized record is ready. */
 
-.guest-load-status[hidden]{display:none!important}
-.guest-load-status,.guest-retry-button{display:none!important}
+.guest-load-status[hidden],.guest-retry-button[hidden]{display:none!important}
+.guest-load-status{
+  display:block!important;min-height:1.4em;margin:12px auto 0;text-align:center;
+  color:#81745f;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+}
+.guest-retry-button{
+  display:inline-flex!important;align-items:center;justify-content:center;margin:10px auto 0;
+  padding:9px 16px;border:1px solid rgba(145,126,98,.55);background:rgba(255,253,248,.72);
+  color:#76664f;font:inherit;font-size:10px;letter-spacing:.12em;cursor:pointer;
+}
+.guest-retry-button[hidden]{display:none!important}
+.envelope-button:disabled{cursor:wait;opacity:.68;filter:saturate(.82)}
+.envelope-button:not(:disabled){cursor:pointer;opacity:1;filter:none}
+.envelope-button:not(:disabled):focus-visible{outline:1px solid #a99b87;outline-offset:8px}
 
 /* Rebuild PLEASE JOIN US as a layered stationery collage, matching the supplied reference:
    large rear lace/photo oval, tilted save-the-date card, framed couple photo,

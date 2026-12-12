@@ -15,9 +15,11 @@ let guestLoaded = false;
 function setGuestError(message) {
   if (guestNode) guestNode.textContent = "";
   const envelopeButton = document.getElementById("openEnvelope"); if (envelopeButton) envelopeButton.disabled = true;
-  const openText = document.getElementById("openEnvelopeText"); if (openText) openText.disabled = true;
   const enterButton = document.getElementById("enterInvitationButton"); if (enterButton) enterButton.disabled = true;
-  if (statusNode) statusNode.textContent = message;
+  const loadStatus = document.getElementById("guestLoadStatus");
+  if (loadStatus) loadStatus.textContent = message;
+  const retryButton = document.getElementById("guestRetry");
+  if (retryButton) retryButton.hidden = false;
   if (rsvpForm) {
     rsvpForm.querySelectorAll("input, textarea, button").forEach(el => { el.disabled = true; });
   }
@@ -175,10 +177,19 @@ function renderGuest(record) {
   applyGuestPresentation(record);
   const envelopeButton = document.getElementById("openEnvelope");
   if (envelopeButton) envelopeButton.disabled = false;
-  const openText = document.getElementById("openEnvelopeText"); if (openText) openText.disabled = false;
+  const loadStatus = document.getElementById("guestLoadStatus");
+  if (loadStatus) loadStatus.textContent = "Undangan personal siap dibuka";
+  const retryButton = document.getElementById("guestRetry");
+  if (retryButton) retryButton.hidden = true;
 }
 
 function loadGuest() {
+  const envelopeButton = document.getElementById("openEnvelope");
+  const retryButton = document.getElementById("guestRetry");
+  if (envelopeButton) envelopeButton.disabled = true;
+  if (retryButton) retryButton.hidden = true;
+  const loadStatus = document.getElementById("guestLoadStatus");
+  if (loadStatus) loadStatus.textContent = "Memuat undangan personal…";
   if (!guestId) {
     setGuestError("Link undangan personal tidak ditemukan. Silakan gunakan link dari pengundang.");
     return;
@@ -241,7 +252,10 @@ function enterInvitation() {
   }, 720);
 }
 document.getElementById("openEnvelope")?.addEventListener("click", showGuestPage);
-document.getElementById("openEnvelopeText")?.addEventListener("click", showGuestPage);
+document.getElementById("guestRetry")?.addEventListener("click", () => {
+  if (guestLoaded) return;
+  loadGuest();
+});
 document.getElementById("enterInvitationButton")?.addEventListener("click", enterInvitation);
 
 if ("IntersectionObserver" in window) {
