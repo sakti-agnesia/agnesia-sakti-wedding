@@ -944,3 +944,16 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 .rsvp .wishes-form textarea{resize:vertical;min-height:104px;line-height:1.6;padding:13px 14px;background:#f9f7f2;border:1px solid #d2cbc0}
 .wishes-submit{margin-top:3px}
 @media(min-width:520px){.rsvp .attendance-options{grid-template-columns:1fr 1fr}.rsvp .choice-card{min-height:86px}}
+
+
+/* V32 — remove native/custom radio visuals and prevent RSVP choice overlap on iOS. */
+.rsvp .attendance-options{display:grid;grid-template-columns:1fr;gap:10px}
+.rsvp .attendance-options .choice-card{position:relative;display:flex!important;align-items:center;justify-content:flex-start!important;box-sizing:border-box;width:100%;min-width:0;overflow:hidden;padding:16px 18px;min-height:72px;border:1px solid #ded5c8;border-radius:0;background:#faf8f3;gap:0}
+.rsvp .attendance-options .choice-card .choice-content{position:relative;z-index:1;display:flex;flex:1;min-width:0;flex-direction:column;gap:4px;pointer-events:none}
+.rsvp .attendance-options .choice-card .choice-title{display:block;white-space:normal;overflow-wrap:anywhere}
+.rsvp .attendance-options .choice-card .choice-content small{display:block;white-space:normal}
+.rsvp .attendance-options .choice-card input[type=radio]{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.rsvp .attendance-options .choice-card .choice-check{display:none!important}
+.rsvp .attendance-options .choice-card:has(input[type=radio]:checked){border:2px solid #8e7d64;background:#eee7da;box-shadow:inset 0 0 0 1px rgba(142,125,100,.12)}
+.rsvp .attendance-options .choice-card:focus-within{outline:2px solid #9d8c73;outline-offset:3px}
+@media(min-width:520px){.rsvp .attendance-options{grid-template-columns:1fr 1fr}.rsvp .attendance-options .choice-card{min-height:86px}}

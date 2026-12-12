@@ -85,7 +85,9 @@ function applyGuestPresentation(record) {
     set(".rsvp .section-kicker", "KONFIRMASI KEHADIRAN"); set(".rsvp .script-heading", "Mohon Konfirmasi");
     set(".rsvp .body-copy", "Kami akan sangat bahagia dapat merayakan hari istimewa ini bersama Anda. Mohon konfirmasikan kehadiran Anda.");
     set("#rsvpForm legend", "Apakah Anda berkenan hadir?");
-    const choices=document.querySelectorAll("#rsvpForm .choice span"); if(choices[0]) choices[0].textContent="Ya, dengan senang hati saya akan hadir."; if(choices[1]) choices[1].textContent="Mohon maaf, saya belum dapat hadir.";
+    const choiceCards=document.querySelectorAll("#rsvpForm .choice-card");
+    if(choiceCards[0]) { const title=choiceCards[0].querySelector(".choice-title"); const detail=choiceCards[0].querySelector(".choice-content small"); if(title) title.textContent="Dengan senang hati"; if(detail) detail.textContent="Saya akan hadir"; }
+    if(choiceCards[1]) { const title=choiceCards[1].querySelector(".choice-title"); const detail=choiceCards[1].querySelector(".choice-content small"); if(title) title.textContent="Mohon maaf"; if(detail) detail.textContent="Saya belum dapat hadir"; }
     set("#rsvpForm .submit-button", "KIRIM KONFIRMASI");
     set(".wishes-form .section-kicker", "SEPATAH KATA DARI HATI"); set(".wishes-heading", "Ucapan & Doa"); set(".wishes-intro", "Tinggalkan pesan dan doa terbaik untuk awal perjalanan baru kami."); set(".wishes-label", "Tuliskan ucapan Anda"); set("#wishMessage", ""); const wishBox=document.getElementById("wishMessage"); if(wishBox) wishBox.placeholder="Tuliskan ucapan dan doa di sini…"; set(".wishes-submit", "KIRIM UCAPAN");
     set(".countdown div:nth-child(1) span", "HARI"); set(".countdown div:nth-child(2) span", "JAM"); set(".countdown div:nth-child(3) span", "MENIT"); set(".countdown div:nth-child(4) span", "DETIK");
@@ -119,7 +121,9 @@ function applyGuestPresentation(record) {
     set(".rsvp .section-kicker", "YOUR PRESENCE MEANS THE WORLD"); set(".rsvp .script-heading", "Kindly Reply");
     set(".rsvp .body-copy", "We would be delighted to celebrate this special day with you. Please let us know whether you will be joining us.");
     set("#rsvpForm legend", "Will you be joining us?");
-    const choices=document.querySelectorAll("#rsvpForm .choice span"); if(choices[0]) choices[0].textContent="Joyfully accepts"; if(choices[1]) choices[1].textContent="Regretfully declines";
+    const choiceCards=document.querySelectorAll("#rsvpForm .choice-card");
+    if(choiceCards[0]) { const title=choiceCards[0].querySelector(".choice-title"); const detail=choiceCards[0].querySelector(".choice-content small"); if(title) title.textContent="Joyfully Accepts"; if(detail) detail.textContent="I will be attending"; }
+    if(choiceCards[1]) { const title=choiceCards[1].querySelector(".choice-title"); const detail=choiceCards[1].querySelector(".choice-content small"); if(title) title.textContent="Regretfully Declines"; if(detail) detail.textContent="I’m sorry, I won’t be able to attend"; }
     set("#rsvpForm .submit-button", "SEND RSVP");
     set(".wishes-form .section-kicker", "A FEW WORDS FROM THE HEART"); set(".wishes-heading", "Wedding Wishes"); set(".wishes-intro", "Leave a little note, prayer, or wish for our new chapter."); set(".wishes-label", "Your message"); const wishBox=document.getElementById("wishMessage"); if(wishBox) wishBox.placeholder="Write your wishes here…"; set(".wishes-submit", "SEND YOUR WISHES");
     set(".closing .script-heading", "Thank You"); set(".closing .body-copy", "Thank you for being part of our story. Until then, may your days be filled with love and happiness.");
