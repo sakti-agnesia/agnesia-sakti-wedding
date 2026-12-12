@@ -362,18 +362,24 @@ rsvpForm?.addEventListener("submit", event => {
   postForm.submit(); postForm.remove();
 });
 
+function syncWeddingMusicUI() {
+  const audio = document.getElementById("weddingMusic");
+  const vinyl = document.getElementById("vinylRecord");
+  const playing = !!audio && !audio.paused && !audio.ended;
+  vinyl?.classList.toggle("is-playing", playing);
+  document.querySelectorAll("#musicToggle,#footerMusicToggle").forEach(button => {
+    button.textContent = playing ? "PAUSE MUSIC ♫" : "PLAY MUSIC ♫";
+    button.setAttribute("aria-label", playing ? "Pause wedding music" : "Play wedding music");
+  });
+}
 function startWeddingMusic(options = {}) {
   const audio = document.getElementById("weddingMusic");
   if (!audio) return;
   audio.volume = 0.55;
   const playPromise = audio.play();
   if (playPromise && typeof playPromise.catch === "function") {
-    playPromise.then(() => {
-      document.querySelectorAll("#musicToggle,#footerMusicToggle").forEach(button => { button.textContent = "PAUSE MUSIC ♫"; });
-      document.getElementById("vinylRecord")?.classList.add("is-playing");
-    }).catch(() => {
-      document.querySelectorAll("#musicToggle,#footerMusicToggle").forEach(button => { button.textContent = "PLAY MUSIC ♫"; });
-      document.getElementById("vinylRecord")?.classList.remove("is-playing");
+    playPromise.then(syncWeddingMusicUI).catch(() => {
+      syncWeddingMusicUI();
       if (!options.quietFailure) alert("File musik belum tersedia. Tambahkan file amore-mio-aiutami.mp3 ke folder utama website.");
     });
   }
@@ -382,8 +388,12 @@ function toggleWeddingMusic() {
   const audio = document.getElementById("weddingMusic");
   if (!audio) return;
   if (audio.paused) startWeddingMusic();
-  else { audio.pause(); document.getElementById("vinylRecord")?.classList.remove("is-playing"); document.querySelectorAll("#musicToggle,#footerMusicToggle").forEach(button => { button.textContent = "PLAY MUSIC ♫"; }); }
+  else audio.pause();
 }
+const weddingAudio = document.getElementById("weddingMusic");
+weddingAudio?.addEventListener("play", syncWeddingMusicUI);
+weddingAudio?.addEventListener("pause", syncWeddingMusicUI);
+weddingAudio?.addEventListener("ended", syncWeddingMusicUI);
 document.getElementById("musicToggle")?.addEventListener("click", toggleWeddingMusic);
 document.getElementById("footerMusicToggle")?.addEventListener("click", toggleWeddingMusic);
 document.getElementById("vinylRecord")?.addEventListener("click", toggleWeddingMusic);
