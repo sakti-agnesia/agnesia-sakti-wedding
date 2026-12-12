@@ -148,7 +148,9 @@ document.getElementById("rsvpForm")?.addEventListener("submit", event => {
   };
 
   const onMessage = event => {
-    if (event.source !== frame.contentWindow) return;
+    // Apps Script HTML responses can run inside Google's nested iframe.
+    // The acknowledgement is posted to window.top, so validate its one-time
+    // token rather than requiring event.source to equal the outer iframe.
     const data = event.data;
     if (!data || data.type !== "agnesia-sakti-rsvp" || data.token !== token) return;
 
