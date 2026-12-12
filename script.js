@@ -188,7 +188,7 @@ function revealLetter() {
   const opening = document.getElementById("opening");
   const letterName = document.getElementById("letterGuestName");
   if (letterName) letterName.textContent = guestRecord.name;
-  opening.classList.add("is-opening", "letter-revealed");
+  opening.classList.add("letter-revealed");
   const btn = document.getElementById("openText");
   if (btn) { btn.disabled = false; btn.textContent = isFamilyGuest() ? "BUKA UNDANGAN" : "ENTER THE INVITATION"; }
 }
