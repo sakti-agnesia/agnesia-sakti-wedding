@@ -12,7 +12,7 @@ let guestRecord = null;
 let guestLoaded = false;
 
 function setGuestError(message) {
-  if (guestNode) guestNode.textContent = "Undangan Personal";
+  if (guestNode) guestNode.textContent = "Nama tamu belum dapat dimuat";
   if (statusNode) statusNode.textContent = message;
   if (rsvpForm) {
     rsvpForm.querySelectorAll("input, textarea, button").forEach(el => { el.disabled = true; });
@@ -37,8 +37,8 @@ function loadGuest() {
   const timer = window.setTimeout(() => { cleanup(); setGuestError("Data undangan belum dapat dimuat. Periksa koneksi atau hubungi pengantin."); }, 12000);
   window[callback] = response => {
     window.clearTimeout(timer); cleanup();
-    if (response && response.ok && response.guest) renderGuest(response.guest);
-    else setGuestError("Link undangan tidak dikenali. Silakan hubungi pengantin.");
+    if (response && response.ok && response.guest && response.guest.name) renderGuest(response.guest);
+    else setGuestError((response && response.message) || "Link undangan tidak dikenali. Silakan hubungi pengantin.");
   };
   script.onerror = () => { window.clearTimeout(timer); cleanup(); setGuestError("Gagal memuat data undangan. Silakan coba lagi."); };
   script.src = `${APPS_SCRIPT_URL}?action=guest&id=${encodeURIComponent(guestId)}&callback=${callback}`;
