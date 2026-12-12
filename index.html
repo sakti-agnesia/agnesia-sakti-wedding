@@ -1,125 +1,100 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f3ecdf">
-<meta name="description" content="Undangan pernikahan Agnesia & Sakti — 7 Februari 2027.">
-<title>Agnesia & Sakti — The Wedding</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e1d3"><meta name="description" content="Undangan pernikahan Agnesia & Sakti — 7 Februari 2027.">
+<title>Agnesia & Sakti — A Love Letter to Forever</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <audio id="weddingAudio" loop preload="none"></audio>
 
-<!-- Animated envelope gate: tap the wax seal to reveal the invitation cover. -->
-<section class="envelope-gate" id="envelopeGate" aria-label="Buka amplop undangan">
-  <div class="gate-paper">
-    <p class="gate-kicker">A SPECIAL INVITATION</p>
-    <div class="envelope-wrap" id="envelopeWrap">
-      <div class="envelope">
-        <div class="envelope-letter">
-          <span class="letter-small">THE WEDDING OF</span>
-          <span class="letter-names">Agnesia <i>&</i> Sakti</span>
-          <span class="letter-date">07 · 02 · 2027</span>
+<!-- Full-screen, mobile-first physical envelope opening -->
+<section class="envelope-gate" id="envelopeGate" aria-label="Buka undangan Agnesia dan Sakti">
+  <div class="fabric-scene">
+    <div class="fabric-fold fold-left"></div><div class="fabric-fold fold-right"></div>
+    <div class="fabric-fold fold-top"></div><div class="fabric-shadow"></div>
+    <div class="gate-content">
+      <p class="gate-kicker">A LOVE LETTER TO FOREVER</p>
+      <h1 class="gate-couple">Agnesia <span>&</span> Sakti</h1>
+      <p class="gate-date">SEVENTH OF FEBRUARY · 2027</p>
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <article class="letter" id="letter">
+            <span class="letter-overline">THE WEDDING OF</span>
+            <strong>Agnesia <i>&</i> Sakti</strong>
+            <span class="letter-date">07 · 02 · 2027</span>
+            <span class="letter-flourish">❧</span>
+          </article>
+          <div class="env-liner"></div>
+          <div class="env-flap"><div class="flap-lace"></div></div>
+          <div class="env-left"></div><div class="env-right"></div>
+          <div class="env-bottom"></div>
+          <div class="lace-edge lace-left"></div><div class="lace-edge lace-right"></div>
+          <button class="wax-seal" id="openEnvelope" type="button" aria-label="Buka segel undangan">
+            <span class="seal-ring"><b>A <i>&</i> S</b></span>
+          </button>
+          <div class="seal-shadow"></div>
         </div>
-        <div class="envelope-back"></div>
-        <div class="envelope-flap"></div>
-        <div class="envelope-front"></div>
-        <button class="wax-seal" id="openEnvelope" type="button" aria-label="Buka amplop undangan">
-          <span>A <i>&</i> S</span>
-        </button>
       </div>
+      <button class="gate-open" id="openEnvelopeText" type="button">OPEN THE INVITATION <span>✧</span></button>
+      <p class="gate-hint">SENT WITH LOVE · SEALED FOR YOU</p>
     </div>
-    <p class="gate-names">Agnesia <span>&</span> Sakti</p>
-    <p class="gate-instruction">Dengan hormat, kami mengundang Anda</p>
-    <button class="gate-open" id="openEnvelopeText" type="button">BUKA UNDANGAN <span>↗</span></button>
-    <p class="gate-foot">PLEASE TAP THE SEAL TO OPEN</p>
   </div>
 </section>
 
 <button class="music" id="musicToggle" aria-label="Putar musik">♫</button>
 <main>
 <section class="cover" id="cover">
-  <div class="cover-frame"></div>
-  <div class="cover-content">
-    <p class="eyebrow">THE WEDDING CELEBRATION OF</p>
-    <div class="crest">A <span>&</span> S</div>
-    <h1>Agnesia <i>&</i> Sakti</h1>
-    <div class="rule"><span></span><b>07 · 02 · 2027</b><span></span></div>
+  <div class="cover-frame"></div><div class="cover-content">
+    <p class="eyebrow">THE WEDDING CELEBRATION OF</p><div class="crest">A <span>&</span> S</div>
+    <h2>Agnesia <i>&</i> Sakti</h2><div class="rule"><span></span><b>07 · 02 · 2027</b><span></span></div>
     <p class="to-label">Kepada Yth.</p><p class="guest" id="guestName">Tamu Undangan</p>
-    <p class="cover-copy">Dengan penuh sukacita, kami mengundang Anda<br class="desktop"> untuk hadir dan menjadi bagian dari hari istimewa kami.</p>
+    <p class="cover-copy">Dengan penuh sukacita, kami mengundang Anda untuk hadir dan menjadi bagian dari hari istimewa kami.</p>
     <button class="open-btn" id="openInvitation"><span>OPEN THE INVITATION</span><b>✧</b></button>
-  </div>
-  <p class="cover-footer">A DAY TO REMEMBER · A LOVE TO CELEBRATE</p>
+  </div><p class="cover-footer">A DAY TO REMEMBER · A LOVE TO CELEBRATE</p>
 </section>
 
 <div id="invitation" class="hidden">
-<section class="welcome section">
-  <p class="eyebrow">BISMILLAHIRRAHMANIRRAHIM</p>
-  <h2>In the name of love<br><em>and a lifetime together</em></h2>
-  <p class="copy">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami. Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p>
-  <div class="script-names">Agnesia <span>&</span> Sakti</div>
-  <p class="micro">SUNDAY, 7 FEBRUARY 2027 · BANDUNG</p>
-</section>
+<section class="welcome section"><p class="eyebrow">BISMILLAHIRRAHMANIRRAHIM</p>
+<h2>In the name of love<br><em>and a lifetime together</em></h2>
+<p class="copy">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami. Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p>
+<div class="script-names">Agnesia <span>&</span> Sakti</div><p class="micro">SUNDAY, 7 FEBRUARY 2027 · BANDUNG</p></section>
 
-<section class="story section">
-  <p class="eyebrow">A LITTLE STORY OF US</p><h2>Two hearts,<br><em>one beautiful journey.</em></h2>
-  <div class="photo-placeholder"><span>YOUR PREWEDDING PHOTO</span></div>
-  <p class="copy">Setiap perjalanan memiliki cerita dan waktunya sendiri. Dengan rasa syukur, kami melangkah menuju babak baru, membawa setiap kenangan dan doa yang mengiringi perjalanan kami.</p>
-  <p class="signature">With love, Agnesia & Sakti</p>
-</section>
+<section class="story section"><p class="eyebrow">A LITTLE STORY OF US</p><h2>Two hearts,<br><em>one beautiful journey.</em></h2>
+<div class="photo-placeholder"><span>YOUR PREWEDDING PHOTO</span></div>
+<p class="copy">Setiap perjalanan memiliki cerita dan waktunya sendiri. Dengan rasa syukur, kami melangkah menuju babak baru, membawa setiap kenangan dan doa yang mengiringi perjalanan kami.</p><p class="signature">With love, Agnesia & Sakti</p></section>
 
-<section class="countdown-section section">
-  <p class="eyebrow">SAVE THE DATE</p><h2>Counting the moments</h2>
-  <p class="date">Minggu, 7 Februari 2027</p>
-  <div class="countdown"><div><strong id="days">000</strong><span>HARI</span></div><div><strong id="hours">00</strong><span>JAM</span></div><div><strong id="minutes">00</strong><span>MENIT</span></div><div><strong id="seconds">00</strong><span>DETIK</span></div></div>
-</section>
+<section class="countdown-section section"><p class="eyebrow">SAVE THE DATE</p><h2>Counting the moments</h2><p class="date">Minggu, 7 Februari 2027</p>
+<div class="countdown"><div><strong id="days">000</strong><span>HARI</span></div><div><strong id="hours">00</strong><span>JAM</span></div><div><strong id="minutes">00</strong><span>MENIT</span></div><div><strong id="seconds">00</strong><span>DETIK</span></div></div></section>
 
-<section class="venue section">
-  <p class="eyebrow">THE PLACE WHERE WE SAY “I DO”</p><h2>Our wedding venue</h2>
-  <figure class="venue-photo"><img src="karsa-land-vintage.jpg" alt="Karsa Land Bandung dengan nuansa vintage hangat"><figcaption>KARSA LAND · LEMBANG, BANDUNG</figcaption></figure>
-  <h3>Karsa Land Bandung</h3>
-  <p class="address">Jl. Raya Tangkuban Parahu Kp. Ciburial No. 09, RT.03/RW.04, Cibogo, Kec. Lembang, Kabupaten Bandung Barat, Jawa Barat 40391</p>
-  <a class="outline-btn" href="https://www.google.com/maps/search/?api=1&query=Karsa+Land+Bandung+Lembang" target="_blank" rel="noopener">VIEW LOCATION ↗</a>
-</section>
+<section class="venue section"><p class="eyebrow">THE PLACE WHERE WE SAY “I DO”</p><h2>Our wedding venue</h2>
+<figure class="venue-photo"><img src="karsa-land-vintage.jpg" alt="Karsa Land Bandung"><figcaption>KARSA LAND · LEMBANG, BANDUNG</figcaption></figure>
+<h3>Karsa Land Bandung</h3><p class="address">Jl. Raya Tangkuban Parahu Kp. Ciburial No. 09, RT.03/RW.04, Cibogo, Kec. Lembang, Kabupaten Bandung Barat, Jawa Barat 40391</p>
+<a class="outline-btn" href="https://www.google.com/maps/search/?api=1&query=Karsa+Land+Bandung+Lembang" target="_blank" rel="noopener">VIEW LOCATION ↗</a></section>
 
-<section class="events section">
-  <p class="eyebrow">THE WEDDING DAY</p><h2>Join us to celebrate</h2>
-  <div class="event-grid">
-    <article class="event-card"><p class="eyebrow">THE CEREMONY</p><h3>Akad Nikah</h3><p class="event-time">15.30 — 17.00 WIB</p></article>
-    <article class="event-card"><p class="eyebrow">THE CELEBRATION</p><h3>Resepsi</h3><p class="event-time">18.30 — 21.00 WIB</p></article>
-  </div>
-  <p class="micro">SUNDAY · 07 FEBRUARY 2027</p>
-</section>
+<section class="events section"><p class="eyebrow">THE WEDDING DAY</p><h2>Join us to celebrate</h2>
+<div class="event-grid"><article class="event-card"><p class="eyebrow">THE CEREMONY</p><h3>Akad Nikah</h3><p class="event-time">15.30 — 17.00 WIB</p></article>
+<article class="event-card"><p class="eyebrow">THE CELEBRATION</p><h3>Resepsi</h3><p class="event-time">18.30 — 21.00 WIB</p></article></div><p class="micro">SUNDAY · 07 FEBRUARY 2027</p></section>
 
-<section class="gallery section">
-  <p class="eyebrow">OUR MOMENTS</p><h2>Captured memories</h2><p class="copy">Beberapa potongan cerita yang ingin kami kenang selamanya.</p>
-  <div class="gallery-grid"><div class="photo-placeholder"><span>PHOTO 01</span></div><div class="photo-placeholder"><span>PHOTO 02</span></div><div class="photo-placeholder"><span>PHOTO 03</span></div></div>
-  <p class="micro">MORE MEMORIES TO COME</p>
-</section>
+<section class="gallery section"><p class="eyebrow">OUR MOMENTS</p><h2>Captured memories</h2><p class="copy">Beberapa potongan cerita yang ingin kami kenang selamanya.</p>
+<div class="gallery-grid"><div class="photo-placeholder"><span>PHOTO 01</span></div><div class="photo-placeholder"><span>PHOTO 02</span></div><div class="photo-placeholder"><span>PHOTO 03</span></div></div><p class="micro">MORE MEMORIES TO COME</p></section>
 
-<section class="rsvp section">
-  <p class="eyebrow">KINDLY RESPOND</p><h2>Your presence means the world</h2><p class="copy">Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>
-  <form id="rsvpForm">
-    <label>Nama<input id="rsvpName" name="name" required></label>
-    <label>Konfirmasi kehadiran<select name="attendance" required><option value="">Pilih jawaban</option><option>Hadir</option><option>Tidak hadir</option></select></label>
-    <label>Jumlah tamu<select name="guests"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option></select></label>
-    <label>Ucapan & doa<textarea name="message" rows="3" placeholder="Tuliskan doa terbaik untuk kami..."></textarea></label>
-    <button class="open-btn" type="submit">SEND RSVP ↗</button><p id="rsvpStatus" class="status"></p>
-  </form>
-</section>
+<section class="rsvp section"><p class="eyebrow">KINDLY RESPOND</p><h2>Your presence means the world</h2><p class="copy">Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>
+<form id="rsvpForm"><label>Nama<input id="rsvpName" name="name" required></label>
+<label>Konfirmasi kehadiran<select name="attendance" required><option value="">Pilih jawaban</option><option>Hadir</option><option>Tidak hadir</option></select></label>
+<label>Jumlah tamu<select name="guests"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option></select></label>
+<label>Ucapan & doa<textarea name="message" rows="3" placeholder="Tuliskan doa terbaik untuk kami..."></textarea></label>
+<button class="open-btn" type="submit">SEND RSVP ↗</button><p id="rsvpStatus" class="status"></p></form></section>
 
-<section class="gift section">
-  <p class="eyebrow">A TOKEN OF LOVE</p><h2>Wedding gift</h2><p class="copy">Doa restu Anda adalah hadiah terindah bagi kami. Apabila memberi merupakan ungkapan kasih, informasi berikut dapat digunakan.</p>
-  <div class="gift-card"><p class="micro">BANK NAME</p><h3>Nama Bank</h3><p class="account" id="accountNumber">0000000000</p><p class="copy">a.n. Nama Penerima</p><button class="outline-btn" id="copyAccount" type="button">COPY ACCOUNT NUMBER</button></div>
-</section>
+<section class="gift section"><p class="eyebrow">A TOKEN OF LOVE</p><h2>Wedding gift</h2><p class="copy">Doa restu Anda adalah hadiah terindah bagi kami. Apabila memberi merupakan ungkapan kasih, informasi berikut dapat digunakan.</p>
+<div class="gift-card"><p class="micro">BANK NAME</p><h3>Nama Bank</h3><p class="account" id="accountNumber">0000000000</p><p class="copy">a.n. Nama Penerima</p><button class="outline-btn" id="copyAccount" type="button">COPY ACCOUNT NUMBER</button></div></section>
 
 <section class="closing section"><div class="crest">A <span>&</span> S</div><h2>With love,<br><em>Agnesia & Sakti</em></h2><p class="copy">Terima kasih atas doa dan kasih yang diberikan. Sampai bertemu di hari bahagia kami.</p><p class="eyebrow">SEE YOU ON OUR SPECIAL DAY</p></section>
 <footer>MADE WITH LOVE · AGNESIA & SAKTI · 2027</footer>
-</div>
-</main>
+</div></main>
 <script src="script.js"></script>
 </body></html>
