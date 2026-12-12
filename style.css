@@ -547,3 +547,82 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 .vinyl-record.is-playing{animation:vinylSpin 4s linear infinite;box-shadow:0 24px 32px #211b1655,0 3px 0 #5c554a,inset 0 0 0 7px #24221f}
 @keyframes vinylSpin{to{transform:translate(-50%,-50%) rotate(350deg)}}
 @media(max-width:420px){.editorial-stage{height:390px}.vinyl-record{width:184px;height:184px}.vinyl-label{width:80px;height:80px}.editorial-invite-card{height:188px}.editorial-date-seal{width:68px;height:68px}.editorial-flower{font-size:43px}.click-to-open{margin-top:39px}}
+
+
+/* V10.3 — supplied envelope reference, realistic letter lift, refined attire alignment */
+.envelope-object{
+  filter: drop-shadow(0 13px 16px rgba(66,54,39,.22))
+          drop-shadow(0 3px 3px rgba(66,54,39,.16));
+}
+.envelope-back{
+  background:linear-gradient(145deg,#fffefa 0%,#eee9df 55%,#e4ddd1 100%);
+  border:1px solid #d6cec1;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.95), inset 0 -3px 8px rgba(110,96,77,.08);
+}
+.envelope-reference-front{
+  position:absolute; inset:0; z-index:4; display:block;
+  background:url("envelope-lace-reference.webp") center/100% 100% no-repeat;
+  border-radius:2px;
+  box-shadow:0 5px 12px rgba(65,53,39,.15), inset 0 1px 2px rgba(255,255,255,.9);
+  transition:opacity .55s ease .72s, transform .7s ease .72s;
+  transform-origin:50% 50%;
+}
+.envelope-letter{
+  z-index:2; left:10%; right:10%; top:42%; height:92%;
+  transform:translateY(0) scale(.985);
+  box-shadow:0 8px 18px rgba(69,57,42,.18), inset 0 1px 0 #fff;
+  border:1px solid #ded5c8;
+  background:linear-gradient(160deg,#fffefa,#f3eee5);
+  transition:transform 1.45s cubic-bezier(.18,.72,.22,1) .22s, opacity .35s ease .22s;
+}
+.envelope-letter:before{
+  content:""; position:absolute; inset:8px; border:1px solid #e4dbce; pointer-events:none;
+}
+.envelope-letter > *{position:relative; z-index:1}
+.wax-seal{
+  z-index:9; width:54px; height:54px;
+  background:radial-gradient(circle at 32% 25%,#fffef9 0%,#eee8dc 36%,#cfc5b6 72%,#a99d8b 100%);
+  box-shadow:0 7px 12px rgba(58,48,35,.32), 0 2px 2px rgba(255,255,255,.95),
+    inset 0 2px 3px rgba(255,255,255,.95), inset 0 -3px 5px rgba(89,75,56,.2);
+  border:1px solid #d4cabb;
+}
+.wax-seal .wax-mark{
+  width:32px!important;height:32px!important;object-fit:contain;
+  filter:drop-shadow(0 1px 1px rgba(74,62,46,.55)) drop-shadow(0 -1px 1px rgba(255,255,255,.95));
+}
+.envelope-left,.envelope-right,.envelope-bottom,.envelope-flap,.lace-trim{display:none!important}
+.opening.is-opening .envelope-letter{
+  transform:translateY(-91%) scale(1);
+  opacity:1;
+}
+.opening.is-opening .envelope-reference-front{
+  opacity:0;
+  transform:translateY(5px) scale(.99);
+}
+.opening.is-opening .wax-seal{
+  opacity:0; transform:translate(-50%,-50%) scale(1.18);
+  transition:opacity .3s ease .62s,transform .45s ease .62s;
+}
+.click-to-open{
+  position:relative; z-index:12; margin-top:18px; transform:translateY(14px);
+  padding:12px 16px; text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+.opening.is-opening .click-to-open{transform:translateY(22px)}
+.attire-swatches{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  min-height:44px; margin:0 auto;
+}
+.attire-swatches i{
+  flex:0 0 42px; width:42px;height:42px; margin:0;
+  box-shadow:0 3px 7px rgba(73,61,45,.12), inset 0 1px 2px rgba(255,255,255,.85);
+}
+.attire-group>span{
+  display:flex; justify-content:center; align-items:center;
+  min-height:16px; line-height:1; margin-top:10px;
+}
+@media(max-width:480px){
+  .envelope-button{margin-bottom:4px}
+  .click-to-open{margin-top:22px; transform:translateY(12px)}
+  .opening.is-opening .click-to-open{transform:translateY(19px)}
+  .envelope-letter{top:43%;height:94%}
+}
