@@ -829,84 +829,73 @@ html.guest-pending .closing{visibility:hidden}
 
 
 
-/* V10.7 — corrected envelope interaction:
-   keep the letter fully masked before click, then animate the lace front open
-   and slide the letter upward only after .letter-revealed is added by script.js. */
+/* V10.8 — continuous physical letter extraction.
+   The letter stays behind the envelope front and is never clipped by its wrapper.
+   As the lace flap lifts away, the letter travels upward continuously from inside. */
 .envelope-button{
   overflow:visible!important;
+  isolation:isolate!important;
 }
 .envelope-object{
-  overflow:hidden!important;
-  perspective:1100px!important;
+  overflow:visible!important;
   transform-style:preserve-3d!important;
+  position:absolute!important;
 }
 .envelope-letter{
-  opacity:1!important;
-  visibility:visible!important;
-  z-index:2!important;
+  position:absolute!important;
+  left:10%!important;
+  right:10%!important;
   top:42%!important;
   height:92%!important;
+  z-index:3!important;
+  opacity:1!important;
+  visibility:visible!important;
   transform:translateY(0) scale(.985)!important;
+  transform-origin:50% 50%!important;
   transition:
-    transform 1.35s cubic-bezier(.18,.72,.22,1) .12s,
-    box-shadow .6s ease .12s!important;
+    transform 1.65s cubic-bezier(.22,.68,.2,1) .12s,
+    box-shadow .5s ease .25s!important;
   will-change:transform;
 }
 .envelope-reference-front{
+  position:absolute!important;
+  inset:0!important;
   z-index:4!important;
-  transform-origin:50% 0%!important;
-  transform:perspective(900px) rotateX(0deg)!important;
-  backface-visibility:hidden!important;
   opacity:1!important;
+  transform:perspective(1000px) rotateX(0deg)!important;
+  transform-origin:50% 0%!important;
+  backface-visibility:hidden!important;
   transition:
-    transform 1.05s cubic-bezier(.2,.72,.18,1),
-    opacity .55s ease .48s!important;
+    transform .9s cubic-bezier(.3,.7,.2,1),
+    opacity .45s ease .48s!important;
+  will-change:transform,opacity;
 }
-.wax-seal{
-  z-index:9!important;
-  transition:
-    opacity .35s ease .2s,
-    transform .55s cubic-bezier(.2,.8,.2,1)!important;
+.opening.letter-revealed .envelope-reference-front{
+  /* Lift the sealed lace front away instead of instantly removing it. */
+  transform:perspective(1000px) rotateX(-105deg)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+.opening.letter-revealed .envelope-letter{
+  /* Keep its original stacking order: it emerges above the envelope edge,
+     rather than jumping to a foreground layer. */
+  z-index:3!important;
+  transform:translateY(-112%) scale(1)!important;
+  box-shadow:0 18px 30px rgba(65,52,36,.18),inset 0 1px 0 #fff!important;
 }
 .opening.letter-revealed .envelope-object{
   overflow:visible!important;
   transform:none!important;
 }
-.opening.letter-revealed .envelope-letter{
-  opacity:1!important;
-  visibility:visible!important;
-  z-index:6!important;
-  transform:translateY(-108%) scale(1.015)!important;
-  box-shadow:0 20px 34px rgba(75,64,48,.18),inset 0 1px 0 #fff!important;
-}
-.opening.letter-revealed .envelope-reference-front{
-  opacity:0!important;
-  transform:perspective(900px) rotateX(-118deg) translateY(-5px)!important;
-  pointer-events:none!important;
-}
 .opening.letter-revealed .wax-seal{
   opacity:0!important;
-  transform:translate(-50%,-50%) scale(.68) rotate(-12deg)!important;
+  transform:translate(-50%,-50%) scale(.72) rotate(-10deg)!important;
+  transition:opacity .3s ease .08s,transform .5s cubic-bezier(.2,.8,.2,1)!important;
   pointer-events:none!important;
 }
-
-/* Keep the black vinyl clear of the couple's names in the editorial panel. */
-.editorial-stage .vinyl-record{
-  width:clamp(150px,40vw,176px)!important;
-  height:clamp(150px,40vw,176px)!important;
-  left:17%!important;
-  top:72%!important;
-  z-index:7!important;
-  transform:translate(-50%,-50%) rotate(-12deg)!important;
-}
-.editorial-stage .vinyl-record.is-playing{
-  animation:vinyl-spin 4s linear infinite!important;
-}
 @media(max-width:480px){
-  .editorial-stage .vinyl-record{
-    width:clamp(146px,40vw,164px)!important;
-    height:clamp(146px,40vw,164px)!important;
-    left:17%!important;
-    top:72%!important;
+  .envelope-letter{top:42%!important;height:92%!important}
+  .opening.letter-revealed .envelope-letter{
+    transform:translateY(-112%) scale(1)!important;
   }
 }
