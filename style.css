@@ -37,7 +37,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opa
 
 
 
-.opening.is-closing{opacity:0;transform:scale(1.025);pointer-events:none}
+.opening.is-closing{opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .5s ease,transform .5s ease}
 .is-hidden{display:none!important}
 .invitation{width:100%;overflow:hidden;animation:siteArrive 1.2s both}
 .section{width:min(100%,620px);margin:0 auto;padding:75px 30px;text-align:center;position:relative}
@@ -866,167 +866,40 @@ body:before{opacity:.16;mix-blend-mode:multiply}
    The envelope stays one intact image above the invitation sheet.
    The sheet starts behind the image and rises out past its top edge.
 */
+/* Envelope cover: one intact image, no letter animation inside this screen. */
 .envelope-button{
-  display:block;
-  position:relative;
-  width:min(67vw, 330px);
-  aspect-ratio:1376 / 1143;
-  margin:0 auto 16px;
-  padding:0;
-  border:0;
-  background:transparent;
-  cursor:pointer;
-  overflow:visible;
-  -webkit-tap-highlight-color:transparent;
+  display:block;position:relative;width:min(67vw,330px);aspect-ratio:1376 / 1143;
+  margin:0 auto 16px;padding:0;border:0;background:transparent;cursor:pointer;
+  overflow:visible;-webkit-tap-highlight-color:transparent;
 }
-.envelope-button:focus-visible{
-  outline:1px solid #a99b87;
-  outline-offset:8px;
-  border-radius:3px;
+.envelope-button:focus-visible{outline:1px solid #a99b87;outline-offset:8px;border-radius:3px}
+.envelope-shadow{position:absolute;left:8%;right:8%;bottom:1%;height:12%;border-radius:50%;background:rgba(66,54,39,.16);filter:blur(16px);pointer-events:none}
+.envelope-object.envelope-single-piece{position:absolute;inset:0;display:block;filter:drop-shadow(0 13px 17px rgba(70,57,40,.16))}
+.envelope-single-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.envelope-button:disabled{cursor:wait;opacity:.72}
+.click-to-open{display:inline-block;margin-top:12px;padding:12px 24px;border:1px solid #b5a58e;background:rgba(250,247,240,.88);color:#574b3d;font:8px "DM Sans",sans-serif;letter-spacing:.2em;cursor:pointer;transition:background .25s ease,transform .25s ease,opacity .3s ease}
+.click-to-open:hover:not(:disabled){background:#fffdf8;transform:translateY(-1px)}
+.click-to-open:disabled{opacity:.45;cursor:wait}
+.open-envelope-cta{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.guest-reveal-page{
+  min-height:100svh;position:relative;display:grid;place-items:center;padding:70px 22px 76px;
+  background:radial-gradient(ellipse at 50% 38%,#fffdf9 0%,#f5f1e9 58%,#eee9df 100%);
+  opacity:0;transform:translateY(10px);transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1);
 }
-.envelope-shadow{
-  position:absolute;
-  z-index:0;
-  left:8%;
-  right:8%;
-  bottom:1%;
-  height:12%;
-  border-radius:50%;
-  background:rgba(66,54,39,.16);
-  filter:blur(16px);
-  pointer-events:none;
-}
-.envelope-object.envelope-single-piece{
-  position:absolute;
-  inset:0;
-  display:block;
-  overflow:visible;
-  isolation:isolate;
-  filter:drop-shadow(0 13px 17px rgba(70,57,40,.16));
-}
-/* The invitation sheet is behind the intact envelope image.
-   It is revealed only as it travels above the envelope's top edge. */
-.envelope-letter{
-  position:absolute;
-  z-index:1;
-  left:13%;
-  right:13%;
-  top:5%;
-  height:88%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:clamp(9px,1.8vw,16px);
-  padding:clamp(16px,3vw,28px) 12px;
-  overflow:hidden;
-  border:1px solid #e3d6c2;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.92),transparent 72%),
-    linear-gradient(145deg,#fffdf8 0%,#f8f3e9 100%);
-  box-shadow:0 12px 28px rgba(67,53,36,.15);
-  transform:translate3d(0,0,0);
-  transition:transform 1.95s cubic-bezier(.18,.72,.2,1);
-  will-change:transform;
-}
-.envelope-letter::before{
-  content:"";
-  position:absolute;
-  inset:12px;
-  border:1px solid rgba(174,151,116,.55);
-  pointer-events:none;
-}
-.envelope-letter::after{
-  content:"❦";
-  position:absolute;
-  top:18px;
-  left:0;
-  right:0;
-  color:#a58d6b;
-  text-align:center;
-  font:19px Georgia,serif;
-  opacity:.85;
-}
-.envelope-letter .letter-kicker{
-  position:relative;
-  z-index:1;
-  margin-top:18px;
-  color:#8b765b;
-  font:500 clamp(8px,1.5vw,11px) "DM Sans",sans-serif;
-  letter-spacing:.22em;
-  text-align:center;
-}
-.envelope-letter .letter-names{
-  position:relative;
-  z-index:1;
-  max-width:100%;
-  color:#554735;
-  font:clamp(27px,6vw,44px) "Italianno",cursive;
-  line-height:1.05;
-  text-align:center;
-  overflow-wrap:anywhere;
-}
-.envelope-single-image{
-  position:absolute;
-  z-index:2;
-  inset:0;
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:fill;
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-drag:none;
-}
-.opening.letter-revealed .envelope-letter{
-  transform:translate3d(0,-78%,0);
-}
-.opening.letter-revealed .click-to-open{
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-  transform:translateY(0);
-  transition:opacity .35s ease .95s,transform .5s ease .95s;
-}
-.click-to-open{
-  display:inline-block;
-  margin-top:12px;
-  padding:12px 24px;
-  border:1px solid #b5a58e;
-  background:rgba(250,247,240,.88);
-  color:#574b3d;
-  font:8px "DM Sans",sans-serif;
-  letter-spacing:.2em;
-  cursor:pointer;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transform:translateY(5px);
-}
-.envelope-button:disabled{
-  cursor:wait;
-  opacity:1;
-}
-@media (min-width:700px){
-  .envelope-button{width:min(34vw,390px)}
-}
-@media (max-width:480px){
-  .envelope-button{
-    width:min(82vw,370px);
-    margin-bottom:12px;
-  }
-  .envelope-letter{
-    left:12%;
-    right:12%;
-    height:88%;
-    padding:15px 8px;
-  }
-  .envelope-letter::before{inset:9px}
-  .envelope-letter .letter-kicker{font-size:7px;letter-spacing:.17em}
-  .envelope-letter .letter-names{font-size:clamp(24px,7vw,34px)}
-  .opening.letter-revealed .envelope-letter{transform:translate3d(0,-78%,0)}
-}
-@media (prefers-reduced-motion:reduce){
-  .envelope-letter{transition-duration:.01ms}
-  .opening.letter-revealed .click-to-open{transition-duration:.01ms}
-}
+.guest-reveal-page:before{content:"";position:absolute;inset:15px;border:1px solid rgba(177,164,143,.55);pointer-events:none}
+.guest-reveal-page.is-active{opacity:1;transform:translateY(0)}
+.guest-reveal-page.is-closing{opacity:0;transform:translateY(-8px)}
+.guest-reveal-inner{width:min(100%,520px);text-align:center;position:relative;padding:42px 24px 48px;border:1px solid rgba(192,178,155,.48);background:rgba(255,253,248,.48);box-shadow:0 18px 55px rgba(79,66,48,.06)}
+.guest-reveal-inner:before{content:"";position:absolute;inset:9px;border:1px solid rgba(192,178,155,.35);pointer-events:none}
+.guest-reveal-overline,.guest-reveal-date,.guest-reveal-bottom{font:8px "DM Sans",sans-serif;letter-spacing:.22em;color:#8d8375}
+.guest-reveal-ornament{margin:24px 0;color:#aa9a83;font:20px Georgia,serif}
+.guest-reveal-kicker{margin:0 0 12px;color:#81715d;font:500 10px "DM Sans",sans-serif;letter-spacing:.28em}
+.guest-reveal-name{margin:0 auto 18px;color:#504435;font:clamp(42px,9vw,68px)/.95 "Italianno",cursive;font-weight:400;overflow-wrap:anywhere}
+.guest-reveal-copy{max-width:370px;margin:0 auto 24px;color:#756b5d;font:italic 16px/1.6 "Cormorant Garamond",serif}
+.guest-reveal-date{margin:0 0 10px;font-size:8px}
+.guest-enter-button{margin-top:22px;min-width:190px}
+.guest-reveal-bottom{position:absolute;left:16px;right:16px;bottom:27px;text-align:center;font-size:7px}
+@media(min-width:700px){.envelope-button{width:min(34vw,390px)}}
+@media(max-width:480px){.envelope-button{width:min(82vw,370px);margin-bottom:12px}.guest-reveal-inner{padding:36px 18px 40px}.guest-reveal-name{font-size:clamp(42px,12vw,60px)}}
+@media(prefers-reduced-motion:reduce){.guest-reveal-page{transition:none}.opening,.invitation{transition:none}}
+

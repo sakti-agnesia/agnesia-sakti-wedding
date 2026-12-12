@@ -15,7 +15,8 @@ let guestLoaded = false;
 function setGuestError(message) {
   if (guestNode) guestNode.textContent = "";
   const envelopeButton = document.getElementById("openEnvelope"); if (envelopeButton) envelopeButton.disabled = true;
-  const letterName = document.getElementById("letterGuestName"); if (letterName) letterName.textContent = "Undangan personal";
+  const openText = document.getElementById("openEnvelopeText"); if (openText) openText.disabled = true;
+  const enterButton = document.getElementById("enterInvitationButton"); if (enterButton) enterButton.disabled = true;
   if (statusNode) statusNode.textContent = message;
   if (rsvpForm) {
     rsvpForm.querySelectorAll("input, textarea, button").forEach(el => { el.disabled = true; });
@@ -47,7 +48,7 @@ function applyGuestPresentation(record) {
   if (family) {
     /* Family guests: keep the envelope-opening screen in English.
        The invitation content below remains Indonesian after the guest enters. */
-    set(".opening-kicker", "A LOVE LETTER TO FOREVER"); set(".opening-subtitle", "SEVENTH OF FEBRUARY · 2027"); set(".letter-kicker", "YOU'RE INVITED"); set("#openText", "ENTER THE INVITATION"); set(".opening-bottom-mark", "A LOVE LETTER TO FOREVER");
+    set(".opening-kicker", "A LOVE LETTER TO FOREVER"); set(".opening-subtitle", "SEVENTH OF FEBRUARY · 2027"); set(".guest-reveal-kicker", "YOU'RE INVITED"); set("#enterInvitationButton", "ENTER THE INVITATION"); set(".opening-bottom-mark", "A LOVE LETTER TO FOREVER");
     set(".intro .section-kicker", "PERAYAAN PERNIKAHAN KAMI"); set(".intro-date", "MINGGU, 7 FEBRUARI 2027 · BANDUNG, INDONESIA");
     set(".editorial-hero .section-kicker", "DENGAN HORMAT KAMI MENGUNDANG"); set(".editorial-hero .script-heading", "Agnesia & Sakti");
     set(".editorial-hero .editorial-date-line", "MINGGU · 7 FEBRUARI 2027");
@@ -88,7 +89,7 @@ function applyGuestPresentation(record) {
     set(".closing .script-heading", "Terima Kasih"); set(".closing .body-copy", "Terima kasih telah menjadi bagian dari cerita kami. Semoga hari-hari Anda selalu dipenuhi cinta dan kebahagiaan.");
     set("#musicToggle", "PUTAR MUSIK ♫"); set("#footerMusicToggle", "♫  PUTAR MUSIK");
   } else {
-    set(".opening-kicker", "A LOVE LETTER TO FOREVER"); set(".opening-subtitle", "SEVENTH OF FEBRUARY · 2027"); set(".letter-kicker", "YOU'RE INVITED"); set("#openText", "ENTER THE INVITATION"); set(".opening-bottom-mark", "A LOVE LETTER TO FOREVER");
+    set(".opening-kicker", "A LOVE LETTER TO FOREVER"); set(".opening-subtitle", "SEVENTH OF FEBRUARY · 2027"); set(".guest-reveal-kicker", "YOU'RE INVITED"); set("#enterInvitationButton", "ENTER THE INVITATION"); set(".opening-bottom-mark", "A LOVE LETTER TO FOREVER");
     set(".intro .section-kicker", "THE WEDDING CELEBRATION OF"); set(".intro-date", "SUNDAY, 7 FEBRUARY 2027 · BANDUNG, INDONESIA");
     set(".editorial-hero .section-kicker", "PLEASE JOIN US"); set(".love-story .script-heading", "Our Love Story");
     set(".editorial-hero .editorial-date-line", "SUNDAY · 7 FEBRUARY 2027");
@@ -171,11 +172,10 @@ function renderGuest(record) {
     guestCategoryNode.hidden = !displayCategory;
   }
   if (guestTypeInput) guestTypeInput.value = record.category;
-  const letterName = document.getElementById("letterGuestName");
-  if (letterName) letterName.textContent = record.name;
   applyGuestPresentation(record);
   const envelopeButton = document.getElementById("openEnvelope");
   if (envelopeButton) envelopeButton.disabled = false;
+  const openText = document.getElementById("openEnvelopeText"); if (openText) openText.disabled = false;
 }
 
 function loadGuest() {
@@ -198,40 +198,51 @@ function loadGuest() {
 }
 loadGuest();
 
-// Two-step envelope: first reveal the letter, second enter the invitation.
-let envelopeOpened = false, invitationEntered = false;
-function revealLetter() {
-  if (envelopeOpened || !guestLoaded || !guestRecord?.name) return;
-  envelopeOpened = true;
+// Two-page invitation flow: envelope cover -> personalized guest greeting -> full invitation.
+let guestPageShown = false, invitationEntered = false;
+function showGuestPage() {
+  if (guestPageShown || !guestLoaded || !guestRecord?.name) return;
+  guestPageShown = true;
   const opening = document.getElementById("opening");
-  const letterName = document.getElementById("letterGuestName");
-  if (letterName) letterName.textContent = guestRecord.name;
-  opening.classList.add("letter-revealed");
-  const btn = document.getElementById("openText");
-  if (btn) {
-    btn.textContent = isFamilyGuest() ? "BUKA UNDANGAN" : "ENTER THE INVITATION";
-    btn.disabled = true;
-    window.setTimeout(() => { btn.disabled = false; }, 1950);
-  }
-}
-function enterInvitation() {
-  if (!envelopeOpened || invitationEntered) return;
-  invitationEntered = true;
-  startWeddingMusic({ quietFailure: true });
-  const opening = document.getElementById("opening");
-  const site = document.getElementById("invitation");
+  const guestPage = document.getElementById("guestRevealPage");
+  const guestName = document.getElementById("guestRevealName");
+  const guestCopy = document.getElementById("guestRevealCopy");
+  const enterButton = document.getElementById("enterInvitationButton");
+  if (guestName) guestName.textContent = guestRecord.name;
+  if (guestCopy) guestCopy.textContent = isFamilyGuest()
+    ? "Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari istimewa kami."
+    : "We would be delighted to have you with us on our special day.";
+  if (enterButton) enterButton.textContent = isFamilyGuest() ? "BUKA UNDANGAN" : "ENTER THE INVITATION";
   opening.classList.add("is-closing");
   window.setTimeout(() => {
+    opening.classList.add("is-hidden");
+    guestPage.classList.remove("is-hidden");
+    guestPage.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => guestPage.classList.add("is-active"));
+  }, 500);
+}
+function enterInvitation() {
+  if (!guestPageShown || invitationEntered) return;
+  invitationEntered = true;
+  startWeddingMusic({ quietFailure: true });
+  const guestPage = document.getElementById("guestRevealPage");
+  const site = document.getElementById("invitation");
+  guestPage.classList.remove("is-active");
+  guestPage.classList.add("is-closing");
+  window.setTimeout(() => {
+    guestPage.classList.add("is-hidden");
+    guestPage.setAttribute("aria-hidden", "true");
     site.classList.remove("is-hidden");
     requestAnimationFrame(() => site.classList.add("is-entering"));
-  }, 650);
+  }, 700);
   window.setTimeout(() => {
-    opening.remove(); window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: 0, behavior: "instant" });
     const first = site.querySelector(".reveal"); if (first) first.classList.add("visible");
-  }, 1450);
+  }, 720);
 }
-document.getElementById("openEnvelope")?.addEventListener("click", revealLetter);
-document.getElementById("openText")?.addEventListener("click", enterInvitation);
+document.getElementById("openEnvelope")?.addEventListener("click", showGuestPage);
+document.getElementById("openEnvelopeText")?.addEventListener("click", showGuestPage);
+document.getElementById("enterInvitationButton")?.addEventListener("click", enterInvitation);
 
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
