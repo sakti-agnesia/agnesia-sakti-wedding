@@ -826,3 +826,41 @@ html.guest-pending .closing{visibility:hidden}
  .editorial-date-seal{width:78px!important;height:78px!important}
  .editorial-hero{padding-left:14px;padding-right:14px}
 }
+
+
+
+/* FINAL FIX — keep the invitation letter concealed until the envelope is opened. */
+.envelope-letter{
+  opacity:0!important;
+  transform:translateY(18%) scale(.985)!important;
+  z-index:2!important;
+  transition:
+    transform 1.35s cubic-bezier(.22,.72,.18,1),
+    opacity .45s ease!important;
+}
+.opening.letter-revealed .envelope-letter{
+  opacity:1!important;
+  transform:translateY(-82%) scale(1)!important;
+  z-index:6!important;
+}
+
+/* FINAL FIX — move the vinyl away from the names on the invitation card. */
+.editorial-stage .vinyl-record{
+  width:clamp(150px,40vw,176px)!important;
+  height:clamp(150px,40vw,176px)!important;
+  left:17%!important;
+  top:72%!important;
+  z-index:7!important;
+  transform:translate(-50%,-50%) rotate(-12deg)!important;
+}
+.editorial-stage .vinyl-record.is-playing{
+  animation:vinyl-spin 4s linear infinite!important;
+}
+@media(max-width:480px){
+  .editorial-stage .vinyl-record{
+    width:clamp(146px,40vw,164px)!important;
+    height:clamp(146px,40vw,164px)!important;
+    left:17%!important;
+    top:72%!important;
+  }
+}
