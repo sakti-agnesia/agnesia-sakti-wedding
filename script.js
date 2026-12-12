@@ -1,39 +1,45 @@
-// PERSONALISASI — masukkan URL Google Apps Script saat integrasi RSVP siap.
-const APPS_SCRIPT_URL = "";
+// Agnesia & Sakti — Version 8
+// Personalization: guest name is read from ?to=Nama%20Tamu.
+const APPS_SCRIPT_URL = ""; // Paste the deployed Google Apps Script Web App URL here.
 const WEDDING_DATE = new Date("2027-02-07T15:30:00+07:00");
 
-// Nama tamu otomatis dari URL: ?to=Nama%20Tamu
 const query = new URLSearchParams(window.location.search);
 const guestName = query.get("to");
 if (guestName) {
   const decodedName = guestName.replace(/\+/g, " ");
-  document.getElementById("guestName").textContent = decodedName;
-  document.getElementById("rsvpName").value = decodedName;
+  const guestNode = document.getElementById("guestName");
+  const rsvpName = document.getElementById("rsvpName");
+  if (guestNode) guestNode.textContent = decodedName;
+  if (rsvpName) rsvpName.value = decodedName;
 }
 
-// Envelope opening sequence: flap hinges, seal lifts, paper slides out,
-// then the invitation page fades in.
+// Envelope opening: seal releases, flap hinges, letter rises, then the page
+// fades in underneath before the opening layer dissolves (no blank interval).
 let hasOpened = false;
 function openInvitation() {
   if (hasOpened) return;
   hasOpened = true;
   const opening = document.getElementById("opening");
+  const site = document.getElementById("invitation");
   opening.classList.add("is-opening");
-  window.setTimeout(() => opening.classList.add("is-closing"), 1450);
+
+  window.setTimeout(() => {
+    site.classList.remove("is-hidden");
+    requestAnimationFrame(() => site.classList.add("is-entering"));
+    opening.classList.add("is-closing");
+  }, 1750);
+
   window.setTimeout(() => {
     opening.remove();
-    const site = document.getElementById("invitation");
-    site.classList.remove("is-hidden");
-    window.scrollTo({top: 0, behavior: "instant"});
-    site.querySelectorAll(".reveal").forEach((el, i) => {
-      if (i === 0) el.classList.add("visible");
-    });
-  }, 2350);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const first = site.querySelector(".reveal");
+    if (first) first.classList.add("visible");
+  }, 2850);
 }
-document.getElementById("openEnvelope").addEventListener("click", openInvitation);
-document.getElementById("openText").addEventListener("click", openInvitation);
+document.getElementById("openEnvelope")?.addEventListener("click", openInvitation);
+document.getElementById("openText")?.addEventListener("click", openInvitation);
 
-// Scroll reveal, matching the slow editorial page transitions.
+// Reveal each section gently as it enters the viewport.
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -41,7 +47,7 @@ const revealObserver = new IntersectionObserver(entries => {
       revealObserver.unobserve(entry.target);
     }
   });
-}, {threshold: 0.14});
+}, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
 document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
 // Countdown
@@ -53,38 +59,41 @@ function updateCountdown() {
     Math.floor(diff % 3600000 / 60000),
     Math.floor(diff % 60000 / 1000)
   ];
-  ["days","hours","minutes","seconds"].forEach((id, i) => {
-    document.getElementById(id).textContent = String(values[i]).padStart(i === 0 ? 3 : 2, "0");
+  ["days", "hours", "minutes", "seconds"].forEach((id, i) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = String(values[i]).padStart(i === 0 ? 3 : 2, "0");
   });
 }
 updateCountdown();
-setInterval(updateCountdown, 1000);
+window.setInterval(updateCountdown, 1000);
 
-// Copy bank number (replace placeholder before publishing).
-document.getElementById("copyAccount").addEventListener("click", async () => {
+// Copy BCA account number
+document.getElementById("copyAccount")?.addEventListener("click", async () => {
   const value = document.getElementById("accountNumber").textContent.trim();
+  const button = document.getElementById("copyAccount");
   try {
     await navigator.clipboard.writeText(value);
-    document.getElementById("copyAccount").textContent = "COPIED ✓";
+    button.textContent = "COPIED ✓";
   } catch {
-    alert("Nomor rekening: " + value);
+    window.prompt("Copy nomor rekening BCA:", value);
   }
 });
 
-// RSVP requires a connected Google Apps Script endpoint.
-document.getElementById("rsvpForm").addEventListener("submit", async event => {
+// RSVP — Google Apps Script endpoint is intentionally left blank until deployed.
+document.getElementById("rsvpForm")?.addEventListener("submit", async event => {
   event.preventDefault();
   const status = document.getElementById("rsvpStatus");
   if (!APPS_SCRIPT_URL) {
-    status.textContent = "Form sudah siap. Integrasi Google Sheets perlu dihubungkan agar RSVP tersimpan.";
+    status.textContent = "Terima kasih. Formulir siap; koneksi Google Sheets perlu diaktifkan.";
     return;
   }
   const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
   status.textContent = "Mengirim konfirmasi...";
   try {
     await fetch(APPS_SCRIPT_URL, {
-      method: "POST", mode: "no-cors",
-      headers: {"Content-Type":"application/x-www-form-urlencoded"},
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams(payload)
     });
     status.textContent = "Terima kasih. Konfirmasi Anda sudah dikirim.";
@@ -94,11 +103,11 @@ document.getElementById("rsvpForm").addEventListener("submit", async event => {
   }
 });
 
-// Music only plays after a visitor interaction; add a licensed audio file and set src.
+// Music playback requires a licensed/authorized audio source to be supplied.
 const music = document.getElementById("weddingMusic");
-document.getElementById("musicToggle").addEventListener("click", async () => {
-  if (!music.src) {
-    alert("File musik belum dipasang. Tambahkan file audio pilihan dan atur sumbernya di index.html.");
+document.getElementById("musicToggle")?.addEventListener("click", async () => {
+  if (!music || !music.src) {
+    window.alert("Pemutar musik akan diaktifkan setelah sumber audio resmi ditambahkan.");
     return;
   }
   if (music.paused) await music.play();
