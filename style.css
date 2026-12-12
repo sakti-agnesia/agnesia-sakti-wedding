@@ -829,9 +829,9 @@ html.guest-pending .closing{visibility:hidden}
 
 
 
-/* V10.8 — continuous physical letter extraction.
-   The letter stays behind the envelope front and is never clipped by its wrapper.
-   As the lace flap lifts away, the letter travels upward continuously from inside. */
+/* V11 — rebuild envelope as separate pocket + hinged lace flap.
+   Closed: pocket and flap mask the complete letter.
+   Open: flap hinges upward while the letter slides continuously out of the pocket. */
 .envelope-button{
   overflow:visible!important;
   isolation:isolate!important;
@@ -841,61 +841,93 @@ html.guest-pending .closing{visibility:hidden}
   transform-style:preserve-3d!important;
   position:absolute!important;
 }
+.envelope-back{
+  z-index:0!important;
+  background:linear-gradient(145deg,#f8f6f0,#e9e4da)!important;
+}
 .envelope-letter{
   position:absolute!important;
   left:10%!important;
   right:10%!important;
-  top:42%!important;
-  height:92%!important;
-  z-index:3!important;
+  top:6%!important;
+  height:87%!important;
+  z-index:2!important;
   opacity:1!important;
   visibility:visible!important;
   transform:translateY(0) scale(.985)!important;
-  transform-origin:50% 50%!important;
-  transition:
-    transform 1.65s cubic-bezier(.22,.68,.2,1) .12s,
-    box-shadow .5s ease .25s!important;
+  transition:transform 1.75s cubic-bezier(.22,.68,.2,1) .12s,
+             box-shadow .5s ease .35s!important;
   will-change:transform;
 }
 .envelope-reference-front{
   position:absolute!important;
   inset:0!important;
-  z-index:4!important;
+  z-index:auto!important;
+  display:block!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
   opacity:1!important;
-  transform:perspective(1000px) rotateX(0deg)!important;
-  transform-origin:50% 0%!important;
-  backface-visibility:hidden!important;
-  transition:
-    transform .9s cubic-bezier(.3,.7,.2,1),
-    opacity .45s ease .48s!important;
-  will-change:transform,opacity;
-}
-.opening.letter-revealed .envelope-reference-front{
-  /* Lift the sealed lace front away instead of instantly removing it. */
-  transform:perspective(1000px) rotateX(-105deg)!important;
-  opacity:0!important;
+  transform:none!important;
+  transition:none!important;
   pointer-events:none!important;
 }
+/* Envelope pocket: its V-shaped upper edge holds the letter inside. */
+.envelope-reference-front::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:4;
+  background:linear-gradient(145deg,#fbf8f1 0%,#eee7db 54%,#e5dccf 100%);
+  clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);
+  border:1px solid rgba(194,181,160,.55);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.65);
+}
+/* Lace flap: use only the upper triangular part of the supplied envelope photo. */
+.envelope-reference-front::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:5;
+  background:url("envelope-lace-reference.webp") center/100% 100% no-repeat;
+  clip-path:polygon(0 0,100% 0,50% 76%);
+  transform-origin:50% 0%;
+  transform:perspective(900px) rotateX(0deg);
+  backface-visibility:hidden;
+  transition:transform .95s cubic-bezier(.25,.72,.2,1);
+  filter:drop-shadow(0 3px 3px rgba(65,53,39,.12));
+}
+.wax-seal{
+  z-index:9!important;
+  opacity:1!important;
+  transition:opacity .28s ease .12s,
+             transform .55s cubic-bezier(.2,.8,.2,1)!important;
+}
+.opening.letter-revealed .envelope-reference-front::before{
+  transform:perspective(900px) rotateX(-165deg)!important;
+}
 .opening.letter-revealed .envelope-letter{
-  /* Keep its original stacking order: it emerges above the envelope edge,
-     rather than jumping to a foreground layer. */
   z-index:3!important;
-  transform:translateY(-112%) scale(1)!important;
-  box-shadow:0 18px 30px rgba(65,52,36,.18),inset 0 1px 0 #fff!important;
+  transform:translateY(-91%) scale(1)!important;
+  box-shadow:0 18px 30px rgba(65,52,36,.2),inset 0 1px 0 #fff!important;
+}
+.opening.letter-revealed .wax-seal{
+  opacity:0!important;
+  transform:translate(-50%,-50%) scale(.65) rotate(-12deg)!important;
+  pointer-events:none!important;
 }
 .opening.letter-revealed .envelope-object{
   overflow:visible!important;
   transform:none!important;
 }
-.opening.letter-revealed .wax-seal{
-  opacity:0!important;
-  transform:translate(-50%,-50%) scale(.72) rotate(-10deg)!important;
-  transition:opacity .3s ease .08s,transform .5s cubic-bezier(.2,.8,.2,1)!important;
-  pointer-events:none!important;
-}
 @media(max-width:480px){
-  .envelope-letter{top:42%!important;height:92%!important}
+  .envelope-letter{top:6%!important;height:87%!important}
   .opening.letter-revealed .envelope-letter{
-    transform:translateY(-112%) scale(1)!important;
+    transform:translateY(-91%) scale(1)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .envelope-letter,.envelope-reference-front::before,.wax-seal{
+    transition-duration:.01ms!important;
   }
 }
