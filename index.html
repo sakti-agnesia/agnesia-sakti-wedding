@@ -144,21 +144,15 @@
   <section class="rsvp section reveal">
     <div class="monogram"><img src="as-monogram-emboss.jpg" alt="Monogram Agnesia and Sakti"></div>
     <h2 class="script-heading">Kindly Reply</h2>
-    <p class="body-copy">We can't wait to celebrate with you. Please let us know if you will be joining us by completing the form below.</p>
+    <p class="body-copy">We can't wait to celebrate with you. Please let us know whether you will be joining us.</p>
     <form id="rsvpForm">
-      <label>Full Name<input id="rsvpName" name="name" autocomplete="name" required></label>
-      <fieldset><legend>Will you be attending?</legend>
-        <label class="choice"><input type="radio" name="attendance" value="Joyfully accept" required><span>Joyfully accept</span></label>
-        <label class="choice"><input type="radio" name="attendance" value="Regretfully decline"><span>Regretfully decline</span></label>
+      <input type="hidden" name="guestType" id="guestType" value="">
+      <fieldset>
+        <legend>Apakah Anda berkenan hadir?</legend>
+        <label class="choice"><input type="radio" name="attendance" value="Hadir" required><span>Ya, dengan senang hati saya akan hadir.</span></label>
+        <label class="choice"><input type="radio" name="attendance" value="Tidak Hadir" required><span>Mohon maaf, saya belum dapat hadir.</span></label>
       </fieldset>
-      <fieldset><legend>How many guests are in your party?</legend>
-        <label class="choice"><input type="radio" name="guests" value="1" checked><span>1</span></label>
-        <label class="choice"><input type="radio" name="guests" value="2"><span>2</span></label>
-        <label class="choice"><input type="radio" name="guests" value="3"><span>3</span></label>
-      </fieldset>
-      <label>Name of additional guests<textarea name="additionalGuests" rows="2"></textarea></label>
-      <label>Message for the couple<textarea name="message" rows="3"></textarea></label>
-      <button class="submit-button" type="submit">SUBMIT</button>
+      <button class="submit-button" type="submit">KONFIRMASI KEHADIRAN</button>
       <p class="form-status" id="rsvpStatus" aria-live="polite"></p>
     </form>
   </section>
