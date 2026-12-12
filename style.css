@@ -931,3 +931,146 @@ html.guest-pending .closing{visibility:hidden}
     transition-duration:.01ms!important;
   }
 }
+
+
+/* V12 — smaller, cleaner typography inside the invitation letter. */
+.envelope-letter{
+  gap:5px!important;
+  padding:10px 12px!important;
+  box-sizing:border-box!important;
+}
+.envelope-letter .letter-kicker{
+  font-size:7px!important;
+  letter-spacing:.18em!important;
+  line-height:1.2!important;
+}
+.envelope-letter .letter-names{
+  font-size:clamp(22px,6vw,29px)!important;
+  line-height:1.05!important;
+  max-width:88%!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+.envelope-letter .letter-date{
+  display:none!important;
+}
+@media(max-width:480px){
+  .envelope-letter{
+    gap:4px!important;
+    padding:8px 10px!important;
+  }
+  .envelope-letter .letter-kicker{
+    font-size:6px!important;
+  }
+  .envelope-letter .letter-names{
+    font-size:clamp(20px,5.8vw,25px)!important;
+  }
+}
+
+
+
+/* V13 — smaller physical invitation card, concealed before opening.
+   The card remains behind the opaque lace-envelope front until the reveal starts. */
+.envelope-button{
+  overflow:visible!important;
+}
+.envelope-object{
+  position:absolute!important;
+  inset:13px!important;
+  overflow:visible!important;
+  transform-style:preserve-3d!important;
+}
+.envelope-letter{
+  position:absolute!important;
+  left:17%!important;
+  right:17%!important;
+  top:12%!important;
+  height:72%!important;
+  box-sizing:border-box!important;
+  padding:9px 10px!important;
+  gap:4px!important;
+  z-index:3!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:translateY(0) scale(.985)!important;
+  transform-origin:50% 50%!important;
+  transition:
+    transform 1.55s cubic-bezier(.22,.68,.2,1) .08s,
+    box-shadow .5s ease .2s!important;
+  will-change:transform;
+}
+/* Keep the full lace envelope face above the letter in the closed state. */
+.envelope-reference-front{
+  z-index:4!important;
+  opacity:1!important;
+  transform-origin:50% 0!important;
+  backface-visibility:hidden!important;
+  transition:
+    transform .9s cubic-bezier(.3,.7,.2,1),
+    opacity .45s ease .42s!important;
+}
+.envelope-letter .letter-kicker{
+  font-size:6px!important;
+  letter-spacing:.16em!important;
+  line-height:1.2!important;
+}
+.envelope-letter .letter-names{
+  font-size:clamp(20px,5.6vw,27px)!important;
+  line-height:1.02!important;
+  max-width:90%!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+.envelope-letter .letter-date{
+  display:none!important;
+}
+.opening.letter-revealed .envelope-reference-front{
+  transform:perspective(1000px) rotateX(-105deg)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+.opening.letter-revealed .envelope-letter{
+  left:17%!important;
+  right:17%!important;
+  top:12%!important;
+  height:72%!important;
+  z-index:6!important;
+  transform:translateY(-92%) scale(1)!important;
+  box-shadow:0 18px 30px rgba(65,52,36,.18),inset 0 1px 0 #fff!important;
+}
+.opening.letter-revealed .envelope-object{
+  overflow:visible!important;
+  transform:none!important;
+}
+.opening.letter-revealed .wax-seal{
+  opacity:0!important;
+  transform:translate(-50%,-50%) scale(.72) rotate(-10deg)!important;
+  transition:opacity .3s ease .08s,transform .5s cubic-bezier(.2,.8,.2,1)!important;
+  pointer-events:none!important;
+}
+@media(max-width:600px){
+  .envelope-letter{
+    left:19%!important;
+    right:19%!important;
+    top:11%!important;
+    height:68%!important;
+    padding:7px 8px!important;
+    gap:3px!important;
+    transform:translateY(0) scale(.98)!important;
+  }
+  .envelope-letter .letter-kicker{
+    font-size:5.5px!important;
+    letter-spacing:.14em!important;
+  }
+  .envelope-letter .letter-names{
+    font-size:clamp(18px,5vw,23px)!important;
+    line-height:1!important;
+  }
+  .opening.letter-revealed .envelope-letter{
+    left:19%!important;
+    right:19%!important;
+    top:11%!important;
+    height:68%!important;
+    transform:translateY(-92%) scale(1)!important;
+  }
+}
