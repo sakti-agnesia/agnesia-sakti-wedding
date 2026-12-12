@@ -208,7 +208,11 @@ function revealLetter() {
   if (letterName) letterName.textContent = guestRecord.name;
   opening.classList.add("letter-revealed");
   const btn = document.getElementById("openText");
-  if (btn) { btn.disabled = false; btn.textContent = isFamilyGuest() ? "BUKA UNDANGAN" : "ENTER THE INVITATION"; }
+  if (btn) {
+    btn.textContent = isFamilyGuest() ? "BUKA UNDANGAN" : "ENTER THE INVITATION";
+    btn.disabled = true;
+    window.setTimeout(() => { btn.disabled = false; }, 1950);
+  }
 }
 function enterInvitation() {
   if (!envelopeOpened || invitationEntered) return;
