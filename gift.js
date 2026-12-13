@@ -115,6 +115,28 @@ function post(action, id, extraFields = {}) {
   });
 }
 
+
+function setGiftCardState(giftId, status, proofSubmitted = false) {
+  const card = document.querySelector(`[data-gift-id="${CSS.escape(giftId)}"]`);
+  if (!card) return;
+  const statusEl = card.querySelector(".status");
+  const reserve = card.querySelector(".reserve");
+  const confirmButton = card.querySelector(".confirm");
+  statusEl.className = "status " + status;
+  statusEl.textContent = status === "reserved" ? "Sedang dipesan" : status === "purchased" ? "Sudah dibeli" : "Tersedia";
+  reserve.disabled = status !== "available";
+  reserve.textContent = status === "available" ? "Saya ingin membeli" : status === "reserved" ? "Sedang dipesan" : "Sudah dibeli";
+  if (status === "reserved" && guestId) {
+    confirmButton.hidden = false;
+    confirmButton.disabled = proofSubmitted;
+    confirmButton.textContent = proofSubmitted ? "Menunggu Approval" : "Unggah bukti pembelian";
+  } else {
+    confirmButton.hidden = true;
+  }
+  card.dataset.status = status;
+  card.dataset.proofSubmitted = proofSubmitted ? "true" : "false";
+}
+
 function update(data) {
   const items = Array.isArray(data?.items) ? data.items : [];
   items.forEach(item => {
@@ -240,11 +262,11 @@ async function handleReserve(button) {
   button.textContent = "Memproses…";
   try {
     await post("giftreserve", button.dataset.id);
-    await refresh(true);
+    setGiftCardState(button.dataset.id, "reserved", false);
     alert("Reservasi berhasil. Menu unggah bukti pembelian hanya akan muncul pada link undangan kamu.");
   } catch (error) {
     alert(error.message || "Terjadi kendala. Silakan coba lagi.");
-    await refresh(true);
+    refresh(true);
   } finally {
     if (button.isConnected && button.textContent === "Memproses…") {
       button.disabled = false;
@@ -270,11 +292,11 @@ async function handleProofUpload(button, file) {
       proofName: file.name,
       proofType: "image/jpeg"
     });
-    await refresh(true);
-    alert("Bukti pembelian berhasil dikirim. Terima kasih!");
+    setGiftCardState(button.dataset.id, "reserved", true);
+    alert("Bukti pembelian berhasil dikirim. Terima kasih! Status: Menunggu Approval.");
   } catch (error) {
     alert(error.message || "Bukti gagal dikirim. Silakan coba lagi.");
-    await refresh(true);
+    refresh(true);
   } finally {
     if (button.isConnected) {
       button.disabled = false;
