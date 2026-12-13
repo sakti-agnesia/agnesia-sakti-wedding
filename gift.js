@@ -142,11 +142,20 @@ function update(data) {
         : "Sudah dibeli";
 
     // Only the guest ID stored on the reservation can see the proof-upload action.
+    // Once proof is submitted, keep the action visible but disabled as a clear
+    // "Menunggu Approval" state until the couple verifies it in Google Sheets.
     const ownsReservation = normalized === "reserved" && item.canConfirm === true;
+    const proofSubmitted = item.proofSubmitted === true;
     confirmButton.hidden = !ownsReservation;
-    confirmButton.disabled = false;
-    confirmButton.textContent = "Unggah bukti pembelian";
+    confirmButton.disabled = proofSubmitted;
+    confirmButton.textContent = proofSubmitted
+      ? "Menunggu Approval"
+      : "Unggah bukti pembelian";
+    confirmButton.setAttribute("aria-label", proofSubmitted
+      ? "Bukti pembelian sudah diterima, menunggu approval"
+      : "Unggah bukti pembelian");
     card.dataset.status = normalized;
+    card.dataset.proofSubmitted = proofSubmitted ? "true" : "false";
   });
 
   document.documentElement.dataset.giftStatusUpdated = String(Date.now());
