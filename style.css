@@ -1035,3 +1035,31 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 .gift-status{display:inline-block;padding:4px 8px;border:1px solid #cfc4b3;font:7px "DM Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#716654}.gift-status.reserved{background:#f1e5cd;color:#856b3e;border-color:#d8c49f}.gift-status.purchased{background:#e4e8df;color:#58664e;border-color:#c3cdbb}
 .gift-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.gift-actions button,.gift-actions a{display:inline-block;padding:7px 9px;border:1px solid #a99c88;background:transparent;color:#655a4b;text-decoration:none;font:7px "DM Sans",sans-serif;letter-spacing:.08em;cursor:pointer}.gift-actions .gift-buy{background:#403b34;color:#f8f4eb;border-color:#403b34}.gift-actions button:disabled{opacity:.45;cursor:not-allowed}.registry-footnote{max-width:400px;margin:14px auto 0;color:#938879;font:italic 11px/1.5 "Cormorant Garamond",serif}
 @media(min-width:520px){.gift-registry{grid-template-columns:1fr 1fr}.gift-item{grid-template-columns:64px 1fr}}
+
+/* V37 refinements: embossed monogram, reveal Sakti portrait, compact gift accordion */
+.save-date-collage .frame-back{left:4%!important;top:12%!important;width:61%!important;height:61%!important;z-index:3!important}
+.save-date-collage .frame-back img{object-position:48% 34%!important;filter:grayscale(1) sepia(.08) contrast(1.02)!important}
+.save-date-collage .editorial-invite-card{left:42%!important;top:8%!important;width:43%!important;height:210px!important;z-index:5!important}
+.save-date-collage .mini-monogram-emboss{width:42px!important;height:42px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin-bottom:2px}
+.save-date-collage .mini-monogram-emboss img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 1px 0 #fff) drop-shadow(2px 2px 1px #a99c87)}
+@media(max-width:520px){.save-date-collage .frame-back{left:3%!important;top:13%!important;width:64%!important;height:60%!important}.save-date-collage .editorial-invite-card{left:43%!important;top:8%!important;width:42%!important;height:198px!important;padding:14px 7px!important}.save-date-collage .mini-monogram-emboss{width:37px!important;height:37px!important}.save-date-collage .editorial-invite-card strong{font-size:clamp(25px,7vw,34px)!important}}
+.calendar-actions{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:26px}
+.calendar-actions .add-calendar-button{margin:0;cursor:pointer;font-family:"DM Sans",sans-serif}
+.calendar-google-link{font:8px "DM Sans",sans-serif;letter-spacing:.15em;color:#78694f;text-decoration:underline;text-underline-offset:4px;padding:5px}
+.calendar-help{margin:0;color:#988d7d;font:italic 11px/1.5 "Cormorant Garamond",serif;text-align:center}
+.gift-accordion{display:flex;flex-direction:column;gap:9px;max-width:460px;margin:22px auto;text-align:left}
+.gift-accordion-item{display:block;padding:0;border:1px solid #d9d0c2;background:linear-gradient(145deg,#fbf9f4,#eee8dd);box-shadow:0 4px 13px #5146340c}
+.gift-summary{display:grid;grid-template-columns:68px 1fr 18px;gap:13px;align-items:center;padding:10px 13px;cursor:pointer;list-style:none;min-height:84px}
+.gift-summary::-webkit-details-marker{display:none}
+.gift-summary-copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.gift-summary-copy strong{font:italic 19px "Cormorant Garamond",serif;font-weight:500;color:#494238}
+.gift-summary-copy small{font:7px "DM Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#918573}
+.gift-summary-copy .gift-status{margin-top:2px}
+.gift-chevron{font:22px Georgia;color:#8e806d;transition:transform .2s}
+.gift-accordion-item[open] .gift-chevron{transform:rotate(180deg)}
+.gift-item-art{width:68px;height:68px;min-height:68px;display:grid;place-items:center;background:linear-gradient(145deg,#f1ece2,#fffdf8);border:1px solid #d6c9b5;color:#8d806c}
+.gift-item-art svg{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gift-item-info{padding:0 14px 14px 94px}
+.gift-item-info p{margin:0 0 8px;color:#817768;font:italic 12px "Cormorant Garamond",serif}
+.gift-actions{margin-top:0}
+@media(max-width:380px){.gift-summary{grid-template-columns:58px 1fr 16px;gap:10px;padding:9px}.gift-item-art{width:58px;height:58px;min-height:58px}.gift-item-art svg{width:50px;height:50px}.gift-item-info{padding-left:78px}}

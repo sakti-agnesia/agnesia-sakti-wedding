@@ -417,11 +417,11 @@ document.getElementById("footerMusicToggle")?.addEventListener("click", toggleWe
 document.getElementById("vinylRecord")?.addEventListener("click", toggleWeddingMusic);
 
 
-// V35 — one-tap downloadable calendar file with both wedding sessions (Asia/Jakarta).
+// V37 — mobile-friendly ICS handoff plus Google Calendar fallback.
 function buildWeddingCalendar() {
   const ics = [
     "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Agnesia and Sakti//Wedding Calendar//ID",
-    "CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Agnesia & Sakti Wedding",
     "BEGIN:VEVENT","UID:agnesia-sakti-akad-20270207@sakti-agnesia.github.io",
     "DTSTAMP:20261213T000000Z","DTSTART;TZID=Asia/Jakarta:20270207T153000","DTEND;TZID=Asia/Jakarta:20270207T170000",
     "SUMMARY:Akad Nikah — Agnesia & Sakti","LOCATION:Karsa Land Lembang, Kabupaten Bandung Barat, Jawa Barat",
@@ -431,10 +431,20 @@ function buildWeddingCalendar() {
     "SUMMARY:Wedding Reception — Agnesia & Sakti","LOCATION:Karsa Land Lembang, Kabupaten Bandung Barat, Jawa Barat",
     "DESCRIPTION:Wedding reception Agnesia & Sakti.","END:VEVENT","END:VCALENDAR"
   ].join("\r\n");
-  const link = document.getElementById("addToCalendar");
-  if (!link) return;
-  link.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
-  link.download = "Agnesia-Sakti-Wedding-7-Februari-2027.ics";
+  const button = document.getElementById("addToCalendar");
+  if (button) button.addEventListener("click", () => {
+    const blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href=url; a.download="Agnesia-Sakti-Wedding-7-Februari-2027.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  });
+  const google = document.getElementById("googleCalendarLink");
+  if (google) {
+    const base="https://calendar.google.com/calendar/render?action=TEMPLATE";
+    const params=new URLSearchParams({text:"Agnesia & Sakti Wedding",dates:"20270207T083000Z/20270207T140000Z",details:"Akad Nikah 15.30–17.00 WIB dan Wedding Reception 18.30–21.00 WIB.",location:"Karsa Land Lembang, Kabupaten Bandung Barat, Jawa Barat",ctz:"Asia/Jakarta"});
+    google.href=base+"&"+params.toString();
+  }
 }
 buildWeddingCalendar();
 
