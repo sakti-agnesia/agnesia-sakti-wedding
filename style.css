@@ -1083,9 +1083,9 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 .save-date-collage-v48{position:relative!important;width:min(100%,470px)!important;height:auto!important;aspect-ratio:2/3!important;margin:12px auto 24px!important;overflow:visible!important;background:none!important;isolation:isolate}
 .save-date-collage-v48:before,.save-date-collage-v48:after{display:none!important;content:none!important}
 .save-date-collage-v48 .save-date-composition{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 12px 15px rgba(67,55,39,.12));}
-.save-date-collage-v48 .vinyl-record{position:absolute!important;left:76%!important;top:76%!important;width:clamp(92px,25vw,128px)!important;height:clamp(92px,25vw,128px)!important;z-index:10!important;transform:translate(-50%,-50%) rotate(-10deg)!important;pointer-events:auto!important;cursor:pointer!important;box-shadow:0 13px 20px #211b1650,0 2px 0 #5c554a,inset 0 0 0 5px #24221f!important}
+.save-date-collage-v48 .vinyl-record{position:absolute!important;left:47%!important;top:59%!important;width:clamp(92px,23vw,118px)!important;height:clamp(92px,23vw,118px)!important;z-index:10!important;transform:translate(-50%,-50%) rotate(-10deg)!important;pointer-events:auto!important;cursor:pointer!important;box-shadow:0 13px 20px #211b1650,0 2px 0 #5c554a,inset 0 0 0 5px #24221f!important}
 .save-date-collage-v48 .vinyl-disc{position:relative;width:100%;height:100%;border-radius:50%;display:block}
 .save-date-collage-v48 .vinyl-label{width:45%!important;height:45%!important;border-width:4px!important}
 .save-date-collage-v48 .vinyl-record.is-playing .vinyl-disc{animation:vinyl-disc-spin 4s linear infinite}
-@media(max-width:520px){.save-date-collage-v48{width:min(100%,430px)!important;aspect-ratio:2/3!important}.save-date-collage-v48 .vinyl-record{width:clamp(88px,25vw,112px)!important;height:clamp(88px,25vw,112px)!important;left:76%!important;top:76%!important}}
+@media(max-width:520px){.save-date-collage-v48{width:min(100%,430px)!important;aspect-ratio:2/3!important}.save-date-collage-v48 .vinyl-record{width:clamp(88px,24vw,104px)!important;height:clamp(88px,24vw,104px)!important;left:47%!important;top:59%!important}}
 /* Replace the Our Love Story portrait with the supplied Image5. */
