@@ -1,1 +1,29 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f0e6;color:#554a3c;font-family:Georgia,"Times New Roman",serif}.page{max-width:760px;margin:auto;padding:28px 22px 46px}.back{display:inline-block;color:#76654e;text-decoration:none;font:10px Arial,sans-serif;letter-spacing:.16em;border-bottom:1px solid #b9aa91;padding-bottom:7px}.hero{text-align:center;padding:34px 12px 26px}.monogram{width:68px;height:68px;margin:0 auto 18px;display:grid;place-items:center}.monogram img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #a99b83)}.eyebrow{font:9px Arial,sans-serif;letter-spacing:.28em;color:#9a896d}.hero h1{font-size:clamp(30px,6vw,43px);font-weight:400;font-style:italic;margin:12px 0}.intro{max-width:510px;margin:0 auto;color:#837765;font-size:14px;line-height:1.8}.gift-list{display:flex;flex-direction:column;border-top:1px solid #d8cebc}.gift-row{padding:17px 4px;border-bottom:1px solid #d8cebc;display:flex;align-items:center;justify-content:space-between;gap:16px}.gift-main{display:flex;align-items:center;gap:14px;min-width:0;flex-wrap:wrap}.gift-description{margin:0;color:#8b806f;font-size:12px;line-height:1.55;max-width:255px}.gift-main h2{font-size:18px;font-weight:400;margin:0;min-width:130px}.status{font:10px Arial,sans-serif;letter-spacing:.04em;padding:6px 9px;border:1px solid #b8aa8e;color:#6c765d;white-space:nowrap}.status.reserved{color:#987545;border-color:#c7a875}.status.purchased{color:#8b625c;border-color:#c9aaa2}.gift-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}.gift-actions button,.gift-actions a{font:10px Arial,sans-serif;letter-spacing:.04em;text-decoration:none;color:#756349;background:none;border:0;padding:5px 0;cursor:pointer;white-space:nowrap}.gift-actions .buy{color:#5b4c38;border-bottom:1px solid #b9aa91}.gift-actions button:disabled{opacity:.45;cursor:not-allowed}.gift-actions .confirm{color:#8b625c;border-bottom:1px solid #c9aaa2}.confirm[hidden]{display:none}footer{text-align:center;padding:35px 0 8px;color:#9a8b75;font-size:12px;font-style:italic}@media(max-width:560px){.gift-description{flex-basis:100%;max-width:none;margin-top:-7px;padding-left:0;font-size:11px}.page{padding:18px 16px 36px}.hero{padding:28px 8px 22px}.gift-row{align-items:flex-start;flex-direction:column;gap:10px;padding:15px 2px}.gift-main{width:100%;justify-content:space-between}.gift-main h2{min-width:0;font-size:17px}.gift-actions{width:100%;justify-content:flex-start;gap:18px}.gift-actions button,.gift-actions a{font-size:10px}}
+/* Make the reservation action read clearly as a clickable text link. */
+.gift-actions .reserve{
+  appearance:none;
+  -webkit-appearance:none;
+  color:#5b4c38;
+  border-bottom:1px solid #b9aa91;
+  text-decoration:none;
+  transition:color .2s ease,border-color .2s ease;
+}
+.gift-actions .reserve::after{
+  content:"→";
+  display:inline-block;
+  margin-left:7px;
+  color:#9a896d;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  line-height:1;
+  transition:transform .2s ease,color .2s ease;
+}
+.gift-actions .reserve:hover::after,
+.gift-actions .reserve:focus-visible::after{
+  transform:translateX(3px);
+  color:#756349;
+}
+.gift-actions .reserve:focus-visible{
+  outline:1px solid #b9aa91;
+  outline-offset:4px;
+}
