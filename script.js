@@ -185,6 +185,31 @@ function renderGuest(record) {
   if (loadStatus) { loadStatus.textContent = "THE INVITATION IS READY"; loadStatus.hidden = false; }
   const retryButton = document.getElementById("guestRetry");
   if (retryButton) retryButton.hidden = true;
+
+  // Gift registry return: bypass the envelope and personalized greeting,
+  // and reopen the main invitation directly for the same guest.
+  const returnToInvitation = new URLSearchParams(window.location.search).get("return") === "gift";
+  if (returnToInvitation) {
+    const opening = document.getElementById("opening");
+    const guestPage = document.getElementById("guestRevealPage");
+    const invitation = document.getElementById("invitation");
+    if (opening) opening.classList.add("is-hidden");
+    if (guestPage) {
+      guestPage.classList.add("is-hidden");
+      guestPage.setAttribute("aria-hidden", "true");
+    }
+    if (invitation) {
+      invitation.classList.remove("is-hidden");
+      requestAnimationFrame(() => invitation.classList.add("is-entering"));
+      invitation.querySelectorAll(".reveal").forEach(node => node.classList.add("visible"));
+    }
+    invitationEntered = true;
+    history.replaceState(null, "", window.location.pathname + "?id=" + encodeURIComponent(guestId) + "#giftRegistrySection");
+    window.setTimeout(() => {
+      const giftSection = document.getElementById("giftRegistrySection");
+      if (giftSection) giftSection.scrollIntoView({ behavior: "instant", block: "start" });
+    }, 450);
+  }
 }
 
 function loadGuest() {

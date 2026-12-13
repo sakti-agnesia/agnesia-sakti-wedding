@@ -4,7 +4,8 @@ const params = new URLSearchParams(location.search);
 const guestId = params.get("id") || "";
 const guestName = params.get("guest") || "Tamu undangan";
 const back = document.getElementById("backToInvite");
-if (guestId) back.href = "index.html?id=" + encodeURIComponent(guestId);
+if (guestId) back.href = "index.html?id=" + encodeURIComponent(guestId) + "&return=gift#giftRegistrySection";
+else back.href = "index.html?return=gift#giftRegistrySection";
 function jsonp(action) {
  return new Promise(resolve=>{
   const cb="giftCB_"+Date.now()+Math.floor(Math.random()*1000),s=document.createElement("script");
