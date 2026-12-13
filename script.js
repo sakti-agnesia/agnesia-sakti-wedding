@@ -437,3 +437,62 @@ function buildWeddingCalendar() {
   link.download = "Agnesia-Sakti-Wedding-7-Februari-2027.ics";
 }
 buildWeddingCalendar();
+
+// V36 — gift registry syncs shared status with the wedding spreadsheet.
+const GIFT_ITEMS = [
+  {id:"rice-cooker",name:"Rice Cooker",url:"https://vt.tokopedia.com/t/ZS95Ea9YEAovS-2wjPl/"},
+  {id:"dispenser",name:"Dispenser",url:"https://s.shopee.co.id/qlmrnpsr5"},
+  {id:"air-fryer",name:"Air Fryer",url:"https://s.shopee.co.id/7VIgoDs5Wz"},
+  {id:"cookware",name:"Set Alat Masak",url:"https://vt.tokopedia.com/t/ZS95oVFdBeApG-TJrTa/"},
+  {id:"air-purifier",name:"Air Purifier",url:"https://vt.tokopedia.com/t/ZS95oqDPcC8nX-uvZKN/"},
+  {id:"water-heater",name:"Water Heater",url:"https://vt.tokopedia.com/t/ZS95oqWG8Q57f-Row2X/"},
+  {id:"kitchen-rack",name:"Rak Dapur",url:"https://vt.tokopedia.com/t/ZS95ogB4ovLt6-91TRd/"}
+];
+function giftJsonp(action) {
+  return new Promise(resolve => {
+    const callback = "asGiftCallback_" + Date.now() + Math.floor(Math.random()*1000);
+    const script = document.createElement("script");
+    const timeout = setTimeout(() => { cleanup(); resolve(null); }, 9000);
+    function cleanup(){ clearTimeout(timeout); delete window[callback]; script.remove(); }
+    window[callback] = data => { cleanup(); resolve(data); };
+    script.src = APPS_SCRIPT_URL + "?action=" + encodeURIComponent(action) + "&callback=" + callback;
+    script.onerror = () => { cleanup(); resolve(null); };
+    document.head.appendChild(script);
+  });
+}
+function paintGiftStatuses(data) {
+  const items = data && data.items ? data.items : [];
+  items.forEach(item => {
+    const card = document.querySelector(`[data-gift-id="${item.id}"]`); if (!card) return;
+    const status = card.querySelector(".gift-status"), button = card.querySelector(".gift-reserve");
+    if (!status || !button) return;
+    const state = String(item.status || "available").toLowerCase();
+    status.className = "gift-status " + (state === "purchased" ? "purchased" : state === "reserved" ? "reserved" : "available");
+    status.textContent = state === "purchased" ? "Sudah dibeli" : state === "reserved" ? "Sedang dipesan" : "Tersedia";
+    button.disabled = state !== "available";
+    button.textContent = state === "purchased" ? "Sudah dipilih" : state === "reserved" ? "Menunggu konfirmasi" : "Saya ingin membeli";
+  });
+}
+async function refreshGiftStatuses(){
+  const data = await giftJsonp("gifts");
+  if (data && data.ok) paintGiftStatuses(data);
+}
+function submitGiftAction(action, giftId) {
+  const item = GIFT_ITEMS.find(x => x.id === giftId); if (!item) return;
+  const guest = String(guestRecord?.name || "Tamu undangan").slice(0,100);
+  let frame = document.getElementById("gift-action-frame");
+  if (!frame) { frame = document.createElement("iframe"); frame.name = "gift-action-frame"; frame.id = "gift-action-frame"; frame.hidden = true; document.body.appendChild(frame); }
+  const form = document.createElement("form"); form.method="POST"; form.action=APPS_SCRIPT_URL; form.target="gift-action-frame"; form.hidden=true;
+  [["action",action],["giftId",giftId],["guestName",guest]].forEach(([name,value])=>{const input=document.createElement("input");input.name=name;input.value=value;form.appendChild(input);});
+  document.body.appendChild(form); form.submit(); form.remove();
+  const status = document.querySelector(`[data-gift-id="${giftId}"] .gift-status`);
+  if (status) {status.className="gift-status reserved";status.textContent="Sedang dipesan";}
+  const button=document.querySelector(`[data-gift-id="${giftId}"] .gift-reserve`); if(button){button.disabled=true;button.textContent="Menunggu konfirmasi";}
+  window.setTimeout(refreshGiftStatuses,1800);
+}
+document.querySelectorAll(".gift-reserve").forEach(button=>button.addEventListener("click",()=>{
+  if (!window.confirm("Reservasikan hadiah ini? Statusnya akan berubah menjadi Sedang dipesan agar tamu lain tidak memilih barang yang sama.")) return;
+  submitGiftAction("giftreserve",button.dataset.id);
+}));
+refreshGiftStatuses();
+window.setInterval(refreshGiftStatuses,60000);
