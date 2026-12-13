@@ -82,3 +82,6 @@
   .gift-delivery h2{font-size:19px}
   .delivery-address{font-size:11px}
 }
+
+.gift-actions .cancel-reservation{color:#98736c;border-bottom:1px solid #c9aaa2;font-size:10px}
+.cancel-reservation[hidden]{display:none}

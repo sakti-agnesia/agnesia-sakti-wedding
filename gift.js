@@ -83,7 +83,7 @@ function post(action, id, extraFields = {}) {
 
     window.addEventListener("message", onMessage);
     const timer = setTimeout(() => {
-      finish(false, "Server belum mengirim konfirmasi setelah 90 detik. Periksa folder Drive dan Google Sheets terlebih dahulu sebelum mengunggah ulang agar bukti tidak terkirim dua kali.");
+      finish(false, "Maaf, proses belum dapat dikonfirmasi. Jangan kirim ulang dulu. Silakan coba beberapa saat lagi atau hubungi pengantin.");
     }, 90000);
 
     const form = document.createElement("form");
@@ -122,6 +122,7 @@ function setGiftCardState(giftId, status, proofSubmitted = false) {
   const statusEl = card.querySelector(".status");
   const reserve = card.querySelector(".reserve");
   const confirmButton = card.querySelector(".confirm");
+  const cancelButton = card.querySelector(".cancel-reservation");
   statusEl.className = "status " + status;
   statusEl.textContent = status === "reserved" ? "Sedang dipesan" : status === "purchased" ? "Sudah dibeli" : "Tersedia";
   reserve.disabled = status !== "available";
@@ -133,6 +134,7 @@ function setGiftCardState(giftId, status, proofSubmitted = false) {
   } else {
     confirmButton.hidden = true;
   }
+  if (cancelButton) cancelButton.hidden = !(status === "reserved" && guestId && !proofSubmitted);
   card.dataset.status = status;
   card.dataset.proofSubmitted = proofSubmitted ? "true" : "false";
 }
@@ -148,6 +150,7 @@ function update(data) {
     const status = card.querySelector(".status");
     const reserve = card.querySelector(".reserve");
     const confirmButton = card.querySelector(".confirm");
+    const cancelButton = card.querySelector(".cancel-reservation");
 
     status.className = "status " + normalized;
     status.textContent = normalized === "purchased"
@@ -176,6 +179,7 @@ function update(data) {
     confirmButton.setAttribute("aria-label", proofSubmitted
       ? "Bukti pembelian sudah diterima, menunggu approval"
       : "Unggah bukti pembelian");
+    if (cancelButton) cancelButton.hidden = !(ownsReservation && !proofSubmitted);
     card.dataset.status = normalized;
     card.dataset.proofSubmitted = proofSubmitted ? "true" : "false";
   });
@@ -298,9 +302,30 @@ async function handleProofUpload(button, file) {
     alert(error.message || "Bukti gagal dikirim. Silakan coba lagi.");
     refresh(true);
   } finally {
-    if (button.isConnected) {
+    if (button.isConnected && button.textContent === "Mengunggah…") {
       button.disabled = false;
       button.textContent = "Unggah bukti pembelian";
+    }
+  }
+}
+
+
+async function handleCancelReservation(button) {
+  const giftId = button.dataset.id;
+  if (!confirm("Batalkan reservasi hadiah ini? Hadiah akan tersedia kembali untuk tamu lain.")) return;
+  button.disabled = true;
+  button.textContent = "Membatalkan…";
+  try {
+    await post("giftcancel", giftId);
+    setGiftCardState(giftId, "available", false);
+    alert("Reservasi berhasil dibatalkan.");
+  } catch (error) {
+    alert(error.message || "Maaf, reservasi belum dapat dibatalkan. Silakan coba kembali.");
+    refresh(true);
+  } finally {
+    if (button.isConnected) {
+      button.disabled = false;
+      button.textContent = "Batalkan reservasi";
     }
   }
 }
@@ -327,3 +352,7 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refresh(true);
 });
 window.addEventListener("focus", () => refresh(true));
+
+document.querySelectorAll(".cancel-reservation").forEach(button => {
+  button.addEventListener("click", () => handleCancelReservation(button));
+});
