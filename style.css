@@ -1069,3 +1069,11 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 .gift-registry-entry .registry-intro{max-width:420px;margin:0 auto 18px}
 .gift-registry-link{display:inline-flex;align-items:center;gap:16px;padding:14px 24px;border:1px solid #8c795e;color:#5c4e3e;text-decoration:none;letter-spacing:.16em;font-size:10px;background:#f8f5ed;transition:all .2s}
 .gift-registry-link:hover{background:#e9dfcc}
+
+
+/* Gift registry opens as an overlay iframe so the invitation audio remains alive. */
+.gift-overlay{position:fixed;inset:0;z-index:9999;background:#f4f0e6;display:none;opacity:0;transition:opacity .25s ease;padding:0;overflow:hidden}
+.gift-overlay.is-open{display:block;opacity:1}
+.gift-overlay iframe{display:block;width:100%;height:100%;border:0;background:#f4f0e6}
+.save-date-collage .vinyl-record{pointer-events:auto!important;cursor:pointer!important}
+@media(prefers-reduced-motion:reduce){.gift-overlay{transition:none}}

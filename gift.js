@@ -6,6 +6,12 @@ const guestName = params.get("guest") || "Tamu undangan";
 const back = document.getElementById("backToInvite");
 if (guestId) back.href = "index.html?id=" + encodeURIComponent(guestId) + "&return=gift#giftRegistrySection";
 else back.href = "index.html?return=gift#giftRegistrySection";
+back?.addEventListener("click", event => {
+  if (window.parent !== window) {
+    event.preventDefault();
+    window.parent.postMessage({ type: "CLOSE_GIFT_REGISTRY" }, window.location.origin);
+  }
+});
 function jsonp(action) {
  return new Promise(resolve=>{
   const cb="giftCB_"+Date.now()+Math.floor(Math.random()*1000),s=document.createElement("script");

@@ -440,17 +440,40 @@ weddingAudio?.addEventListener("ended", syncWeddingMusicUI);
 document.getElementById("musicToggle")?.addEventListener("click", toggleWeddingMusic);
 document.getElementById("footerMusicToggle")?.addEventListener("click", toggleWeddingMusic);
 document.getElementById("vinylRecord")?.addEventListener("click", toggleWeddingMusic);
+document.getElementById("vinylRecord")?.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggleWeddingMusic(); } });
 
 
 // Gift registry is hosted on a dedicated page.
 
 // Preserve the personalized guest identifier when opening the separate gift registry.
 const giftRegistryLink = document.getElementById("openGiftRegistry");
+const giftOverlay = document.getElementById("giftOverlay");
+const giftFrame = document.getElementById("giftFrame");
+function openGiftRegistryOverlay() {
+  if (!giftOverlay || !giftFrame) return;
+  const params = new URLSearchParams(window.location.search);
+  const guestId = params.get("id") || guestRecord?.id || "";
+  const guestName = String(guestRecord?.name || params.get("guest") || "");
+  giftFrame.src = "gift.html" + (guestId ? "?id=" + encodeURIComponent(guestId) + "&guest=" + encodeURIComponent(guestName) : "");
+  giftOverlay.classList.add("is-open");
+  giftOverlay.setAttribute("aria-hidden", "false");
+  document.body.classList.add("gift-overlay-active");
+}
+function closeGiftRegistryOverlay() {
+  if (!giftOverlay) return;
+  giftOverlay.classList.remove("is-open");
+  giftOverlay.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("gift-overlay-active");
+  const section = document.getElementById("giftRegistrySection");
+  if (section) section.scrollIntoView({behavior:"instant",block:"start"});
+}
 if (giftRegistryLink) {
   const params = new URLSearchParams(window.location.search);
   const guestId = params.get("id");
-  if (guestId) {
-    const guestName = String(guestRecord?.name || "");
-    giftRegistryLink.href = "gift.html?id=" + encodeURIComponent(guestId) + (guestName ? "&guest=" + encodeURIComponent(guestName) : "");
-  }
+  if (guestId) giftRegistryLink.href = "gift.html?id=" + encodeURIComponent(guestId);
+  giftRegistryLink.addEventListener("click", event => { event.preventDefault(); openGiftRegistryOverlay(); });
 }
+window.addEventListener("message", event => {
+  if (event.origin !== window.location.origin) return;
+  if (event.data && event.data.type === "CLOSE_GIFT_REGISTRY") closeGiftRegistryOverlay();
+});
