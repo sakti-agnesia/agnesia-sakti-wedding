@@ -83,8 +83,8 @@ function post(action, id, extraFields = {}) {
 
     window.addEventListener("message", onMessage);
     const timer = setTimeout(() => {
-      finish(false, "Server belum memberi respons. Periksa koneksi lalu coba muat ulang.");
-    }, 30000);
+      finish(false, "Server belum mengirim konfirmasi setelah 90 detik. Periksa folder Drive dan Google Sheets terlebih dahulu sebelum mengunggah ulang agar bukti tidak terkirim dua kali.");
+    }, 90000);
 
     const form = document.createElement("form");
     form.method = "POST";
