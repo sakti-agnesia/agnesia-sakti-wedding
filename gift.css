@@ -12,3 +12,73 @@
   outline:1px solid #b9aa91;
   outline-offset:4px;
 }
+
+/* Purchase proof upload action */
+.gift-actions .confirm{
+  color:#8b625c;
+  border-bottom:1px solid #c9aaa2;
+}
+.proof-file[hidden]{display:none}
+
+
+/* Gift delivery address */
+.gift-delivery{
+  margin:0 0 28px;
+  padding:20px 22px;
+  border:1px solid #d8cebc;
+  background:rgba(255,255,255,.28);
+  text-align:center;
+}
+.delivery-eyebrow{
+  margin:0 0 8px;
+  color:#9a896d;
+  font:9px Arial,sans-serif;
+  letter-spacing:.24em;
+}
+.gift-delivery h2{
+  margin:0 0 12px;
+  color:#554a3c;
+  font-size:21px;
+  font-weight:400;
+}
+.delivery-building{
+  margin:0 0 5px;
+  color:#554a3c;
+  font-size:15px;
+}
+.delivery-address{
+  margin:0;
+  color:#837765;
+  font:12px/1.7 Arial,sans-serif;
+}
+.delivery-contact{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  margin-top:13px;
+  color:#756349;
+  font:12px Arial,sans-serif;
+}
+.delivery-label{
+  color:#9a896d;
+  font-size:9px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.delivery-contact strong{
+  color:#554a3c;
+  font-size:13px;
+  font-weight:600;
+}
+.delivery-contact a{
+  color:#756349;
+  text-decoration:none;
+  border-bottom:1px solid #b9aa91;
+  padding-bottom:2px;
+}
+@media(max-width:560px){
+  .gift-delivery{padding:18px 14px;margin-bottom:24px}
+  .gift-delivery h2{font-size:19px}
+  .delivery-address{font-size:11px}
+}

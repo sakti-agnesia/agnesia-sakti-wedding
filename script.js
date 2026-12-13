@@ -332,9 +332,11 @@ function createGuestPassPdf() {
   w.document.open();
   w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safe(title)}</title>
   <style>
-  @page{size:A5 portrait;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  html,body{width:148mm;height:210mm;margin:0;padding:0;background:#eee9df;color:#51483d;font-family:Georgia,'Times New Roman',serif}
-  body{display:flex;align-items:center;justify-content:center}.ticket{position:relative;width:148mm;height:210mm;padding:13mm 12mm;background:linear-gradient(145deg,#faf8f2 0%,#eee7da 100%);overflow:hidden;text-align:center}
+  @page{size:148mm 210mm;margin:0}
+  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{width:148mm!important;min-width:148mm!important;height:210mm!important;min-height:210mm!important;margin:0!important;padding:0!important;overflow:hidden;background:#eee9df;color:#51483d;font-family:Georgia,'Times New Roman',serif}
+  body{display:block}
+  .ticket{position:relative;display:block;width:148mm;height:210mm;margin:0;padding:13mm 12mm;background:linear-gradient(145deg,#faf8f2 0%,#eee7da 100%);overflow:hidden;text-align:center}
   .outer{position:absolute;inset:5mm;border:1px solid #b9aa91;pointer-events:none}.inner{position:absolute;inset:8mm;border:1px solid #d8cdbb;pointer-events:none}
   .topline{font:7pt Arial,sans-serif;letter-spacing:3px;color:#8b7d68;margin-top:4mm}.monogram{width:30mm;height:24mm;object-fit:contain;margin:0 auto 2mm;filter:drop-shadow(1px 1px 0 #fff)}
   h1{font-size:27pt;font-style:italic;font-weight:400;margin:2mm 0}.date{font:8pt Arial,sans-serif;letter-spacing:2px;color:#8b7d68}
@@ -344,7 +346,12 @@ function createGuestPassPdf() {
   .info{display:flex;justify-content:center;gap:4mm;margin:3mm 0 7mm}.cell{min-width:42mm;padding:4mm 3mm;background:#e5ddcf;border:1px solid #d5c9b7}.cell small{display:block;font:6pt Arial,sans-serif;letter-spacing:1px;color:#887a65}.cell strong{display:block;font-size:16pt;font-weight:400;margin-top:2mm;overflow-wrap:anywhere}
   .venue{font-size:15pt;margin-top:6mm}.address{font:8pt Arial,sans-serif;color:#8b7d68;margin-top:2mm}.issued{font:6.5pt Arial,sans-serif;letter-spacing:.5px;color:#8b7d68;margin-top:9mm}.footer{font:7pt Arial,sans-serif;letter-spacing:2px;color:#8b7d68;margin-top:6mm}
   .print{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);padding:12px 22px;border:0;background:#51483d;color:#fff;font:12px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
-  @media print{html,body{width:148mm;height:210mm}.ticket{break-inside:avoid;page-break-inside:avoid}.print{display:none}}
+  .print-hint{position:fixed;left:12px;right:12px;bottom:68px;text-align:center;color:#756349;font:11px/1.5 Arial,sans-serif}
+  @media print{
+    html,body{width:148mm!important;height:210mm!important;min-width:148mm!important;min-height:210mm!important;margin:0!important;padding:0!important;overflow:hidden!important}
+    .ticket{width:148mm!important;height:210mm!important;margin:0!important;break-inside:avoid;page-break-inside:avoid}
+    .print,.print-hint{display:none!important}
+  }
   </style></head><body><main class="ticket"><div class="outer"></div><div class="inner"></div>
   <img class="monogram" src="${safe(monogramUrl)}" alt="Embossed A and S monogram"><div class="topline">THE WEDDING CELEBRATION</div>
   <h1>Agnesia &amp; Sakti</h1><div class="date">07 FEBRUARY 2027 · LEMBANG</div>
@@ -352,6 +359,7 @@ function createGuestPassPdf() {
   <div class="status">YOUR INVITATION</div><div class="info"><div class="cell"><small>GUEST ALLOCATION</small><strong>${safe(guestRecord.quota)} PERSONS</strong></div><div class="cell"><small>INVITATION ID</small><strong>${safe(guestRecord.id)}</strong></div></div>
   <div class="perforation"></div><div class="venue">Karsa Land Lembang</div><div class="address">Lembang · Kabupaten Bandung Barat</div>
   <div class="issued">ISSUED ${safe(issued)} WIB</div><div class="footer">WE LOOK FORWARD TO CELEBRATING WITH YOU</div></main>
+  <div class="print-hint">Agar PDF memenuhi halaman: pilih ukuran kertas A5, Margins: None, matikan Headers and footers, dan aktifkan Background graphics.</div>
   <button class="print" onclick="window.print()">SIMPAN SEBAGAI PDF</button></body></html>`);
   w.document.close();
   w.onload = () => { w.focus(); w.setTimeout(() => w.print(), 650); };

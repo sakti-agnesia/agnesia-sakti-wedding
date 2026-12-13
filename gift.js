@@ -40,10 +40,10 @@ function jsonp(action) {
       resolve(null);
     };
 
-    // Cache-buster is important: every visitor must read the latest sheet status.
     const query = new URLSearchParams({
       action,
       callback,
+      guestId,
       _: String(Date.now())
     });
     script.src = APPS_SCRIPT_URL + "?" + query.toString();
@@ -51,7 +51,7 @@ function jsonp(action) {
   });
 }
 
-function post(action, id) {
+function post(action, id, extraFields = {}) {
   return new Promise((resolve, reject) => {
     const token = (window.crypto?.randomUUID)
       ? window.crypto.randomUUID()
@@ -84,7 +84,7 @@ function post(action, id) {
     window.addEventListener("message", onMessage);
     const timer = setTimeout(() => {
       finish(false, "Server belum memberi respons. Periksa koneksi lalu coba muat ulang.");
-    }, 20000);
+    }, 30000);
 
     const form = document.createElement("form");
     form.method = "POST";
@@ -96,8 +96,10 @@ function post(action, id) {
     const fields = {
       action,
       giftId: id,
+      guestId,
       guestName,
-      responseToken: token
+      responseToken: token,
+      ...extraFields
     };
     Object.entries(fields).forEach(([name, value]) => {
       const input = document.createElement("input");
@@ -139,10 +141,11 @@ function update(data) {
         ? "Sedang dipesan"
         : "Sudah dibeli";
 
-    // Only a reserved item can be confirmed as purchased by its reserving guest.
-    confirmButton.hidden = normalized !== "reserved";
+    // Only the guest ID stored on the reservation can see the proof-upload action.
+    const ownsReservation = normalized === "reserved" && item.canConfirm === true;
+    confirmButton.hidden = !ownsReservation;
     confirmButton.disabled = false;
-    confirmButton.textContent = "Saya sudah membeli";
+    confirmButton.textContent = "Unggah bukti pembelian";
     card.dataset.status = normalized;
   });
 
@@ -172,43 +175,119 @@ async function refresh(force = false) {
   }
 }
 
-async function handleGiftAction(button, action) {
-  const id = button.dataset.id;
-  const originalText = action === "giftreserve" ? "Saya ingin membeli" : "Saya sudah membeli";
-
-  if (action === "giftreserve") {
-    if (!confirm("Reservasikan hadiah ini? Setelah reservasi berhasil, hadiah akan ditandai sedang dipesan untuk semua tamu.")) return;
-  } else {
-    if (!confirm("Konfirmasi bahwa kamu sudah menyelesaikan pembelian hadiah ini? Status akan menunggu verifikasi Agnesia & Sakti.")) return;
+async function compressProofImage(file) {
+  if (!file || !file.type || !file.type.startsWith("image/")) {
+    throw new Error("Pilih file gambar berupa screenshot atau foto bukti pembelian.");
   }
+  if (!window.createImageBitmap) {
+    throw new Error("Browser ini belum mendukung pemrosesan gambar. Coba gunakan Chrome terbaru.");
+  }
+
+  const bitmap = await createImageBitmap(file);
+  let width = bitmap.width;
+  let height = bitmap.height;
+  const maxDimension = 1500;
+  const scale = Math.min(1, maxDimension / Math.max(width, height));
+  width = Math.max(1, Math.round(width * scale));
+  height = Math.max(1, Math.round(height * scale));
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  context.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close?.();
+
+  let blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.76));
+  if (!blob) throw new Error("Screenshot tidak dapat diproses. Coba pilih gambar lain.");
+  if (blob.size > 2_000_000) {
+    const scaleAgain = Math.min(1, 1200 / Math.max(width, height));
+    const smaller = document.createElement("canvas");
+    smaller.width = Math.max(1, Math.round(width * scaleAgain));
+    smaller.height = Math.max(1, Math.round(height * scaleAgain));
+    smaller.getContext("2d").drawImage(canvas, 0, 0, smaller.width, smaller.height);
+    blob = await new Promise(resolve => smaller.toBlob(resolve, "image/jpeg", 0.62));
+  }
+  if (!blob || blob.size > 2_000_000) {
+    throw new Error("Ukuran screenshot masih terlalu besar. Coba crop atau kompres gambar terlebih dahulu.");
+  }
+
+  return await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(new Error("Screenshot gagal dibaca."));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function handleReserve(button) {
+  if (!guestId) {
+    alert("Silakan buka gift list melalui link undangan personal agar reservasi tercatat atas nama kamu.");
+    return;
+  }
+  if (!confirm("Reservasikan hadiah ini? Setelah berhasil, hadiah akan ditandai sedang dipesan untuk semua tamu.")) return;
 
   button.disabled = true;
   button.textContent = "Memproses…";
-
   try {
-    await post(action, id);
-    // The server only responds after the Sheet write has completed.
+    await post("giftreserve", button.dataset.id);
     await refresh(true);
+    alert("Reservasi berhasil. Menu unggah bukti pembelian hanya akan muncul pada link undangan kamu.");
   } catch (error) {
     alert(error.message || "Terjadi kendala. Silakan coba lagi.");
     await refresh(true);
   } finally {
-    if (button.isConnected && button.disabled && button.textContent === "Memproses…") {
+    if (button.isConnected && button.textContent === "Memproses…") {
       button.disabled = false;
-      button.textContent = originalText;
+      button.textContent = "Saya ingin membeli";
+    }
+  }
+}
+
+async function handleProofUpload(button, file) {
+  if (!guestId) {
+    alert("Identitas tamu tidak ditemukan. Buka kembali gift list melalui link undangan personal.");
+    return;
+  }
+  if (!file) return;
+  if (!confirm("Kirim screenshot ini sebagai bukti pembelian? Bukti akan disimpan di Google Drive dan tautannya dicatat di Google Sheets.")) return;
+
+  button.disabled = true;
+  button.textContent = "Mengunggah…";
+  try {
+    const proofData = await compressProofImage(file);
+    await post("giftconfirm", button.dataset.id, {
+      proofData,
+      proofName: file.name,
+      proofType: "image/jpeg"
+    });
+    await refresh(true);
+    alert("Bukti pembelian berhasil dikirim. Terima kasih!");
+  } catch (error) {
+    alert(error.message || "Bukti gagal dikirim. Silakan coba lagi.");
+    await refresh(true);
+  } finally {
+    if (button.isConnected) {
+      button.disabled = false;
+      button.textContent = "Unggah bukti pembelian";
     }
   }
 }
 
 document.querySelectorAll(".reserve").forEach(button => {
-  button.addEventListener("click", () => handleGiftAction(button, "giftreserve"));
-});
-document.querySelectorAll(".confirm").forEach(button => {
-  button.addEventListener("click", () => handleGiftAction(button, "giftconfirm"));
+  button.addEventListener("click", () => handleReserve(button));
 });
 
-// Update other guests' pages promptly. A visitor's status may lag by at most
-// 10 seconds while the page remains open, and refreshes immediately on return.
+document.querySelectorAll(".confirm").forEach(button => {
+  const fileInput = button.parentElement.querySelector(".proof-file");
+  button.addEventListener("click", () => fileInput?.click());
+  fileInput?.addEventListener("change", () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (file) handleProofUpload(button, file);
+    fileInput.value = "";
+  });
+});
+
 refresh(true);
 setInterval(() => {
   if (!document.hidden) refresh();
