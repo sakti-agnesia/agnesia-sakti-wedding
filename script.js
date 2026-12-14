@@ -182,7 +182,6 @@ function renderGuest(record) {
   }
   if (guestTypeInput) guestTypeInput.value = record.category;
   applyGuestPresentation(record);
-  loadWeddingWishes();
   const envelopeButton = document.getElementById("openEnvelope");
   if (envelopeButton) envelopeButton.disabled = false;
   const loadStatus = document.getElementById("guestLoadStatus");
@@ -218,48 +217,51 @@ function renderGuest(record) {
 
 function loadWeddingWishes() {
   const list = document.getElementById("wishesWallList");
-  const state = document.getElementById("wishesWallState");
   const count = document.getElementById("wishesCount");
   if (!list) return;
-  const family = document.body.classList.contains("family-language");
-  const messages = family ? {
-    loading: "Memuat ucapan…", empty: "Belum ada ucapan yang dibagikan. Jadilah yang pertama meninggalkan doa melalui formulir RSVP di atas.",
-    error: "Ucapan belum dapat dimuat. Silakan coba lagi.", retry: "COBA LAGI", attending: "Hadir", absent: "Tidak Hadir", total: n => `${n} ucapan`
-  } : {
-    loading: "Loading wishes…", empty: "No wishes have been shared just yet. Leave a note through the RSVP form above.",
-    error: "Wishes could not be loaded. Please try again.", retry: "TRY AGAIN", attending: "Attending", absent: "Unable to Attend", total: n => `${n} wishes`
+  const messages = () => {
+    const family = document.body.classList.contains("family-language");
+    return family ? {
+      loading: "Memuat ucapan…", empty: "Belum ada ucapan yang dibagikan. Jadilah yang pertama meninggalkan doa melalui formulir RSVP di atas.",
+      error: "Ucapan belum dapat dimuat. Silakan coba lagi.", retry: "COBA LAGI", attending: "Hadir", absent: "Tidak Hadir", total: n => `${n} ucapan`
+    } : {
+      loading: "Loading wishes…", empty: "No wishes have been shared just yet. Leave a note through the RSVP form above.",
+      error: "Wishes could not be loaded. Please try again.", retry: "TRY AGAIN", attending: "Attending", absent: "Unable to Attend", total: n => `${n} wishes`
+    };
   };
   list.setAttribute("aria-busy", "true");
   list.replaceChildren();
-  const loading = document.createElement("p"); loading.className = "wishes-wall-state"; loading.textContent = messages.loading; list.appendChild(loading);
+  const loading = document.createElement("p"); loading.className = "wishes-wall-state"; loading.textContent = messages().loading; list.appendChild(loading);
   const callback = "weddingWishes_" + Date.now() + "_" + Math.random().toString(36).slice(2);
   const script = document.createElement("script");
   let finished = false;
   const cleanup = () => { try { delete window[callback]; } catch (_) {} script.remove(); window.clearTimeout(timer); };
   const showState = (message, retry) => {
     list.replaceChildren(); const p = document.createElement("p"); p.className = "wishes-wall-state"; p.textContent = message; list.appendChild(p);
-    if (retry) { const button = document.createElement("button"); button.type = "button"; button.className = "wishes-wall-retry"; button.textContent = messages.retry; button.addEventListener("click", loadWeddingWishes, { once: true }); list.appendChild(button); }
+    if (retry) { const button = document.createElement("button"); button.type = "button"; button.className = "wishes-wall-retry"; button.textContent = messages().retry; button.addEventListener("click", loadWeddingWishes, { once: true }); list.appendChild(button); }
   };
-  const timer = window.setTimeout(() => { if (finished) return; finished = true; cleanup(); list.setAttribute("aria-busy", "false"); showState(messages.error, true); }, 12000);
+  const timer = window.setTimeout(() => { if (finished) return; finished = true; cleanup(); list.setAttribute("aria-busy", "false"); showState(messages().error, true); }, 12000);
   window[callback] = response => {
     if (finished) return; finished = true; cleanup(); list.setAttribute("aria-busy", "false");
-    if (!response || !response.ok || !Array.isArray(response.wishes)) { showState(messages.error, true); return; }
-    const wishes = response.wishes;
-    if (count) count.textContent = messages.total(wishes.length);
+    if (!response || !response.ok || !Array.isArray(response.wishes)) { showState(messages().error, true); return; }
+    const wishes = response.wishes, labels = messages();
+    if (count) count.textContent = labels.total(wishes.length);
     list.replaceChildren();
-    if (!wishes.length) { showState(messages.empty, false); return; }
+    if (!wishes.length) { showState(labels.empty, false); return; }
+    const fragment = document.createDocumentFragment();
     wishes.forEach(item => {
       const card = document.createElement("article"); card.className = "wishes-wall-card"; card.setAttribute("role", "article");
       const header = document.createElement("div"); header.className = "wishes-wall-card-header";
       const name = document.createElement("h3"); name.className = "wishes-wall-name"; name.textContent = String(item.name || "");
       const badge = document.createElement("span"); badge.className = "wishes-wall-attendance";
-      const isAttending = item.attendance === "Hadir"; badge.classList.add(isAttending ? "is-attending" : "is-absent"); badge.textContent = isAttending ? messages.attending : messages.absent;
+      const isAttending = item.attendance === "Hadir"; badge.classList.add(isAttending ? "is-attending" : "is-absent"); badge.textContent = isAttending ? labels.attending : labels.absent;
       header.append(name, badge);
       const wish = document.createElement("p"); wish.className = "wishes-wall-message"; wish.textContent = String(item.wish || "");
-      card.append(header, wish); list.appendChild(card);
+      card.append(header, wish); fragment.appendChild(card);
     });
+    list.appendChild(fragment);
   };
-  script.onerror = () => { if (finished) return; finished = true; cleanup(); list.setAttribute("aria-busy", "false"); showState(messages.error, true); };
+  script.onerror = () => { if (finished) return; finished = true; cleanup(); list.setAttribute("aria-busy", "false"); showState(messages().error, true); };
   script.src = `${APPS_SCRIPT_URL}?action=wishes&callback=${callback}`;
   document.head.appendChild(script);
 }
@@ -288,6 +290,7 @@ function loadGuest() {
   script.src = `${APPS_SCRIPT_URL}?action=guest&id=${encodeURIComponent(guestId)}&callback=${callback}`;
   document.head.appendChild(script);
 }
+loadWeddingWishes(); // Start in parallel with guest lookup so the wall is ready sooner.
 loadGuest();
 
 // Two-page invitation flow: envelope cover -> personalized guest greeting -> full invitation.
@@ -417,6 +420,43 @@ function createGuestPassPdf() {
   w.onload = () => { w.focus(); w.setTimeout(() => w.print(), 650); };
 }
 
+function prependWeddingWishAfterRsvp(name, wishText, attendance) {
+  const list = document.getElementById("wishesWallList");
+  const count = document.getElementById("wishesCount");
+  const messageText = String(wishText || "").trim();
+  if (!list || !messageText) return;
+  const family = document.body.classList.contains("family-language");
+  const card = document.createElement("article");
+  card.className = "wishes-wall-card";
+  card.setAttribute("role", "article");
+  card.dataset.justSubmitted = "true";
+  const header = document.createElement("div");
+  header.className = "wishes-wall-card-header";
+  const title = document.createElement("h3");
+  title.className = "wishes-wall-name";
+  title.textContent = String(name || "");
+  const badge = document.createElement("span");
+  badge.className = "wishes-wall-attendance";
+  const attending = attendance === "Hadir";
+  badge.classList.add(attending ? "is-attending" : "is-absent");
+  badge.textContent = family ? (attending ? "Hadir" : "Tidak Hadir") : (attending ? "Attending" : "Unable to Attend");
+  header.append(title, badge);
+  const message = document.createElement("p");
+  message.className = "wishes-wall-message";
+  message.textContent = messageText;
+  card.append(header, message);
+  const existing = list.querySelector('[data-just-submitted="true"]');
+  if (existing) existing.remove();
+  const emptyOrLoading = list.querySelector(".wishes-wall-state");
+  if (emptyOrLoading) list.replaceChildren();
+  list.prepend(card);
+  if (count) {
+    const current = Number.parseInt(count.textContent, 10);
+    const total = Number.isFinite(current) ? current + 1 : 1;
+    count.textContent = family ? `${total} ucapan` : `${total} wishes`;
+  }
+}
+
 rsvpForm?.addEventListener("submit", event => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -450,7 +490,9 @@ rsvpForm?.addEventListener("submit", event => {
     if (data.ok) {
       finish(true, isFamilyGuest() ? "Terima kasih! Konfirmasi kehadiran dan ucapan Anda berhasil tersimpan." : "Thank you! Your RSVP and wishes have been received.");
       const wishField = document.getElementById("wishMessage"); if (wishField) wishField.disabled = true;
-      window.setTimeout(loadWeddingWishes, 700);
+      prependWeddingWishAfterRsvp(guestRecord.name, String(formData.get("wish") || ""), attendance);
+      // Reconcile the instant local update with the authoritative server list.
+      window.setTimeout(loadWeddingWishes, 1200);
       if (attendance === "Hadir") showGuestPass();
     }
     else finish(false, data.message || (isFamilyGuest() ? "Maaf, RSVP belum berhasil disimpan. Silakan hubungi pengantin." : "Sorry, your RSVP could not be saved. Please contact the couple."));

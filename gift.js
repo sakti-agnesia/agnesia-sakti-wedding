@@ -221,7 +221,8 @@ async function compressProofImage(file) {
   const bitmap = await createImageBitmap(file);
   let width = bitmap.width;
   let height = bitmap.height;
-  const maxDimension = 1500;
+  // 1200px is sufficient for readable order/receipt screenshots and reduces upload time.
+  const maxDimension = 1200;
   const scale = Math.min(1, maxDimension / Math.max(width, height));
   width = Math.max(1, Math.round(width * scale));
   height = Math.max(1, Math.round(height * scale));
@@ -233,17 +234,17 @@ async function compressProofImage(file) {
   context.drawImage(bitmap, 0, 0, width, height);
   bitmap.close?.();
 
-  let blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.76));
+  let blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.68));
   if (!blob) throw new Error("Screenshot tidak dapat diproses. Coba pilih gambar lain.");
-  if (blob.size > 2_000_000) {
-    const scaleAgain = Math.min(1, 1200 / Math.max(width, height));
+  if (blob.size > 1_200_000) {
     const smaller = document.createElement("canvas");
+    const scaleAgain = Math.min(1, 1000 / Math.max(width, height));
     smaller.width = Math.max(1, Math.round(width * scaleAgain));
     smaller.height = Math.max(1, Math.round(height * scaleAgain));
     smaller.getContext("2d").drawImage(canvas, 0, 0, smaller.width, smaller.height);
-    blob = await new Promise(resolve => smaller.toBlob(resolve, "image/jpeg", 0.62));
+    blob = await new Promise(resolve => smaller.toBlob(resolve, "image/jpeg", 0.60));
   }
-  if (!blob || blob.size > 2_000_000) {
+  if (!blob || blob.size > 1_500_000) {
     throw new Error("Ukuran screenshot masih terlalu besar. Coba crop atau kompres gambar terlebih dahulu.");
   }
 
@@ -288,9 +289,10 @@ async function handleProofUpload(button, file) {
   if (!confirm("Kirim screenshot ini sebagai bukti pembelian? Bukti akan disimpan di Google Drive dan tautannya dicatat di Google Sheets.")) return;
 
   button.disabled = true;
-  button.textContent = "Mengunggah…";
+  button.textContent = "Menyiapkan bukti…";
   try {
     const proofData = await compressProofImage(file);
+    button.textContent = "Mengirim bukti…";
     await post("giftconfirm", button.dataset.id, {
       proofData,
       proofName: file.name,
@@ -302,7 +304,7 @@ async function handleProofUpload(button, file) {
     alert(error.message || "Bukti gagal dikirim. Silakan coba lagi.");
     refresh(true);
   } finally {
-    if (button.isConnected && button.textContent === "Mengunggah…") {
+    if (button.isConnected && ["Menyiapkan bukti…", "Mengirim bukti…"].includes(button.textContent)) {
       button.disabled = false;
       button.textContent = "Unggah bukti pembelian";
     }
@@ -347,7 +349,7 @@ document.querySelectorAll(".confirm").forEach(button => {
 refresh(true);
 setInterval(() => {
   if (!document.hidden) refresh();
-}, 10000);
+}, 6000);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refresh(true);
 });
