@@ -1089,3 +1089,7 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 .save-date-collage-v48 .vinyl-record.is-playing .vinyl-disc{animation:vinyl-disc-spin 4s linear infinite}
 @media(max-width:520px){.save-date-collage-v48{width:min(100%,430px)!important;aspect-ratio:2/3!important}.save-date-collage-v48 .vinyl-record{width:clamp(88px,24vw,104px)!important;height:clamp(88px,24vw,104px)!important;left:47%!important;top:59%!important}}
 /* Replace the Our Love Story portrait with the supplied Image5. */
+
+
+/* v10.1.12 — show the original Our Love Story photo colors */
+.story-photo { filter: none !important; }

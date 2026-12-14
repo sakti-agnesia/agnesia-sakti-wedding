@@ -77,7 +77,7 @@ function applyGuestPresentation(record) {
     set(".no-kids .section-kicker", "CATATAN KECIL"); set(".no-kids .script-heading", "Perayaan Dewasa");
     set(".no-kids .body-copy", "Dengan hormat, kami ingin menyampaikan bahwa acara ini diselenggarakan khusus untuk tamu dewasa. Terima kasih atas pengertian dan dukungan Anda agar seluruh rangkaian acara dapat berlangsung dengan nyaman dan khidmat.");
     set(".gift .section-kicker", "TRANSFER BANK"); set(".gift .registry-heading", "Kirim Hadiah");
-    set(".gift .registry-note .section-kicker", "UNGKAPAN KASIH"); set(".gift .registry-coming", "DAFTAR HADIAH SEDANG KAMI SIAPKAN"); set(".gift .copy-button", "SALIN NOMOR REKENING");
+    set(".gift .registry-note .section-kicker", "UNGKAPAN KASIH"); set(".gift .registry-note > .body-copy", "Kami telah menyiapkan daftar hadiah untuk rumah baru kami. Jika berkenan, Anda dapat melihat pilihan hadiah melalui daftar di bawah ini."); set(".gift .copy-button", "SALIN NOMOR REKENING");
     set(".gift .script-heading", "Catatan Hadiah");
     set(".gift > .body-copy", "Doa dan kehadiran Anda merupakan hadiah terindah bagi kami. Apabila berkenan memberikan tanda kasih, informasi berikut dapat digunakan.");
     set(".rsvp .section-kicker", "KONFIRMASI KEHADIRAN"); set(".rsvp .script-heading", "Mohon Konfirmasi");
@@ -101,7 +101,7 @@ function applyGuestPresentation(record) {
     set(".editorial-hero .music-action-label", "PLAY MUSIC");
     set(".editorial-hero .music-credit", "Portrait: Piero Piccioni");
 
-    set(".gift .section-kicker", "BANK TRANSFER"); set(".gift .registry-heading", "Send Us a Gift"); set(".gift .registry-note .section-kicker", "A THOUGHTFUL GESTURE"); set(".gift .registry-coming", "OUR WISHLIST IS BEING PREPARED"); set(".gift .copy-button", "COPY ACCOUNT");
+    set(".gift .section-kicker", "BANK TRANSFER"); set(".gift .registry-heading", "Send Us a Gift"); set(".gift .registry-note .section-kicker", "A THOUGHTFUL GESTURE"); set(".gift .registry-note > .body-copy", "We’ve prepared a little wishlist of things for our new home. If you wish, you can explore the gift list below."); set(".gift .copy-button", "COPY ACCOUNT");
     ["DAYS","HOURS","MINUTES","SECONDS"].forEach((v,i)=>{const el=document.querySelector(`.countdown div:nth-child(${i+1}) span`);if(el)el.textContent=v;});
     set(".intro-copy", "Together with our beloved families, we joyfully invite you to celebrate the beginning of our forever.");
     set(".editorial-hero .body-copy", "A celebration of love, promises, and the beautiful beginning of forever.");
@@ -109,8 +109,8 @@ function applyGuestPresentation(record) {
     set(".venue .body-copy", "It would mean so much to have you with us on our special day."); set(".venue .outline-link", "VIEW LOCATION");
     set(".schedule .section-kicker", "SAVE THE DATE"); set(".schedule .script-heading", "Schedule of Events"); set(".schedule-date", "SUNDAY · 07 FEBRUARY 2027");
     const events=document.querySelectorAll(".schedule-item");
-    if(events[0]) { events[0].querySelector("h3").textContent="Wedding Ceremony"; events[0].querySelector("p").textContent="As we exchange our vows and begin our life together."; events[0].querySelector(".schedule-time").textContent="03.30 PM — 05.00 PM"; }
-    if(events[1]) { events[1].querySelector("h3").textContent="Wedding Reception"; events[1].querySelector("p").textContent="Join us as we celebrate love with family and friends."; events[1].querySelector(".schedule-time").textContent="06.30 PM — 09.00 PM"; }
+    if(events[0]) { events[0].querySelector("h3").textContent="Wedding Ceremony"; events[0].querySelector("p").textContent="As we exchange our vows and begin our life together."; events[0].querySelector(".schedule-time").textContent="15.30 — 17.00 WIB"; }
+    if(events[1]) { events[1].querySelector("h3").textContent="Wedding Reception"; events[1].querySelector("p").textContent="Join us as we celebrate love with family and friends."; events[1].querySelector(".schedule-time").textContent="18.30 — 21.00 WIB"; }
     set(".attire .section-kicker", "DRESS CODE"); set(".attire .script-heading", "Attire"); set(".attire > .body-copy", "A little guide to the colors we have thoughtfully chosen for our celebration.");
     set(".no-kids .section-kicker", "A GENTLE NOTE"); set(".no-kids .script-heading", "Adults Only");
     set(".no-kids .body-copy", "With love and consideration, we kindly request that our celebration be an adults-only occasion. Thank you for your understanding and for helping us keep this day intimate and special.");
