@@ -81,6 +81,7 @@ function applyGuestPresentation(record) {
     set(".gift .registry-note .gift-registry-link", "LIHAT DAFTAR HADIAH"); set(".gift .copy-button", "SALIN NOMOR REKENING");
     set(".gift .script-heading", "Catatan Hadiah");
     set(".gift > .body-copy", "Doa dan kehadiran Anda merupakan hadiah terindah bagi kami. Apabila berkenan memberikan tanda kasih, informasi berikut dapat digunakan.");
+    set(".wishes-wall-kicker", "DOA DAN UCAPAN DARI ORANG-ORANG TERSAYANG"); set(".wishes-wall-heading", "Ucapan & Doa"); set(".wishes-wall-intro", "Kumpulan pesan hangat dari keluarga dan sahabat.");
     set(".rsvp .section-kicker", "KONFIRMASI KEHADIRAN"); set(".rsvp .script-heading", "Mohon Konfirmasi");
     set(".rsvp .body-copy", "Kami akan sangat bahagia dapat merayakan hari istimewa ini bersama Anda. Mohon konfirmasikan kehadiran Anda.");
     set("#rsvpForm legend", "Apakah Anda berkenan hadir?");
@@ -102,6 +103,7 @@ function applyGuestPresentation(record) {
     set(".editorial-hero .music-action-label", "PLAY MUSIC");
     set(".editorial-hero .music-credit", "Portrait: Piero Piccioni");
 
+    set(".wishes-wall-kicker", "WORDS FROM OUR BELOVED ONES"); set(".wishes-wall-heading", "Wedding Wishes"); set(".wishes-wall-intro", "A collection of heartfelt messages from our family and friends.");
     set(".gift .section-kicker", "BANK TRANSFER"); set(".gift .registry-heading", "Send Us a Gift"); set(".gift .registry-note .section-kicker", "A THOUGHTFUL GESTURE"); set(".gift .registry-note > .body-copy", "We’ve prepared a gift list for our new home. If you wish, you can explore it through the link below."); set(".gift .registry-note .gift-registry-link", "VIEW GIFT LIST"); set(".gift .copy-button", "COPY ACCOUNT");
     ["DAYS","HOURS","MINUTES","SECONDS"].forEach((v,i)=>{const el=document.querySelector(`.countdown div:nth-child(${i+1}) span`);if(el)el.textContent=v;});
     set(".intro-copy", "Together with our beloved families, we joyfully invite you to celebrate the beginning of our forever.");
@@ -180,6 +182,7 @@ function renderGuest(record) {
   }
   if (guestTypeInput) guestTypeInput.value = record.category;
   applyGuestPresentation(record);
+  loadWeddingWishes();
   const envelopeButton = document.getElementById("openEnvelope");
   if (envelopeButton) envelopeButton.disabled = false;
   const loadStatus = document.getElementById("guestLoadStatus");
@@ -211,6 +214,54 @@ function renderGuest(record) {
       if (giftSection) giftSection.scrollIntoView({ behavior: "instant", block: "start" });
     }, 450);
   }
+}
+
+function loadWeddingWishes() {
+  const list = document.getElementById("wishesWallList");
+  const state = document.getElementById("wishesWallState");
+  const count = document.getElementById("wishesCount");
+  if (!list) return;
+  const family = document.body.classList.contains("family-language");
+  const messages = family ? {
+    loading: "Memuat ucapan…", empty: "Belum ada ucapan yang dibagikan. Jadilah yang pertama meninggalkan doa melalui formulir RSVP di atas.",
+    error: "Ucapan belum dapat dimuat. Silakan coba lagi.", retry: "COBA LAGI", attending: "Hadir", absent: "Tidak Hadir", total: n => `${n} ucapan`
+  } : {
+    loading: "Loading wishes…", empty: "No wishes have been shared just yet. Leave a note through the RSVP form above.",
+    error: "Wishes could not be loaded. Please try again.", retry: "TRY AGAIN", attending: "Attending", absent: "Unable to Attend", total: n => `${n} wishes`
+  };
+  list.setAttribute("aria-busy", "true");
+  list.replaceChildren();
+  const loading = document.createElement("p"); loading.className = "wishes-wall-state"; loading.textContent = messages.loading; list.appendChild(loading);
+  const callback = "weddingWishes_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+  const script = document.createElement("script");
+  let finished = false;
+  const cleanup = () => { try { delete window[callback]; } catch (_) {} script.remove(); window.clearTimeout(timer); };
+  const showState = (message, retry) => {
+    list.replaceChildren(); const p = document.createElement("p"); p.className = "wishes-wall-state"; p.textContent = message; list.appendChild(p);
+    if (retry) { const button = document.createElement("button"); button.type = "button"; button.className = "wishes-wall-retry"; button.textContent = messages.retry; button.addEventListener("click", loadWeddingWishes, { once: true }); list.appendChild(button); }
+  };
+  const timer = window.setTimeout(() => { if (finished) return; finished = true; cleanup(); list.setAttribute("aria-busy", "false"); showState(messages.error, true); }, 12000);
+  window[callback] = response => {
+    if (finished) return; finished = true; cleanup(); list.setAttribute("aria-busy", "false");
+    if (!response || !response.ok || !Array.isArray(response.wishes)) { showState(messages.error, true); return; }
+    const wishes = response.wishes;
+    if (count) count.textContent = messages.total(wishes.length);
+    list.replaceChildren();
+    if (!wishes.length) { showState(messages.empty, false); return; }
+    wishes.forEach(item => {
+      const card = document.createElement("article"); card.className = "wishes-wall-card"; card.setAttribute("role", "article");
+      const header = document.createElement("div"); header.className = "wishes-wall-card-header";
+      const name = document.createElement("h3"); name.className = "wishes-wall-name"; name.textContent = String(item.name || "");
+      const badge = document.createElement("span"); badge.className = "wishes-wall-attendance";
+      const isAttending = item.attendance === "Hadir"; badge.classList.add(isAttending ? "is-attending" : "is-absent"); badge.textContent = isAttending ? messages.attending : messages.absent;
+      header.append(name, badge);
+      const wish = document.createElement("p"); wish.className = "wishes-wall-message"; wish.textContent = String(item.wish || "");
+      card.append(header, wish); list.appendChild(card);
+    });
+  };
+  script.onerror = () => { if (finished) return; finished = true; cleanup(); list.setAttribute("aria-busy", "false"); showState(messages.error, true); };
+  script.src = `${APPS_SCRIPT_URL}?action=wishes&callback=${callback}`;
+  document.head.appendChild(script);
 }
 
 function loadGuest() {
@@ -399,6 +450,7 @@ rsvpForm?.addEventListener("submit", event => {
     if (data.ok) {
       finish(true, isFamilyGuest() ? "Terima kasih! Konfirmasi kehadiran dan ucapan Anda berhasil tersimpan." : "Thank you! Your RSVP and wishes have been received.");
       const wishField = document.getElementById("wishMessage"); if (wishField) wishField.disabled = true;
+      window.setTimeout(loadWeddingWishes, 700);
       if (attendance === "Hadir") showGuestPass();
     }
     else finish(false, data.message || (isFamilyGuest() ? "Maaf, RSVP belum berhasil disimpan. Silakan hubungi pengantin." : "Sorry, your RSVP could not be saved. Please contact the couple."));

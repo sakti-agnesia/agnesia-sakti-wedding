@@ -1111,3 +1111,22 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 .venue-photo {
   filter: sepia(.10) saturate(1.10) contrast(1.07) brightness(.99) !important;
 }
+
+
+/* v10.1.15 — public Wedding Wishes Wall */
+.wishes-wall{padding-top:66px;padding-bottom:78px}
+.wishes-wall-inner{width:100%;max-width:520px;margin:0 auto}
+.wishes-wall-heading{margin-top:12px;margin-bottom:10px}
+.wishes-wall-intro{margin:10px auto 20px}
+.wishes-wall-count{margin:0 0 12px;color:#8b8378;font:9px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.wishes-wall-list{max-height:430px;overflow-y:auto;overscroll-behavior:contain;padding:4px 9px 10px 2px;text-align:left;scrollbar-width:thin;scrollbar-color:#c9c0b3 transparent}
+.wishes-wall-list::-webkit-scrollbar{width:5px}.wishes-wall-list::-webkit-scrollbar-thumb{background:#c9c0b3;border-radius:8px}
+.wishes-wall-card{padding:17px 18px 16px;margin:0 0 12px;background:rgba(250,248,243,.82);border:1px solid #ded8ce;box-shadow:0 5px 16px rgba(63,53,39,.035)}
+.wishes-wall-card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.wishes-wall-name{margin:0;color:#49443b;font:500 13px "DM Sans",sans-serif;letter-spacing:.025em}
+.wishes-wall-attendance{flex:0 0 auto;padding:5px 8px;border:1px solid #d9d2c7;color:#817869;font:8px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.wishes-wall-attendance.is-attending{background:#f0eee6;border-color:#d8d1c4}.wishes-wall-attendance.is-absent{background:#f4f1ed;color:#938b80}
+.wishes-wall-message{margin:0;color:#625b50;font:italic 15px/1.65 "Cormorant Garamond",serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.wishes-wall-state{padding:28px 18px;margin:0;color:#81796e;text-align:center;font:italic 15px/1.6 "Cormorant Garamond",serif}
+.wishes-wall-retry{display:block;margin:0 auto 18px;padding:9px 15px;border:1px solid #cfc7bb;background:transparent;color:#655e53;font:8px "DM Sans",sans-serif;letter-spacing:.14em;cursor:pointer}
+@media(max-width:520px){.wishes-wall{padding:55px 22px 65px}.wishes-wall-list{max-height:390px}.wishes-wall-card{padding:15px 14px}}
