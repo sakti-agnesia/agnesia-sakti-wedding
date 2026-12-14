@@ -1105,3 +1105,9 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 @media(prefers-reduced-motion:reduce){
   .reveal,.reveal-media,.reveal-copy{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
 }
+
+
+/* v10.1.14 — harmonize venue photo with the warm, natural Our Love Story photograph. */
+.venue-photo {
+  filter: sepia(.10) saturate(1.10) contrast(1.07) brightness(.99) !important;
+}

@@ -77,7 +77,8 @@ function applyGuestPresentation(record) {
     set(".no-kids .section-kicker", "CATATAN KECIL"); set(".no-kids .script-heading", "Perayaan Dewasa");
     set(".no-kids .body-copy", "Dengan hormat, kami ingin menyampaikan bahwa acara ini diselenggarakan khusus untuk tamu dewasa. Terima kasih atas pengertian dan dukungan Anda agar seluruh rangkaian acara dapat berlangsung dengan nyaman dan khidmat.");
     set(".gift .section-kicker", "TRANSFER BANK"); set(".gift .registry-heading", "Kirim Hadiah");
-    set(".gift .registry-note .section-kicker", "UNGKAPAN KASIH"); set(".gift .registry-note > .body-copy", "Kami telah menyiapkan daftar hadiah untuk rumah baru kami. Jika berkenan, Anda dapat melihat pilihan hadiah melalui daftar di bawah ini."); set(".gift .copy-button", "SALIN NOMOR REKENING");
+    set(".gift .registry-note .section-kicker", "UNGKAPAN KASIH"); set(".gift .registry-note > .body-copy", "Kami telah menyiapkan daftar hadiah untuk rumah baru kami. Jika berkenan, silakan melihat pilihan hadiah melalui tautan di bawah ini.");
+    set(".gift .registry-note .gift-registry-link", "LIHAT DAFTAR HADIAH"); set(".gift .copy-button", "SALIN NOMOR REKENING");
     set(".gift .script-heading", "Catatan Hadiah");
     set(".gift > .body-copy", "Doa dan kehadiran Anda merupakan hadiah terindah bagi kami. Apabila berkenan memberikan tanda kasih, informasi berikut dapat digunakan.");
     set(".rsvp .section-kicker", "KONFIRMASI KEHADIRAN"); set(".rsvp .script-heading", "Mohon Konfirmasi");
@@ -101,7 +102,7 @@ function applyGuestPresentation(record) {
     set(".editorial-hero .music-action-label", "PLAY MUSIC");
     set(".editorial-hero .music-credit", "Portrait: Piero Piccioni");
 
-    set(".gift .section-kicker", "BANK TRANSFER"); set(".gift .registry-heading", "Send Us a Gift"); set(".gift .registry-note .section-kicker", "A THOUGHTFUL GESTURE"); set(".gift .registry-note > .body-copy", "We’ve prepared a little wishlist of things for our new home. If you wish, you can explore the gift list below."); set(".gift .copy-button", "COPY ACCOUNT");
+    set(".gift .section-kicker", "BANK TRANSFER"); set(".gift .registry-heading", "Send Us a Gift"); set(".gift .registry-note .section-kicker", "A THOUGHTFUL GESTURE"); set(".gift .registry-note > .body-copy", "We’ve prepared a gift list for our new home. If you wish, you can explore it through the link below."); set(".gift .registry-note .gift-registry-link", "VIEW GIFT LIST"); set(".gift .copy-button", "COPY ACCOUNT");
     ["DAYS","HOURS","MINUTES","SECONDS"].forEach((v,i)=>{const el=document.querySelector(`.countdown div:nth-child(${i+1}) span`);if(el)el.textContent=v;});
     set(".intro-copy", "Together with our beloved families, we joyfully invite you to celebrate the beginning of our forever.");
     set(".editorial-hero .body-copy", "A celebration of love, promises, and the beautiful beginning of forever.");
