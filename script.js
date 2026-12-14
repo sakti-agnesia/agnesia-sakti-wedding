@@ -287,8 +287,8 @@ if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObserver.unobserve(entry.target); }
   }), { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
-  document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
-} else document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+  document.querySelectorAll(".reveal, .reveal-media, .reveal-copy").forEach(el => revealObserver.observe(el));
+} else document.querySelectorAll(".reveal, .reveal-media, .reveal-copy").forEach(el => el.classList.add("visible"));
 
 function updateCountdown() {
   const diff = Math.max(0, WEDDING_DATE.getTime() - Date.now());

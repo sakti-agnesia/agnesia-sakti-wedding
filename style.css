@@ -61,10 +61,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opa
 .guest-name{font:italic 21px "Cormorant Garamond",serif;margin:6px 0 0}
 .love-story{padding-top:55px}
 .oval-frame{width:min(53vw,220px);aspect-ratio:1/1.22;border-radius:50%;padding:7px;border:1px solid #cfc8bd;margin:0 auto 25px;overflow:hidden}
-.story-photo{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:grayscale(1) sepia(.1);display:block}
+.story-photo{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:none;display:block}
 .story-signature{font:italic 23px "Italianno",cursive;color:#8c8274;margin-top:24px}
 .venue{padding-top:30px}
-.venue-photo{display:block;width:100%;max-height:360px;object-fit:cover;margin:0 auto 27px;filter:grayscale(.75) sepia(.12);border:5px solid #ebe6dd}
+.venue-photo{display:block;width:100%;max-height:360px;object-fit:cover;margin:0 auto 27px;filter:none;border:5px solid #ebe6dd}
 .venue-name{font:italic 25px "Cormorant Garamond",serif;font-weight:400;margin:20px 0 8px}
 .venue-address{max-width:430px;margin:0 auto 20px;color:#71695f;font:italic 13px/1.6 "Cormorant Garamond",serif}
 .outline-link{display:inline-block;border:1px solid #9e9588;background:transparent;color:#514b43;padding:10px 24px;text-decoration:none;font:8px "DM Sans",sans-serif;letter-spacing:.14em;cursor:pointer}
@@ -1093,3 +1093,15 @@ body:before{opacity:.16;mix-blend-mode:multiply}
 
 /* v10.1.12 — show the original Our Love Story photo colors */
 .story-photo { filter: none !important; }
+
+
+/* v10.1.13 — one-time scroll reveals, elegant and restrained */
+.reveal-media{opacity:0;transform:translate3d(0,20px,0) scale(1.035);transition:opacity 1.15s cubic-bezier(.2,.7,.2,1),transform 1.35s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.reveal-media.visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.reveal-copy{opacity:0;transform:translate3d(0,14px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.reveal-copy.visible{opacity:1;transform:translate3d(0,0,0)}
+/* Nested reveals begin after their parent section enters the viewport. */
+.reveal.visible .reveal-media,.reveal.visible .reveal-copy{transition-delay:120ms}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.reveal-media,.reveal-copy{opacity:1!important;transform:none!important;transition:none!important;will-change:auto}
+}
